@@ -133,7 +133,7 @@
         <li class="step">
           <span class="step__no">02</span>
           <h3>Compile-test</h3>
-          <p>An isolated runner with no repository token and no secrets downloads the official Linux x86_64 toolchain, verifies its SHA-256, clones the repo, and runs <code>blood check</code>. Output is ANSI-stripped, capped, and redacted before it leaves the job.</p>
+          <p>An isolated runner with no repository token and no secrets downloads the official Linux x86_64 toolchain, verifies its SHA-256, clones the repo, fetches locked dependencies, and runs <code>blood check</code>. Output is ANSI-stripped, capped, and redacted before it leaves the job.</p>
         </li>
         <li class="step">
           <span class="step__no">03</span>

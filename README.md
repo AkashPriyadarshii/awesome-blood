@@ -141,7 +141,7 @@ _Small reference programs._
 | ✅ pass | `blood check` exited 0 on the stamped release. |
 | ❌ fail | `blood check` reported compiler diagnostics. The captured output is above and on the live report. |
 | ⏭️ skip | No `package.blood` manifest was found in the repository. |
-| ⚠️ infra-error | Clone, network, toolchain, or timeout problem on the runner. The previous verdict is kept instead of flipping to fail. |
+| ⚠️ infra-error | Clone, dependency fetch, network, toolchain, or timeout problem on the runner. The previous verdict is kept instead of flipping to fail. |
 | ⏳ pending | Not yet checked in a completed run. |
 
 Verified with the `linux-x86_64` Blood release `0.0.19` (`v0.0.19`, published 2026-12-22). Every verdict is stamped with the exact release it was tested on. Monorepos are checked from their shallowest `package.blood`, and the subdirectory appears in the report.
@@ -159,7 +159,7 @@ Verified with the `linux-x86_64` Blood release `0.0.19` (`v0.0.19`, published 20
 
 ## How it works
 
-- [`compat-probe.yml`](.github/workflows/compat-probe.yml) plans a batch and runs `blood check` for each repository in an isolated job with no repository token and no secrets. Only sanitized JSON leaves the job.
+- [`compat-probe.yml`](.github/workflows/compat-probe.yml) plans a batch and runs `blood check` for each repository in an isolated job with no repository token and no secrets. Locked dependencies are fetched first, and only sanitized JSON leaves the job.
 - The publish job validates each result against a schema, merges it into [`data/compat.json`](data/compat.json), appends a daily snapshot under `data/history/compat/`, regenerates this README from [`README.template.md`](README.template.md), and triggers the report deployment.
 - [`discover.mjs`](scripts/discover.mjs) finds new `package.blood` manifests and the `blood-lang` topic nightly, and tracks the latest official release.
 - Local gates: `node scripts/verify.mjs`, `node --test tests/*.test.mjs`, `node scripts/aggregate.mjs --check`, `node scripts/build-site.mjs`.

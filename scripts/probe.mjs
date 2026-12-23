@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { isSafeRepo, isoNow, sanitizeOutput, writeJson } from './lib/common.mjs';
-import { chooseManifest, classifyCheck } from './lib/probe-core.mjs';
+import { chooseManifest, classifyCheck, findLockfile } from './lib/probe-core.mjs';
 
 function parseArgs(argv) {
   const args = { repo: '', version: '', hint: '', out: '', timeoutMs: Number(process.env.PROBE_TIMEOUT_MS || 120000), bloodBin: process.env.BLOOD_BIN || 'blood' };
@@ -100,27 +100,56 @@ function main() {
           result = baseResult(args, 'skip', { head_sha: /^[0-9a-f]{40}$/.test(headSha) ? headSha : '', summary: manifest.skip });
         } else {
           const packageDir = manifest.subdir ? path.join(repoDir, ...manifest.subdir.split('/')) : repoDir;
-          const check = spawnSync(args.bloodBin, ['check'], {
-            cwd: packageDir,
-            encoding: 'utf8',
-            timeout: args.timeoutMs,
-            killSignal: 'SIGKILL',
-            env: cleanEnv(args.version),
-            maxBuffer: 4 * 1024 * 1024,
-          });
-          const timedOut = check.error?.code === 'ETIMEDOUT';
-          const verdict = classifyCheck({ exitCode: check.status, timedOut, spawnError: timedOut ? null : check.error, timeoutMs: args.timeoutMs });
-          const rawOutput = `${check.stderr || ''}\n${check.stdout || ''}`.trim();
-          let errorHead = verdict.status === 'pass' ? '' : sanitizeOutput(rawOutput);
-          if (verdict.status === 'fail' && !errorHead) errorHead = `blood check exited with code ${verdict.exit_code} and no output`;
-          const suffix = manifest.subdir ? ` [subdir: ${manifest.subdir}]` : '';
-          result = baseResult(args, verdict.status, {
-            head_sha: /^[0-9a-f]{40}$/.test(headSha) ? headSha : '',
-            subdir: manifest.subdir,
-            exit_code: verdict.exit_code,
-            summary: `${verdict.summary}${suffix}`.slice(0, 200),
-            error_head: errorHead,
-          });
+          const lockfile = findLockfile(repoDir, packageDir);
+          let fetchIssue = null;
+          if (lockfile) {
+            const fetch = spawnSync(args.bloodBin, ['pkg', 'fetch'], {
+              cwd: packageDir,
+              encoding: 'utf8',
+              timeout: Math.min(args.timeoutMs, 120000),
+              killSignal: 'SIGKILL',
+              env: cleanEnv(args.version),
+              maxBuffer: 4 * 1024 * 1024,
+            });
+            const fetchTimedOut = fetch.error?.code === 'ETIMEDOUT';
+            if (fetch.error || fetch.status !== 0) {
+              fetchIssue = {
+                summary: fetchTimedOut ? 'blood pkg fetch timed out' : `blood pkg fetch failed (exit ${fetch.status ?? 'none'})`,
+                error_head: sanitizeOutput(`${fetch.stderr || ''}\n${fetch.stdout || ''}` || String(fetch.error?.message || '')),
+              };
+            }
+          }
+          if (fetchIssue) {
+            // Locked dependencies could not be fetched, so this is not a verdict on the project's code.
+            result = baseResult(args, 'infra-error', {
+              head_sha: /^[0-9a-f]{40}$/.test(headSha) ? headSha : '',
+              subdir: manifest.subdir,
+              summary: fetchIssue.summary,
+              error_head: fetchIssue.error_head,
+            });
+          } else {
+            const check = spawnSync(args.bloodBin, ['check'], {
+              cwd: packageDir,
+              encoding: 'utf8',
+              timeout: args.timeoutMs,
+              killSignal: 'SIGKILL',
+              env: cleanEnv(args.version),
+              maxBuffer: 4 * 1024 * 1024,
+            });
+            const timedOut = check.error?.code === 'ETIMEDOUT';
+            const verdict = classifyCheck({ exitCode: check.status, timedOut, spawnError: timedOut ? null : check.error, timeoutMs: args.timeoutMs });
+            const rawOutput = `${check.stderr || ''}\n${check.stdout || ''}`.trim();
+            let errorHead = verdict.status === 'pass' ? '' : sanitizeOutput(rawOutput);
+            if (verdict.status === 'fail' && !errorHead) errorHead = `blood check exited with code ${verdict.exit_code} and no output`;
+            const suffix = manifest.subdir ? ` [subdir: ${manifest.subdir}]` : '';
+            result = baseResult(args, verdict.status, {
+              head_sha: /^[0-9a-f]{40}$/.test(headSha) ? headSha : '',
+              subdir: manifest.subdir,
+              exit_code: verdict.exit_code,
+              summary: `${verdict.summary}${suffix}`.slice(0, 200),
+              error_head: errorHead,
+            });
+          }
         }
       }
     }

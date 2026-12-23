@@ -63,6 +63,15 @@ export function chooseManifest(repoDir, hint = '') {
   return { subdir: subdir === '.' ? '' : subdir, reason: `subdirectory manifest${extra}` };
 }
 
+// A lockfile means `blood check` may refuse to resolve dependencies until they are fetched.
+export function findLockfile(repoDir, packageDir) {
+  for (const dir of [packageDir, repoDir]) {
+    const candidate = path.join(dir, 'package.lock');
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+  }
+  return null;
+}
+
 export function classifyCheck({ exitCode, timedOut = false, spawnError = null, timeoutMs = 120000 }) {
   if (timedOut) {
     return { status: 'infra-error', exit_code: null, summary: `blood check timed out after ${Math.round(timeoutMs / 1000)}s` };

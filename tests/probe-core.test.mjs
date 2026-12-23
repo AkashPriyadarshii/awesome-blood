@@ -6,6 +6,7 @@ import path from 'node:path';
 import {
   chooseManifest,
   classifyCheck,
+  findLockfile,
   findManifests,
   normalizeHint,
   safeRepoSlug,
@@ -74,6 +75,20 @@ test('normalizeHint rejects absolute and traversal hints', () => {
   assert.equal(normalizeHint('C:/x/package.blood'), null);
   assert.equal(normalizeHint(''), null);
   assert.equal(normalizeHint(undefined), null);
+});
+
+test('findLockfile prefers the package lockfile and falls back to the workspace root', () => {
+  const root = makeRepo({ 'workspace.blood': 'Workspace {}' });
+  const pkg = makeRepo({ 'package.blood': 'Package {}', 'package.lock': '{}' });
+  const both = makeRepo({ 'package.lock': '{}', 'sub/package.lock': '{}' });
+  try {
+    assert.equal(findLockfile(root, root), null);
+    assert.equal(findLockfile(pkg, pkg), path.join(pkg, 'package.lock'));
+    assert.equal(findLockfile(both, path.join(both, 'sub')), path.join(both, 'sub', 'package.lock'));
+    assert.equal(findLockfile(both, path.join(both, 'other')), path.join(both, 'package.lock'));
+  } finally {
+    for (const dir of [root, pkg, both]) fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('classifyCheck maps exit codes, timeouts, and spawn errors', () => {
