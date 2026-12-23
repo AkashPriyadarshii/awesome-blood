@@ -73,7 +73,7 @@
   <main>
     <section class="hero">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Community compile report · Blood <span id="release-tag">latest</span></p>
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Community compile report · Blood <span id="release-tag">{{RELEASE_TAG}}</span></p>
         <h1>Does it still compile on <em>Blood</em>?</h1>
         <p class="lede">Blood ships breaking changes weekly. This report runs <code>blood check</code> on every community project against the newest official release — and publishes the exact compiler output, pass or fail.</p>
         <div class="hero__meta">
@@ -95,30 +95,30 @@
     <section class="stats" aria-label="Verification summary">
       <div class="stat">
         <span class="stat__label">Checked</span>
-        <span class="stat__value" id="stat-total">—</span>
-        <span class="stat__sub" id="stat-updated">awaiting first run</span>
+        <span class="stat__value" id="stat-total">{{STAT_TOTAL}}</span>
+        <span class="stat__sub" id="stat-updated">{{STAT_UPDATED}}</span>
       </div>
       <div class="stat stat--pass">
         <span class="stat__label">Pass</span>
-        <span class="stat__value" id="stat-pass">—</span>
+        <span class="stat__value" id="stat-pass">{{STAT_PASS}}</span>
         <span class="stat__sub">blood check exit 0</span>
       </div>
       <div class="stat stat--fail">
         <span class="stat__label">Fail</span>
-        <span class="stat__value" id="stat-fail">—</span>
+        <span class="stat__value" id="stat-fail">{{STAT_FAIL}}</span>
         <span class="stat__sub">compiler diagnostics</span>
       </div>
       <div class="stat stat--skip">
         <span class="stat__label">Skipped</span>
-        <span class="stat__value" id="stat-skip">—</span>
-        <span class="stat__sub" id="stat-skip-sub">no manifest · infra</span>
+        <span class="stat__value" id="stat-skip">{{STAT_SKIP}}</span>
+        <span class="stat__sub" id="stat-skip-sub">{{STAT_SKIP_SUB}}</span>
       </div>
     </section>
 
     <section id="results" class="results-section" aria-labelledby="results-title">
       <div class="section-head">
         <h2 id="results-title">Latest <em>verdicts</em></h2>
-        <p class="section-sub" id="release-line">Loading the latest Blood release…</p>
+        <p class="section-sub" id="release-line">{{RELEASE_LINE}}</p>
       </div>
 
       <div class="toolbar" role="search">
@@ -139,21 +139,25 @@
         </label>
       </div>
 
-      <p class="count" id="result-count" aria-live="polite"></p>
+      <p class="count" id="result-count" aria-live="polite">{{RESULT_COUNT}}</p>
 
-      <div id="empty" class="empty" hidden>
+      <div id="empty" class="empty"{{EMPTY_HIDDEN}}>
         <p class="empty__kicker">Run queued</p>
         <h3>The first compatibility matrix hasn't landed yet.</h3>
         <p>Once the workflow finishes, every checked project shows up here with its status, compiler output, and an embeddable badge. No results are ever invented — pending stays pending until CI actually runs <code>blood check</code>.</p>
         <a class="button" href="https://github.com/AkashPriyadarshii/awesome-blood/actions/workflows/compat-probe.yml" rel="noopener">Watch the workflow</a>
       </div>
 
-      <div id="result-list" class="result-list"></div>
+      <div id="result-list" class="result-list">
+{{RESULT_CARDS}}
+      </div>
 
-      <div id="pending-wrap" class="pending-wrap" hidden>
-        <h3 class="pending-title">Waiting in the queue <span id="pending-count"></span></h3>
+      <div id="pending-wrap" class="pending-wrap"{{PENDING_HIDDEN}}>
+        <h3 class="pending-title">Waiting in the queue <span id="pending-count">{{PENDING_COUNT}}</span></h3>
         <p class="pending-sub">Curated projects not yet checked against this release. The matrix rotates through the catalog every day.</p>
-        <ul class="chips" id="pending-list"></ul>
+        <ul class="chips" id="pending-list">
+{{PENDING_CHIPS}}
+        </ul>
       </div>
     </section>
 
