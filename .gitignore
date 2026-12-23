@@ -1,0 +1,13 @@
+# local research and scratch output
+/scratch/
+# site build output
+/_site/
+# probe artifacts
+/probe-results/
+/probe-out/
+# dependencies (none expected; keep zero-dep)
+node_modules/
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

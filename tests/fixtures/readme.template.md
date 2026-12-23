@@ -1,0 +1,11 @@
+# Fixture {{BLOOD_TAG}} ({{BLOOD_VERSION}}, {{BLOOD_PUBLISHED}})
+
+{{STATS}}
+
+{{RESULTS_TABLE}}
+
+{{FAILURE_DETAILS}}
+
+{{CATALOG_TABLE}}
+
+checked {{CHECKED_AT}}

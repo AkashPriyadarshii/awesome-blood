@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "awesome-blood compatibility results",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "blood_version", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "updated_at": { "type": ["string", "null"], "format": "date-time" },
+    "blood_version": { "type": ["string", "null"], "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "results": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/result" }
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": ["schema_version", "repo", "head_sha", "subdir", "blood_version", "status", "command", "exit_code", "summary", "error_head", "checked_at"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": 1 },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}$" },
+        "head_sha": { "type": "string", "pattern": "^(?:[0-9a-f]{40})?$" },
+        "subdir": { "type": "string", "maxLength": 200 },
+        "blood_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "status": { "enum": ["pass", "fail", "skip", "infra-error"] },
+        "command": { "const": "blood check" },
+        "exit_code": { "type": ["integer", "null"], "minimum": 0, "maximum": 255 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "error_head": { "type": "string", "maxLength": 2000 },
+        "checked_at": { "type": "string", "format": "date-time" },
+        "run_url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+      }
+    }
+  }
+}

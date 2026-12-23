@@ -1,0 +1,54 @@
+# Contributing
+
+Thanks for helping keep Blood projects honest. This repository is a community project and is not affiliated with Anomaly.
+
+## Add a project
+
+1. Edit [`data/projects.json`](data/projects.json) and add one object to `projects`, alphabetically by `name` inside its category:
+
+   ```json
+   {
+     "repo": "owner/name",
+     "name": "Display Name",
+     "category": "Apps",
+     "description": "One sentence, 10-200 characters, ending with a period."
+   }
+   ```
+
+   - `category` must be one of `Apps`, `Libraries`, `Tooling`, `Examples`.
+   - `repo` must be `owner/name` on GitHub. Optional fields: `homepage` (http/https) and `tags` (up to 6 lowercase slugs).
+   - Descriptions must be factual, written in your own words, and free of marketing filler.
+
+2. Run the local gates:
+
+   ```sh
+   node scripts/aggregate.mjs
+   node scripts/verify.mjs
+   node --test tests/*.test.mjs
+   node scripts/aggregate.mjs --check
+   ```
+
+3. Open a PR with one project per PR. The next scheduled matrix run will report `pass`, `fail`, or `skip` for it.
+
+If your repository has a `package.blood` manifest or the `blood-lang` topic, nightly discovery will find it too — a PR is only needed to pin a curated display name and description.
+
+## What the checks mean
+
+- **pass**: `blood check` exited 0 with the official `linux-x86_64` Blood release named in the report.
+- **fail**: `blood check` reported compiler diagnostics. Fix the code, push, and the next run re-checks.
+- **skip**: no `package.blood` manifest was found (workspaces at the repository root and shallowest package directories are supported).
+- **infra-error**: clone, network, toolchain, or timeout problem on the runner. It never replaces a previous real verdict.
+
+A pass is a typecheck signal for one release. It is not a runtime, correctness, or security audit, and Blood's release notes state there is no backward compatibility before 1.0.
+
+## Report a wrong result
+
+Open an issue with the repository, the run URL from the report, and what you expected. If a project needs native dependencies that are not available on `ubuntu-latest`, say so in the issue.
+
+## Contributing code
+
+- Node 24 ESM, zero npm dependencies. Keep every script small and deterministic.
+- Never execute code from untrusted repositories in a job with a write token or secrets.
+- Never add secrets, tokens, or personal machine paths to the repository.
+- Do not automate posting to X or other social networks from CI.
+- Be precise: claims about a project should be verifiable from its repository or from the captured compiler output.

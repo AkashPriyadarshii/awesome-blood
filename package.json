@@ -1,0 +1,21 @@
+{
+  "name": "awesome-blood-verified",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Community compatibility matrix for the Blood programming language: compile-tests projects with the latest official release.",
+  "license": "CC0-1.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "aggregate": "node scripts/aggregate.mjs",
+    "aggregate:check": "node scripts/aggregate.mjs --check",
+    "build:site": "node scripts/build-site.mjs",
+    "discover": "node scripts/discover.mjs",
+    "plan": "node scripts/plan-matrix.mjs",
+    "test:smoke": "node scripts/verify.mjs && node --test tests/*.test.mjs && node scripts/aggregate.mjs --check"
+  }
+}

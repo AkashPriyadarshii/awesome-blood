@@ -1,0 +1,73 @@
+name: Discover
+
+on:
+  schedule:
+    - cron: '41 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: discover
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Search GitHub and fetch the latest Blood release
+        run: node scripts/discover.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Validate data
+        run: node scripts/verify.mjs
+
+      - name: Sync the discovery issue
+        run: node scripts/report-discoveries.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit discovery snapshot
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discovered.json data/blood-release.json
+          changed="$(git diff --cached --name-only)"
+          if [ -z "${changed}" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "release_changed=false" >> "$GITHUB_OUTPUT"
+            echo "Discovery data is unchanged."
+            exit 0
+          fi
+          if printf '%s\n' "${changed}" | grep -qx 'data/blood-release.json'; then
+            echo "release_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          git commit -m "chore(data): refresh discovery snapshot"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger the matrix when a new Blood release appears
+        if: steps.commit.outputs.changed == 'true' && steps.commit.outputs.release_changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run compat-probe.yml --ref main

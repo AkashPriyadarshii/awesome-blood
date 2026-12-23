@@ -1,0 +1,181 @@
+name: Compat probe
+
+on:
+  schedule:
+    - cron: '15 9 * * *'
+  workflow_dispatch:
+    inputs:
+      repos:
+        description: 'Optional comma-separated owner/repo list (spike override; bypasses daily rotation)'
+        required: false
+        default: ''
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: compat-probe
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+      blood_version: ${{ steps.plan.outputs.blood_version }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Plan matrix
+        id: plan
+        run: node scripts/plan-matrix.mjs --github-output
+        env:
+          SPIKE_REPOS: ${{ inputs.repos }}
+
+  probe:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      # No checkout action and no credentials: the harness is fetched anonymously over public HTTPS.
+      # This job holds no write token and no secrets. Untrusted repositories only run through probe.mjs.
+      - name: Fetch harness without credentials
+        env:
+          HARNESS_REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          git clone --quiet --depth 1 --single-branch --branch "${HARNESS_REF}" \
+            "https://github.com/${GITHUB_REPOSITORY}.git" harness
+          test -f harness/scripts/probe.mjs
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Cache Blood toolchain
+        id: toolchain-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/blood-ci
+          key: blood-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.tag }}
+
+      - name: Install official Blood toolchain
+        if: steps.toolchain-cache.outputs.cache-hit != 'true'
+        run: bash harness/scripts/install-toolchain.sh
+        env:
+          BLOOD_VERSION: ${{ needs.plan.outputs.blood_version }}
+          BLOOD_TAG: ${{ needs.plan.outputs.tag }}
+
+      - name: Run blood check
+        env:
+          TARGET_REPO: ${{ matrix.repo }}
+          TARGET_HINT: ${{ matrix.manifest_hint }}
+          TARGET_SLUG: ${{ matrix.slug }}
+          BLOOD_VERSION: ${{ needs.plan.outputs.blood_version }}
+        run: |
+          set -euo pipefail
+          mkdir -p probe-out
+          BLOOD_ROOT="${HOME}/.cache/blood-ci"
+          export BLOOD_STD_STORE="${BLOOD_ROOT}/${BLOOD_VERSION}/std-store"
+          node harness/scripts/probe.mjs \
+            --repo "${TARGET_REPO}" \
+            --version "${BLOOD_VERSION}" \
+            --hint "${TARGET_HINT}" \
+            --out "probe-out/${TARGET_SLUG}.json" \
+            --blood-bin "${BLOOD_ROOT}/${BLOOD_VERSION}/blood" \
+            --timeout-ms 180000
+
+      - name: Upload sanitized probe result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-${{ matrix.slug }}
+          path: probe-out/${{ matrix.slug }}.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  publish:
+    needs: [plan, probe]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Download probe results
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: probe-*
+          path: probe-results
+          merge-multiple: true
+
+      - name: Validate, merge, and build
+        run: |
+          set -euo pipefail
+          if compgen -G "probe-results/*.json" > /dev/null; then
+            node scripts/aggregate.mjs --results-dir probe-results
+            node scripts/verify.mjs
+            node --test tests/*.test.mjs
+            node scripts/build-site.mjs
+          else
+            echo "::error::No probe results were uploaded; leaving data unchanged."
+            exit 1
+          fi
+
+      - name: Commit and push results
+        id: commit
+        env:
+          BLOOD_VERSION: ${{ needs.plan.outputs.blood_version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/compat.json data/history/compat README.md
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): update Blood ${BLOOD_VERSION} compatibility matrix"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger Pages deployment
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "awesome-blood discovery snapshot",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "projects", "errors"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "queries": { "type": "object" },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "message"],
+        "properties": {
+          "source": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repo", "name", "description", "homepage", "stars", "forks", "topics", "pushed_at", "created_at", "signals", "manifest_paths"],
+        "additionalProperties": false,
+        "properties": {
+          "repo": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "homepage": { "type": "string" },
+          "stars": { "type": ["integer", "null"], "minimum": 0 },
+          "forks": { "type": ["integer", "null"], "minimum": 0 },
+          "topics": { "type": "array", "items": { "type": "string" } },
+          "pushed_at": { "type": "string" },
+          "created_at": { "type": "string" },
+          "signals": { "type": "array", "items": { "type": "string" } },
+          "manifest_paths": { "type": "array", "items": { "type": "string", "pattern": "package\\.blood$" } }
+        }
+      }
+    }
+  }
+}

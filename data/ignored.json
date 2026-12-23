@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "ignored": [
+    {
+      "repo": "nix-community/nur-combined",
+      "reason": "Aggregated Nix package repository; its package.blood files are packaging fixtures, not a Blood project."
+    },
+    {
+      "repo": "edmundmiller/dotfiles",
+      "reason": "Personal dotfiles repository; the manifest belongs to a prototype, not a distributable project."
+    },
+    {
+      "repo": "kokizzu/kokizzu-benchmark",
+      "reason": "Multi-language benchmark collection; the manifest is a benchmark sample rather than a Blood project."
+    }
+  ]
+}

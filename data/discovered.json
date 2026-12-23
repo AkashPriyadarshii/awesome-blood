@@ -1,0 +1,3970 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-23T09:47:24.294Z",
+  "queries": {
+    "repositories": [
+      "topic:blood-lang",
+      "topic:bloodlang",
+      "\"written in blood\" in:description created:>=2026-12-12"
+    ],
+    "code": "filename:package.blood -repo:anomalyco/blood",
+    "code_pages": 2
+  },
+  "projects": [
+    {
+      "repo": "0xCydral/blood-anything",
+      "name": "blood-anything",
+      "description": "Let your coding agent write anything new in Blood, or port anything old to it, and check the work.",
+      "homepage": "",
+      "stars": 2,
+      "forks": 0,
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "blood",
+        "coding-agents",
+        "porting",
+        "programming-language",
+        "verification"
+      ],
+      "pushed_at": "2026-12-23T03:03:25Z",
+      "created_at": "2026-12-22T22:35:51Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "examples/basket/port/package.blood",
+        "examples/closest/package.blood",
+        "examples/isqrt/port/package.blood"
+      ]
+    },
+    {
+      "repo": "0xkernveil/BloodDB",
+      "name": "BloodDB",
+      "description": "Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "agent-memory",
+        "ai-agents",
+        "blood-lang",
+        "cli",
+        "copy-on-write",
+        "database",
+        "embedded-database",
+        "vector-search",
+        "versioned-database",
+        "wasm"
+      ],
+      "pushed_at": "2026-12-23T08:27:45Z",
+      "created_at": "2026-12-23T07:23:52Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "0xkernveil/BloodLog",
+      "name": "BloodLog",
+      "description": "Local streaming log analysis, in-process VRL, indexed Sigma detection, temporal correlation, process trees & BloodDB rule diffing — built in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "ai-agents",
+        "auditd",
+        "blood-lang",
+        "cli",
+        "detection-engineering",
+        "evtx",
+        "log-analysis",
+        "sigma",
+        "streaming",
+        "vrl"
+      ],
+      "pushed_at": "2026-12-23T09:20:15Z",
+      "created_at": "2026-12-23T09:18:38Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "0xZKnw/blood-exl3",
+      "name": "blood-exl3",
+      "description": "EXL3 packing, decoding and fused matrix-vector kernels in Blood and Metal for Apple Silicon",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T23:43:07Z",
+      "created_at": "2026-12-22T22:45:57Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "exl3/package.blood"
+      ]
+    },
+    {
+      "repo": "0xZKnw/blood-tensor",
+      "name": "blood-tensor",
+      "description": "CPU tensors for Blood: checked shapes and strides, broadcasting, FP32 matrix multiplication and softmax",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T23:40:40Z",
+      "created_at": "2026-12-22T23:40:36Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "tensor/package.blood"
+      ]
+    },
+    {
+      "repo": "acoyfellow/spore",
+      "name": "spore",
+      "description": "Real Linux 7.x (aarch64) booting in ~21ms inside a Cloudflare Durable Object via unkernel (Wasm + JSPI).",
+      "homepage": "https://spore.customer0.dev",
+      "stars": 46,
+      "forks": 5,
+      "topics": [
+        "ai-agents",
+        "cloudflare-workers",
+        "durable-objects",
+        "jspi",
+        "linux",
+        "sandbox",
+        "unkernel",
+        "wasm"
+      ],
+      "pushed_at": "2026-12-23T00:37:42Z",
+      "created_at": "2026-11-28T19:52:35Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "examples/blood-warden-wasm/package.blood",
+        "examples/blood/package.blood"
+      ]
+    },
+    {
+      "repo": "adokce/cartan",
+      "name": "cartan",
+      "description": "Will you fit this car? A 3D fit simulator written in Blood.",
+      "homepage": "https://adokce.github.io/cartan/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T00:02:13Z",
+      "created_at": "2026-12-22T23:57:27Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "adonm/duckblood",
+      "name": "duckblood",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "pkg/ducklake/package.blood",
+        "pkg/geoio/package.blood"
+      ]
+    },
+    {
+      "repo": "adonm/vixen",
+      "name": "vixen",
+      "description": "Minimal, zero-unsafe GPU reading browser on Rune, architected to port cleanly into Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:44:36Z",
+      "created_at": "2026-12-22T01:42:09Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "pkg/font/package.blood"
+      ]
+    },
+    {
+      "repo": "aewing/blood-runes",
+      "name": "blood-runes",
+      "description": "A port of the Svelte 5 compiler to Blood. Work in progress: it does not compile components yet.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:28:35Z",
+      "created_at": "2026-12-23T02:50:20Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "pkg/css/package.blood",
+        "pkg/prune/package.blood"
+      ]
+    },
+    {
+      "repo": "aewing/bloodletter",
+      "name": "bloodletter",
+      "description": "Learn Blood with an AI tutor that the compiler keeps honest. Early work in progress.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:26:41Z",
+      "created_at": "2026-12-23T02:55:41Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "pkg/core/package.blood"
+      ]
+    },
+    {
+      "repo": "AksharP5/continuum",
+      "name": "continuum",
+      "description": "Product films people can take over. A film that runs a real app, as an offline page and as a movie, written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T23:31:58Z",
+      "created_at": "2026-12-22T23:21:48Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "AksharP5/lens",
+      "name": "lens",
+      "description": "A camera director for software demos, written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T07:17:52Z",
+      "created_at": "2026-12-22T23:37:54Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "AmanoTeam/hemogram",
+      "name": "hemogram",
+      "description": "Experimental Telegram MTProto client written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T01:24:44Z",
+      "created_at": "2026-12-22T23:57:28Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ANSHSINGH050404/homebrew-pulse",
+      "name": "homebrew-pulse",
+      "description": "Homebrew tap for Pulse, a Linux system monitor written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T06:05:18Z",
+      "created_at": "2026-12-23T06:02:28Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ANSHSINGH050404/Pulse",
+      "name": "Pulse",
+      "description": "Pulse is an MIT-licensed Linux system monitor written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T06:35:43Z",
+      "created_at": "2026-12-23T05:48:43Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "aperturerobotics/starpc",
+      "name": "starpc",
+      "description": "Protobuf 3 streaming RPCs for TypeScript, Go, Rust, C++",
+      "homepage": "",
+      "stars": 81,
+      "forks": 5,
+      "topics": [
+        "go",
+        "protobuf",
+        "rpc",
+        "rpc-framework",
+        "rust",
+        "typescript",
+        "websocket"
+      ],
+      "pushed_at": "2026-12-23T09:45:42Z",
+      "created_at": "2022-05-27T09:33:36Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "blood/echo/package.blood",
+        "blood/package.blood"
+      ]
+    },
+    {
+      "repo": "arjaythedev/twelve-dollar-server-challenge",
+      "name": "twelve-dollar-server-challenge",
+      "description": "Implement one small API on SQLite in any language; we benchmark it on a $12 server (1 vCPU, 2 GB)",
+      "homepage": "",
+      "stars": 860,
+      "forks": 391,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:24:08Z",
+      "created_at": "2026-10-03T14:41:23Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "submissions/blood-iouring-oh-meh/package.blood"
+      ]
+    },
+    {
+      "repo": "artisan-build/php-blood",
+      "name": "php-blood",
+      "description": "An independent experiment in reproducing PHP 8.5 behavior in Blood, quirks included.",
+      "homepage": "",
+      "stars": 5,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:39:49Z",
+      "created_at": "2026-12-22T21:15:34Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "ashaney/eda",
+      "name": "eda",
+      "description": "eda (枝) — Miller-columns terminal file manager written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T04:42:31Z",
+      "created_at": "2026-12-23T00:22:51Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "atlesque/transfuse",
+      "name": "transfuse",
+      "description": "Offline file converter with a 3D interface, written in Blood. One codebase for the browser, macOS and Linux.",
+      "homepage": "https://transfuse.atlesque.dev",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:12:24Z",
+      "created_at": "2026-12-23T08:50:58Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "Auhely/blood-by-example",
+      "name": "blood-by-example",
+      "description": "Learn Blood with runnable examples, tests and exercises in English and Spanish.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "english",
+        "examples",
+        "learn-by-example",
+        "spanish",
+        "tutorial"
+      ],
+      "pushed_at": "2026-12-23T04:06:06Z",
+      "created_at": "2026-12-23T00:45:22Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": [
+        "advanced/inventory/package.blood",
+        "examples/copy/package.blood",
+        "examples/parallel/package.blood",
+        "examples/retries/package.blood"
+      ]
+    },
+    {
+      "repo": "ayayaQ/blood-fl-mcp",
+      "name": "blood-fl-mcp",
+      "description": "An MCP server for FL Studio on Apple Silicon, written in Blood. Control the live mixer, arrange songs, and audition edits with 48 tools.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T07:57:00Z",
+      "created_at": "2026-12-23T07:50:57Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "BeLazy167/blood-tla",
+      "name": "blood-tla",
+      "description": "A TLA+ model checker written in Blood that turns specs into machine code",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T23:40:49Z",
+      "created_at": "2026-12-22T23:40:40Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "bentsignal/vial",
+      "name": "vial",
+      "description": "Clips the last minutes of your game or desktop. Small, native, written in Blood.",
+      "homepage": "https://vial.bentsignal.com",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T07:55:39Z",
+      "created_at": "2026-12-23T02:58:29Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "recorder/package.blood"
+      ]
+    },
+    {
+      "repo": "binoverfl0w/senn-waybar",
+      "name": "senn-waybar",
+      "description": "Sennheiser MOMENTUM 5 headphones in Waybar: battery, and a popup to control them. Unofficial, written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "headphones",
+        "hyprland",
+        "linux",
+        "sennheiser",
+        "waybar",
+        "waybar-module"
+      ],
+      "pushed_at": "2026-12-22T22:46:22Z",
+      "created_at": "2026-12-22T22:46:15Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "pkg/ui/authority/package.blood"
+      ]
+    },
+    {
+      "repo": "binoverfl0w/sennctl",
+      "name": "sennctl",
+      "description": "Control Sennheiser MOMENTUM 5 headphones from the Linux terminal. Unofficial, written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "bluetooth",
+        "cli",
+        "headphones",
+        "linux",
+        "sennheiser",
+        "tui"
+      ],
+      "pushed_at": "2026-12-22T22:55:18Z",
+      "created_at": "2026-12-22T22:46:08Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "burakbuilds/qtop",
+      "name": "qtop",
+      "description": "A simple system monitor for the terminal on macOS, written in Blood",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "cli",
+        "process-manager",
+        "rust",
+        "system-monitor",
+        "terminal",
+        "tui"
+      ],
+      "pushed_at": "2026-12-23T09:37:12Z",
+      "created_at": "2026-12-16T09:53:59Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "cameronapak/bible-sdk",
+      "name": "bible-sdk",
+      "description": "Bring Scripture to your app with confidence. Help people read the Bible in a translation they know. Connect to many Bible providers with one JavaScript SDK.",
+      "homepage": "https://bible-sdk.com",
+      "stars": 28,
+      "forks": 0,
+      "topics": [
+        "api-bible",
+        "bible",
+        "bible-api",
+        "bible-sdk",
+        "bible-verse",
+        "youversion",
+        "youversion-api",
+        "youversion-platform"
+      ],
+      "pushed_at": "2026-12-23T07:43:42Z",
+      "created_at": "2026-10-30T16:51:49Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "experiments/concordance/package.blood",
+        "experiments/scripture/package.blood"
+      ]
+    },
+    {
+      "repo": "ChandlerBaskins/blood-clot",
+      "name": "blood-clot",
+      "description": "Client-side WebAssembly component spike written in Blood: signals, compiled HTML templates, scoped CSS",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T02:18:30Z",
+      "created_at": "2026-12-23T02:18:17Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "closetheloop-dev/blood-samples",
+      "name": "blood-samples",
+      "description": "Blood sample programs for TypeScript and Rust developers",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T05:56:25Z",
+      "created_at": "2026-12-23T04:25:33Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "danieljvdm/dracula",
+      "name": "dracula",
+      "description": "A resumable agent engine for Blood with typed tools, approval gates and SQLite recovery",
+      "homepage": "",
+      "stars": 9,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T05:14:48Z",
+      "created_at": "2026-12-23T02:29:52Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "agent/package.blood",
+        "examples/chat/package.blood",
+        "examples/package.blood",
+        "lab/checks/package.blood",
+        "lab/cli/package.blood",
+        "lab/core/package.blood",
+        "lab/process/package.blood",
+        "lab/sqlite/package.blood",
+        "native/http/package.blood",
+        "native/sqlite/package.blood"
+      ]
+    },
+    {
+      "repo": "danxvv/pdfeditor-macos",
+      "name": "pdfeditor-macos",
+      "description": "Native macOS PDF text editor written in Blood, using PDFium",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T03:12:52Z",
+      "created_at": "2026-12-23T03:10:08Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "davidpdrsn/blood-launcher",
+      "name": "blood-launcher",
+      "description": "A keyboard launcher for macOS, written in Blood",
+      "homepage": "",
+      "stars": 4,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T00:42:48Z",
+      "created_at": "2026-12-23T00:18:43Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "DECRUX9812/corpuscle",
+      "name": "corpuscle",
+      "description": "CORPUSCLE: SWARM — a 3D blood game written in Blood. Seal tearing capillaries with a gold platelet swarm across five waves. Simulation + tests in Blood → WebAssembly; custom WebGL2 3D host; two single-file offline builds.",
+      "homepage": "https://decrux9812.github.io/corpuscle/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "biology",
+        "blood",
+        "generative-art",
+        "interactive",
+        "programming-language",
+        "simulation",
+        "webassembly",
+        "webgl2"
+      ],
+      "pushed_at": "2026-12-23T05:53:51Z",
+      "created_at": "2026-12-23T04:29:21Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "dennist12/bloodboard",
+      "name": "bloodboard",
+      "description": "Bloodboard: a tiny kanban board web app written in Blood (http.App + SQLite)",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "kanban",
+        "sqlite",
+        "web-app"
+      ],
+      "pushed_at": "2026-12-23T01:35:36Z",
+      "created_at": "2026-12-23T01:35:29Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "devteapot/bloody",
+      "name": "bloody",
+      "description": "Zero-unsafe, agent-first game engine written in Blood with pluggable ECS, Vulkan/WebGPU rendering, and WebAssembly support",
+      "homepage": "",
+      "stars": 0,
+      "forks": 1,
+      "topics": [],
+      "pushed_at": "2026-12-23T02:55:05Z",
+      "created_at": "2026-12-23T02:54:57Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "games/pong_wasm/package.blood",
+        "pkg/camera/package.blood",
+        "pkg/hot_reload/package.blood"
+      ]
+    },
+    {
+      "repo": "eddacraft/eddacraft-tui-blood",
+      "name": "eddacraft-tui-blood",
+      "description": " A native Blood terminal component library",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:47:07Z",
+      "created_at": "2026-12-23T04:10:05Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "examples/label/package.blood",
+        "examples/weather/package.blood"
+      ]
+    },
+    {
+      "repo": "edmundmiller/dotfiles",
+      "name": "dotfiles",
+      "description": "For keeping all my Dotfiles update to date",
+      "homepage": "",
+      "stars": 80,
+      "forks": 7,
+      "topics": [
+        "dotfiles",
+        "emacs",
+        "herdr-plugin",
+        "nix-dotfiles",
+        "nixos",
+        "nixos-configuration",
+        "vim",
+        "zsh"
+      ],
+      "pushed_at": "2026-12-23T05:57:11Z",
+      "created_at": "2017-05-19T21:26:29Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "prototypes/hey-blood/acceptance/package.blood",
+        "prototypes/hey-blood/fixtures/package.blood",
+        "prototypes/hey-blood/package.blood"
+      ]
+    },
+    {
+      "repo": "eeeebbbbrrrr/pgood",
+      "name": "pgood",
+      "description": "PostgreSQL extensions written in blood 🩸 ",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:35:26Z",
+      "created_at": "2026-12-22T21:10:19Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "elianiva/lajur",
+      "name": "lajur",
+      "description": "Indonesian traffic rules game as a machine-checked model.",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:05:20Z",
+      "created_at": "2026-10-24T13:01:39Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "blood/package.blood"
+      ]
+    },
+    {
+      "repo": "elianiva/quorum",
+      "name": "quorum",
+      "description": "The on-call simulator. Try designing your system to survive.",
+      "homepage": "https://playquorum.dev",
+      "stars": 94,
+      "forks": 13,
+      "topics": [
+        "game",
+        "system-design"
+      ],
+      "pushed_at": "2026-12-23T08:11:56Z",
+      "created_at": "2026-10-17T12:15:23Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "packages/qmc/package.blood",
+        "packages/simulation/solver/package.blood",
+        "packages/verification/package.blood"
+      ]
+    },
+    {
+      "repo": "em4go/erex",
+      "name": "erex",
+      "description": "Erex, an unofficial fork of Hex. Not affiliated with Anomaly.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "android",
+        "dictation",
+        "keyboard",
+        "nwp",
+        "spanish",
+        "voice"
+      ],
+      "pushed_at": "2026-12-22T21:56:51Z",
+      "created_at": "2026-12-09T19:56:14Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "site/scripts/annotate/package.blood"
+      ]
+    },
+    {
+      "repo": "ericfode/blood-mcp",
+      "name": "blood-mcp",
+      "description": "Model Context Protocol servers and clients for Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T07:05:00Z",
+      "created_at": "2026-12-22T21:11:40Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ericfode/blood-oauth",
+      "name": "blood-oauth",
+      "description": "OAuth 2.1 authorization server for Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T07:05:06Z",
+      "created_at": "2026-12-22T21:11:49Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ericfode/blood-passkey",
+      "name": "blood-passkey",
+      "description": "Passkey sign-in (WebAuthn) for Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T07:05:12Z",
+      "created_at": "2026-12-22T21:11:45Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ericfode/blood-pgkit",
+      "name": "blood-pgkit",
+      "description": "PostgreSQL local sockets, session options, typed tables, schema checks and throwaway test databases for Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T07:04:48Z",
+      "created_at": "2026-12-22T21:11:53Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ericfode/blood-spacemolt",
+      "name": "blood-spacemolt",
+      "description": "SpaceMolt game client for Blood: typed messages, many connections in one loop, and a fake game server",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T09:31:11Z",
+      "created_at": "2026-12-22T21:11:36Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ericfode/blood-views",
+      "name": "blood-views",
+      "description": "Derived views for Blood that update only what a change touches",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T07:05:23Z",
+      "created_at": "2026-12-22T21:12:06Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": [
+        "pkg/views/package.blood"
+      ]
+    },
+    {
+      "repo": "ericfode/blood-workers",
+      "name": "blood-workers",
+      "description": "Isolated worker processes for Blood with deadlines, memory limits and restarts",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T07:05:17Z",
+      "created_at": "2026-12-22T21:12:01Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "estridell/apexkb-blood",
+      "name": "apexkb-blood",
+      "description": "SteelSeries Apex keyboard daemon and CLI for Linux, written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T02:21:07Z",
+      "created_at": "2026-12-23T00:25:47Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "everruns/bashkit",
+      "name": "bashkit",
+      "description": "Virtual Bash interpreter with a virtual file system for multi-tenant environments.",
+      "homepage": "https://bashkit.sh/",
+      "stars": 466,
+      "forks": 50,
+      "topics": [
+        "agents",
+        "bash",
+        "everruns"
+      ],
+      "pushed_at": "2026-12-23T07:17:00Z",
+      "created_at": "2026-01-31T00:05:52Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "examples/blood/bashkit/package.blood",
+        "examples/blood/hello/package.blood"
+      ]
+    },
+    {
+      "repo": "ExtraBinoss/awesome-blood",
+      "name": "awesome-blood",
+      "description": "A curated list of apps built with Blood, plus libraries, developer tools and learning resources. Submit yours via issue or pull request.",
+      "homepage": "https://blood-lang.org",
+      "stars": 0,
+      "forks": 2,
+      "topics": [
+        "awesome",
+        "awesome-list",
+        "blood",
+        "blood-lang",
+        "programming-language"
+      ],
+      "pushed_at": "2026-12-23T09:23:00Z",
+      "created_at": "2026-12-22T23:02:24Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "farhanmansurii/bloodmark",
+      "name": "bloodmark",
+      "description": "Fast JSON-to-PDF and canvas A4 page renderer and editor SDK written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T07:38:05Z",
+      "created_at": "2026-12-23T07:37:59Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "fedeya/blood-pressure",
+      "name": "blood-pressure",
+      "description": "A heart monitor for your terminal. Watch your Mac or a single process flatline. Written in Blood for Apple Silicon.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T01:28:58Z",
+      "created_at": "2026-12-23T01:28:24Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "FelineStateMachine/bsed",
+      "name": "bsed",
+      "description": "sed written in Blood. Public mirror",
+      "homepage": "https://src.rest/cat/bsed",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang"
+      ],
+      "pushed_at": "2026-12-23T07:29:11Z",
+      "created_at": "2026-12-23T02:34:37Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "G-man3207/oh-my-blood",
+      "name": "oh-my-blood",
+      "description": "A minimal terminal coding agent, written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:36:04Z",
+      "created_at": "2026-12-23T09:35:55Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "G9Pedro/hemo",
+      "name": "hemo",
+      "description": "Small native Windows tools that replace throwaway Python, Playwright and PowerShell scripts. Written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T23:40:48Z",
+      "created_at": "2026-12-22T23:22:10Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "GodJeam/blood-ts-mode",
+      "name": "blood-ts-mode",
+      "description": "Emacs tree-sitter major mode, Eglot LSP integration, and CLI workflow for the Blood programming language.",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "eglot",
+        "emacs",
+        "emacs-lisp",
+        "emacs-package",
+        "major-mode",
+        "melpa",
+        "tree-sitter"
+      ],
+      "pushed_at": "2026-12-22T23:36:26Z",
+      "created_at": "2026-12-22T23:23:06Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "heisantosh/hex",
+      "name": "hex",
+      "description": "Hex (local dictation) patched to build and dictate on a 2019 Intel MacBook Pro",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-17T01:54:44Z",
+      "created_at": "2026-12-15T02:02:59Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "site/scripts/annotate/package.blood"
+      ]
+    },
+    {
+      "repo": "hyein-cbio/bless",
+      "name": "bless",
+      "description": "A terminal pager written in Blood for fast navigation of large text files.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T22:00:26Z",
+      "created_at": "2026-12-22T20:56:30Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "iarmankhan/loglens",
+      "name": "loglens",
+      "description": "Group repeated log messages and retain distinct stack traces. A stdin filter written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:42:34Z",
+      "created_at": "2026-12-23T09:32:09Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "iarmankhan/portwho",
+      "name": "portwho",
+      "description": "Find which local process and project owns a listening TCP port. Written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:37:59Z",
+      "created_at": "2026-12-23T09:32:03Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "infinitytmbots/bson.blood",
+      "name": "bson.blood",
+      "description": "MongoDB's BSON and Extended JSON for Blood",
+      "homepage": "https://infinitytmbots.github.io/bson.blood/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "bson",
+        "mongodb"
+      ],
+      "pushed_at": "2026-12-23T09:28:19Z",
+      "created_at": "2026-12-23T09:19:42Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "infinitytmbots/humanize.blood",
+      "name": "humanize.blood",
+      "description": "Numbers, byte sizes, durations and times as readable text, for Blood Lang. ",
+      "homepage": "",
+      "stars": 3,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "dev-tools",
+        "humanize"
+      ],
+      "pushed_at": "2026-12-23T06:49:00Z",
+      "created_at": "2026-12-23T06:45:29Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "infinitytmbots/mongo.blood",
+      "name": "mongo.blood",
+      "description": "A MongoDB client for Blood Lang.",
+      "homepage": "https://infinitytmbots.github.io/mongo.blood/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "database",
+        "driver",
+        "mongo",
+        "mongodb"
+      ],
+      "pushed_at": "2026-12-23T09:41:02Z",
+      "created_at": "2026-12-23T09:32:11Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "irlserver/bloodbond",
+      "name": "bloodbond",
+      "description": "SRTLA bonding sender written in Blood. A drop-in rewrite of srtla_send.",
+      "homepage": "",
+      "stars": 3,
+      "forks": 0,
+      "topics": [
+        "belabox",
+        "blood",
+        "bonding",
+        "srt",
+        "srtla"
+      ],
+      "pushed_at": "2026-12-23T01:17:27Z",
+      "created_at": "2026-12-22T23:35:53Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ishaan-jindal/btree",
+      "name": "btree",
+      "description": "A tree(1) rewrite in pure Blood",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "cli",
+        "systems-programming",
+        "tree"
+      ],
+      "pushed_at": "2026-12-23T09:43:30Z",
+      "created_at": "2026-12-23T09:25:34Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "jackbisceglia/odst",
+      "name": "odst",
+      "description": "lightweight multi-harness orchestration, written in blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T07:42:21Z",
+      "created_at": "2026-12-22T21:49:22Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "JakubSokolowski/sanguine",
+      "name": "sanguine",
+      "description": "Distributed, drop-in S3-compatible object store written in Blood with Tier-1 and Savescum DST",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:15:55Z",
+      "created_at": "2026-12-23T08:18:08Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "jamesward/blood-feed",
+      "name": "blood-feed",
+      "description": "RSS and Atom feeds for Blood, checked against Rome",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T07:38:06Z",
+      "created_at": "2026-12-23T07:38:01Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "jamesward/easyracer",
+      "name": "easyracer",
+      "description": "A series of obstacle courses as a way to compare how different languages and frameworks handle structured concurrency",
+      "homepage": "",
+      "stars": 289,
+      "forks": 40,
+      "topics": [],
+      "pushed_at": "2026-12-22T22:28:18Z",
+      "created_at": "2022-11-14T15:58:48Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "blood-stdlib/package.blood"
+      ]
+    },
+    {
+      "repo": "jessejamesrich/vampiric",
+      "name": "vampiric",
+      "description": "A durable workflow engine ported to Blood as a joke. Unused and unmaintained.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T23:27:52Z",
+      "created_at": "2026-12-22T23:27:45Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "examples/hello/package.blood",
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "jkindrix/blood",
+      "name": "blood",
+      "description": "Systems programming language with algebraic effects, generational memory safety, multiple dispatch, and content-addressed builds. No hidden costs.",
+      "homepage": "",
+      "stars": 122,
+      "forks": 8,
+      "topics": [
+        "algebraic-effects",
+        "compiler",
+        "language",
+        "llvm",
+        "memory-safety",
+        "programming-language",
+        "rust",
+        "systems-programming"
+      ],
+      "pushed_at": "2026-12-12T21:29:18Z",
+      "created_at": "2026-01-09T07:51:54Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "src/selfhost/package.blood"
+      ]
+    },
+    {
+      "repo": "jmariasanchez/max-reader",
+      "name": "max-reader",
+      "description": "Read and listen to PDFs and EPUBs on macOS with local speech and OCR. Built with Rust and Rune. No account or server required.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "audiobooks",
+        "epub",
+        "macos",
+        "ocr",
+        "offline",
+        "pdf",
+        "rune",
+        "rust",
+        "text-to-speech"
+      ],
+      "pushed_at": "2026-12-23T08:18:35Z",
+      "created_at": "2026-12-22T10:09:19Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "web/core/package.blood"
+      ]
+    },
+    {
+      "repo": "jonpage0/red-letter",
+      "name": "red-letter",
+      "description": "History is written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-13T09:28:19Z",
+      "created_at": "2026-12-13T02:08:58Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "Joseluk/bgpu",
+      "name": "bgpu",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "pkg/bgpu-types/package.blood",
+        "pkg/bnaga-cli/package.blood"
+      ]
+    },
+    {
+      "repo": "jrcichra/blood-os",
+      "name": "blood-os",
+      "description": "A small operating system written in Blood that boots in QEMU",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T05:28:04Z",
+      "created_at": "2026-12-23T05:18:07Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "kbrock84/neoblood",
+      "name": "neoblood",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T01:39:38Z",
+      "created_at": "2026-12-23T00:58:51Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "KDB2007/project-cockpit",
+      "name": "project-cockpit",
+      "description": "Native macOS window to see, understand and open all your project folders. Written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:38:40Z",
+      "created_at": "2026-12-23T08:29:09Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "kokizzu/kokizzu-benchmark",
+      "name": "kokizzu-benchmark",
+      "description": "Benchmark sources in kokizzu.blogspot.com",
+      "homepage": "",
+      "stars": 11,
+      "forks": 2,
+      "topics": [
+        "benchmark",
+        "csharp",
+        "go",
+        "golang",
+        "java",
+        "javascript",
+        "lua",
+        "luajit",
+        "nim",
+        "python",
+        "ruby",
+        "rust",
+        "vlang"
+      ],
+      "pushed_at": "2026-12-23T05:24:19Z",
+      "created_at": "2016-02-27T15:02:15Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "num-comb/package.blood"
+      ]
+    },
+    {
+      "repo": "komplexkonjugat/blood-oath",
+      "name": "blood-oath",
+      "description": "Every promise has a proof… written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T07:35:13Z",
+      "created_at": "2026-12-23T07:35:11Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "kubukoz/playdate-blood",
+      "name": "playdate-blood",
+      "description": "Bloodstream: a Playdate game written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T02:44:31Z",
+      "created_at": "2026-12-23T00:25:14Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "kulmicas/bleedhix",
+      "name": "bleedhix",
+      "description": "A modal terminal editor written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T01:14:03Z",
+      "created_at": "2026-12-23T01:00:41Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "lassenordahl/bleeding-earcut",
+      "name": "bleeding-earcut",
+      "description": "A polygon triangulation library written in Blood: ear clipping with holes, 3D polygons and extrusion",
+      "homepage": "https://lassenordahl.github.io/bleeding-earcut/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "3d",
+        "blood",
+        "blood-lang",
+        "ear-clipping",
+        "earcut",
+        "extrusion",
+        "geometry",
+        "geospatial",
+        "polygon",
+        "triangulation"
+      ],
+      "pushed_at": "2026-12-23T09:34:52Z",
+      "created_at": "2026-12-23T09:05:56Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "lassenordahl/bloodvh",
+      "name": "bloodvh",
+      "description": "A mesh BVH library written in Blood, with fast raycasts and closest points",
+      "homepage": "https://lassenordahl.github.io/bloodvh/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "3d",
+        "blood",
+        "blood-lang",
+        "bvh",
+        "collision-detection",
+        "geometry",
+        "picking",
+        "raycast",
+        "raycasting",
+        "triangle-mesh"
+      ],
+      "pushed_at": "2026-12-23T07:51:10Z",
+      "created_at": "2026-12-23T05:15:39Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "lifk/Redspine",
+      "name": "Redspine",
+      "description": "A self-hosted library of record and native Android reader that knows what you have actually read. Written in Blood; personal test project, no guarantees.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "android",
+        "blood",
+        "blood-lang",
+        "book-catalog",
+        "books",
+        "ebooks",
+        "epub",
+        "epub-reader",
+        "library",
+        "pdf",
+        "pdf-reader",
+        "reader",
+        "reading-tracker",
+        "self-hosted",
+        "sqlite"
+      ],
+      "pushed_at": "2026-12-23T09:32:33Z",
+      "created_at": "2026-12-23T09:26:29Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "luiscleto/bloodsweeper",
+      "name": "bloodsweeper",
+      "description": "Minesweeper with a no-guess assist and drops of blood for mines, written in Blood, interface included",
+      "homepage": "https://cleto.dev/bloodsweeper/",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "constraint-solver",
+        "fluid-simulation",
+        "game",
+        "minesweeper",
+        "model-checking",
+        "property-based-testing",
+        "ray-tracing",
+        "wasm",
+        "webassembly"
+      ],
+      "pushed_at": "2026-12-23T01:03:49Z",
+      "created_at": "2026-12-22T21:59:14Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": [
+        "game/package.blood"
+      ]
+    },
+    {
+      "repo": "luisfelipeluis49/blood-pdf",
+      "name": "blood-pdf",
+      "description": "HTML and CSS to PDF without a browser, in one quarter-megabyte WebAssembly file written in Blood. For Cloudflare Workers, Node.js, Deno, Bun and browsers.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:44:34Z",
+      "created_at": "2026-12-23T00:45:32Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "lutvzn/vamprland",
+      "name": "vamprland",
+      "description": "A scrolling Wayland compositor written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T03:51:07Z",
+      "created_at": "2026-12-23T02:23:34Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "luxus/bargain_poe2",
+      "name": "bargain_poe2",
+      "description": "path of exile 2 price checker first class support for linux, native without the bullshit (windows support will come back later)",
+      "homepage": "",
+      "stars": 2,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T00:19:11Z",
+      "created_at": "2026-12-20T09:06:26Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "blood/bargain_core/package.blood"
+      ]
+    },
+    {
+      "repo": "luxus/bloodcheck",
+      "name": "bloodcheck",
+      "description": "bloodcheck — native Path of Exile 2 price checker written in Blood (Linux/Wayland + Windows) with a pkg/ui overlay",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "bloodcheck",
+        "path-of-exile-2"
+      ],
+      "pushed_at": "2026-12-23T08:21:25Z",
+      "created_at": "2026-12-23T07:04:51Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "blood/bloodcheck_app/package.blood"
+      ]
+    },
+    {
+      "repo": "MarrowMC/echo",
+      "name": "echo",
+      "description": "Echo mod for Marrow (written in Blood)",
+      "homepage": "https://marrowmc.com",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T06:37:50Z",
+      "created_at": "2026-12-23T06:37:45Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "MarrowMC/marrow",
+      "name": "marrow",
+      "description": "A standalone Minecraft mod loader written in Blood. Fast startup, live reload, and built-in headless testing.",
+      "homepage": "https://marrowmc.com",
+      "stars": 11,
+      "forks": 2,
+      "topics": [
+        "blood",
+        "minecraft",
+        "modloader",
+        "opengl",
+        "shaders"
+      ],
+      "pushed_at": "2026-12-23T09:36:58Z",
+      "created_at": "2026-12-22T03:17:36Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "kits/vanilla/package.blood",
+        "mods/enderio/package.blood",
+        "packages/core/diag/package.blood",
+        "packages/core/math/package.blood",
+        "packages/core/patch/package.blood",
+        "packages/engine/chunk/package.blood",
+        "packages/engine/font/package.blood",
+        "packages/engine/sys/package.blood",
+        "packages/game/cmd/package.blood",
+        "packages/game/portal/package.blood",
+        "packages/runtime/package.blood",
+        "packages/sdk/package.blood"
+      ]
+    },
+    {
+      "repo": "michaelignat/vein",
+      "name": "vein",
+      "description": "High-performance, agent-native game engine written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:43:13Z",
+      "created_at": "2026-12-23T02:19:55Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "mikketa/Crimson",
+      "name": "Crimson",
+      "description": "Unofficial, early-stage port of Minecraft: Java Edition 26.3 to the Blood language. Not affiliated with Mojang or Microsoft.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T07:31:30Z",
+      "created_at": "2026-12-22T23:20:35Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "port/package.blood",
+        "window/package.blood"
+      ]
+    },
+    {
+      "repo": "milesegan/blood-adb-client",
+      "name": "blood-adb-client",
+      "description": "Android Debug Bridge client and CLI written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:42:19Z",
+      "created_at": "2026-12-23T08:08:13Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "MoviaQ/blood-repl",
+      "name": "blood-repl",
+      "description": "Interactive REPL for the Blood language (unofficial)",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "programming-language",
+        "repl"
+      ],
+      "pushed_at": "2026-12-23T02:43:42Z",
+      "created_at": "2026-12-23T01:24:31Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "Mvrxel/bloody-mrkdwn",
+      "name": "bloody-mrkdwn",
+      "description": "CommonMark to HTML at 1.6 GB/s on one core, written in Blood",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "commonmark",
+        "markdown",
+        "simd"
+      ],
+      "pushed_at": "2026-12-22T22:50:01Z",
+      "created_at": "2026-12-22T22:49:55Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "mweinbach/agent-coworker",
+      "name": "agent-coworker",
+      "description": "Terminal-first coworker agent (Bun + OpenTUI)",
+      "homepage": "",
+      "stars": 156,
+      "forks": 14,
+      "topics": [],
+      "pushed_at": "2026-12-23T06:10:00Z",
+      "created_at": "2026-02-08T04:34:09Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "blood/aws_auth/package.blood",
+        "blood/chat_completions/package.blood",
+        "blood/config/package.blood",
+        "blood/config_core/package.blood",
+        "blood/inference/package.blood",
+        "blood/js_compile/package.blood",
+        "blood/js_vm/package.blood",
+        "blood/live_turn/package.blood",
+        "blood/model_http/package.blood",
+        "blood/protocol/package.blood",
+        "blood/protocol_schema/package.blood",
+        "blood/providers/package.blood",
+        "blood/storage/package.blood",
+        "blood/visualization/package.blood",
+        "blood/windows_check/package.blood",
+        "blood/wire/package.blood"
+      ]
+    },
+    {
+      "repo": "mweinbach/blood-media",
+      "name": "blood-media",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:38:16Z",
+      "created_at": "2026-12-23T06:12:48Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "apps/blood-media/package.blood",
+        "pkg/media/audio/opus/package.blood",
+        "pkg/media/cabi/package.blood"
+      ]
+    },
+    {
+      "repo": "nathabonfim59/ttb59",
+      "name": "ttb59",
+      "description": "A terminal workbench whose shells outlive its windows, written in Blood. One binary that needs only libc",
+      "homepage": "https://nathabonfim59.github.io/ttb59/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:41:58Z",
+      "created_at": "2026-12-23T02:29:36Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "nearbycoder/blood-of-duty",
+      "name": "blood-of-duty",
+      "description": "A five-a-side browser FPS where everyone is made of blood. Written in Blood, drawn with WebGPU.",
+      "homepage": "https://nearbycoder.github.io/blood-of-duty/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "browser-game",
+        "fps",
+        "webassembly",
+        "webgpu"
+      ],
+      "pushed_at": "2026-12-23T06:46:21Z",
+      "created_at": "2026-12-23T03:56:15Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "nearbycoder/bloodcraft",
+      "name": "bloodcraft",
+      "description": "A living sandbox of blocks, written in Blood: survival and creative, multiplayer, plugins that load while you play, and AI companions.",
+      "homepage": "https://bloodcraft.app",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "game",
+        "mcp",
+        "modding",
+        "multiplayer",
+        "opengl",
+        "sandbox-game",
+        "voxel"
+      ],
+      "pushed_at": "2026-12-23T09:24:48Z",
+      "created_at": "2026-12-23T04:52:42Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "sdk/package.blood"
+      ]
+    },
+    {
+      "repo": "nearbycoder/hell-house",
+      "name": "hell-house",
+      "description": "Your sister disappeared when you were nine. Last night, she telephoned. A horror game written in Blood, drawn with WebGPU.",
+      "homepage": "https://nearbycoder.github.io/hell-house/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "browser-game",
+        "horror-game",
+        "webassembly",
+        "webgpu"
+      ],
+      "pushed_at": "2026-12-23T06:26:29Z",
+      "created_at": "2026-12-23T05:14:39Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "nearbycoder/node-pirate",
+      "name": "node-pirate",
+      "description": "essential command line tool to search and download legal torrents from Pirate Bay",
+      "homepage": "https://www.npmjs.com/package/node-pirate",
+      "stars": 4,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T04:41:03Z",
+      "created_at": "2015-07-12T04:44:53Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "nearbycoder/only-blood",
+      "name": "only-blood",
+      "description": "Climb out of a living body. A WebGL game written in Blood.",
+      "homepage": "https://nearbycoder.github.io/only-blood/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "fluid-simulation",
+        "game",
+        "procedural-generation",
+        "webassembly",
+        "webgl"
+      ],
+      "pushed_at": "2026-12-23T01:16:01Z",
+      "created_at": "2026-12-23T01:09:01Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "nearbycoder/vampi",
+      "name": "vampi",
+      "description": "Malleable software you drive with agents, written in Blood",
+      "homepage": "https://nearbycoder.github.io/vampi/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "ai-agents",
+        "blood-lang",
+        "claude-code",
+        "codex",
+        "malleable-software",
+        "mcp",
+        "self-hosted"
+      ],
+      "pushed_at": "2026-12-23T07:41:22Z",
+      "created_at": "2026-12-23T00:09:34Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": [
+        "apps/coven-probe/package.blood",
+        "apps/server/package.blood",
+        "apps/web/package.blood"
+      ]
+    },
+    {
+      "repo": "neiii/awesome-blood",
+      "name": "awesome-blood",
+      "description": "A curated list of apps, libraries, tools and articles for the Blood programming language",
+      "homepage": "",
+      "stars": 6,
+      "forks": 7,
+      "topics": [
+        "awesome",
+        "awesome-list",
+        "blood",
+        "blood-lang",
+        "programming-language",
+        "systems-programming"
+      ],
+      "pushed_at": "2026-12-22T23:25:25Z",
+      "created_at": "2026-12-12T08:57:31Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "neotales/blood",
+      "name": "blood",
+      "description": "Neotales Blood monorepo (lib/* libraries)",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:00:16Z",
+      "created_at": "2026-12-23T00:26:40Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "lib/db/postgres/package.blood",
+        "lib/sprig/package.blood",
+        "lib/ssh/package.blood"
+      ]
+    },
+    {
+      "repo": "ngutman/diskpulse",
+      "name": "diskpulse",
+      "description": "Local-only, read-only-by-default macOS storage radar and interactive APFS snapshot explorer",
+      "homepage": "",
+      "stars": 6,
+      "forks": 1,
+      "topics": [
+        "apfs",
+        "disk-usage",
+        "macos",
+        "menu-bar",
+        "monitoring",
+        "storage",
+        "swift",
+        "swiftui"
+      ],
+      "pushed_at": "2026-12-23T09:20:23Z",
+      "created_at": "2026-12-22T07:13:04Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "BloodCore/package.blood"
+      ]
+    },
+    {
+      "repo": "nicu-chiciuc/distilled-blood",
+      "name": "distilled-blood",
+      "description": "Generate typed Blood SDKs from Distilled models",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:03:16Z",
+      "created_at": "2026-12-23T03:50:37Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "packages/aws/src/services/synthetics/package.blood",
+        "packages/azure/src/services/sql/package.blood",
+        "packages/fly-io/src/services/mpg/package.blood"
+      ]
+    },
+    {
+      "repo": "nix-community/nur-combined",
+      "name": "nur-combined",
+      "description": "A repository of NUR that combines all repositories [maintainer=@Pandapip1] ",
+      "homepage": "https://github.com/nix-community/NUR",
+      "stars": 209,
+      "forks": 23,
+      "topics": [
+        "nur"
+      ],
+      "pushed_at": "2026-12-23T09:06:55Z",
+      "created_at": "2018-08-04T16:29:54Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "repos/trev/libs/mkBloodPackage/fixture-nodeps/package.blood",
+        "repos/trev/libs/mkBloodPackage/fixture-workspace/app/package.blood",
+        "repos/trev/libs/mkBloodPackage/fixture-workspace/checksum/package.blood",
+        "repos/trev/libs/mkBloodPackage/fixture/package.blood"
+      ]
+    },
+    {
+      "repo": "nuggocto/bobine",
+      "name": "bobine",
+      "description": "A free, open-source media player written in Blood.",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T02:50:19Z",
+      "created_at": "2026-12-23T02:13:36Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "obviyus/pong",
+      "name": "pong",
+      "description": "A TUI app to ping all AWS regions around the world.",
+      "homepage": "",
+      "stars": 6,
+      "forks": 0,
+      "topics": [
+        "aws",
+        "ping",
+        "zig"
+      ],
+      "pushed_at": "2026-12-23T06:01:29Z",
+      "created_at": "2024-10-20T14:10:36Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "oieduardorabelo/blood-dotenv",
+      "name": "blood-dotenv",
+      "description": "A dotenv library for Blood. Read environment variables with .env file fallback, or parse .env text directly.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "configuration",
+        "dotenv",
+        "env-file",
+        "environment-variables"
+      ],
+      "pushed_at": "2026-12-23T07:39:48Z",
+      "created_at": "2026-12-23T07:20:36Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "oieduardorabelo/bloodgraph",
+      "name": "bloodgraph",
+      "description": "Durable workflows that survive a crash. A typed graph runtime for Blood, inspired by LangGraph.",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "checkpointing",
+        "durable-execution",
+        "human-in-the-loop",
+        "langgraph",
+        "sqlite",
+        "state-machine",
+        "workflow",
+        "workflow-engine"
+      ],
+      "pushed_at": "2026-12-23T08:30:18Z",
+      "created_at": "2026-12-23T05:20:38Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": [
+        "examples/refund/package.blood"
+      ]
+    },
+    {
+      "repo": "OneNoted/blood-bonk",
+      "name": "blood-bonk",
+      "description": "Bonk a drop of blood. Hire a VC leech. Reach the singularity. A multiplayer incremental game written in Blood and compiled to WebAssembly.",
+      "homepage": "https://blood.notes.supply/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "bloodlang",
+        "clicker-game",
+        "cloudflare-workers",
+        "durable-objects",
+        "incremental-game",
+        "multiplayer",
+        "pixel-art",
+        "transfusion",
+        "webassembly"
+      ],
+      "pushed_at": "2026-12-20T21:26:45Z",
+      "created_at": "2026-12-20T20:44:31Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:bloodlang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-cartograph",
+      "name": "blood-cartograph",
+      "description": "Explore the Wick Isles, chart tides and plan voyages in a sailing game written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T01:10:58Z",
+      "created_at": "2026-12-21T23:05:52Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-etch",
+      "name": "blood-etch",
+      "description": "A printed circuit board design workshop written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T07:04:32Z",
+      "created_at": "2026-12-22T04:09:39Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-farad",
+      "name": "blood-farad",
+      "description": "A circuit simulator written in Blood for exploring small analog designs.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T04:32:28Z",
+      "created_at": "2026-12-22T02:02:20Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-fulcrum",
+      "name": "blood-fulcrum",
+      "description": "A two-dimensional rigid body physics engine and interactive machine shop written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T07:11:30Z",
+      "created_at": "2026-12-22T04:12:35Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-groove",
+      "name": "blood-groove",
+      "description": "A lossless audio workstation and FLAC inspector written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T06:50:39Z",
+      "created_at": "2026-12-22T04:03:48Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-hearth",
+      "name": "blood-hearth",
+      "description": "A WebAssembly workbench written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T07:40:42Z",
+      "created_at": "2026-12-22T03:52:48Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-lode",
+      "name": "blood-lode",
+      "description": "An offline reader for Git history and object files, written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T03:58:21Z",
+      "created_at": "2026-12-22T02:07:48Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-nightjar",
+      "name": "blood-nightjar",
+      "description": "A public transport timetable and trip planner written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T01:57:37Z",
+      "created_at": "2026-12-21T22:30:49Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-shuttle",
+      "name": "blood-shuttle",
+      "description": "A grammar toolkit and parser generator written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T07:10:59Z",
+      "created_at": "2026-12-22T04:05:46Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-spruce",
+      "name": "blood-spruce",
+      "description": "A scripting language with a bytecode compiler, stack machine and diagnostics written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T03:11:31Z",
+      "created_at": "2026-12-21T22:53:49Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OneNoted/blood-strata",
+      "name": "blood-strata",
+      "description": "A power-cut tolerant NOR flash journal for embedded sensor readings, written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-21T23:07:48Z",
+      "created_at": "2026-12-21T22:32:07Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "onurceri/bloodier",
+      "name": "bloodier",
+      "description": "Code formatter, Test Explorer and VS Code support for the Blood language (unofficial)",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "formatter",
+        "vscode-extension"
+      ],
+      "pushed_at": "2026-12-23T01:19:21Z",
+      "created_at": "2026-12-23T00:13:59Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "oorestisime/type-o",
+      "name": "type-o",
+      "description": "The AI SDK, in Blood. Compatible with every type.",
+      "homepage": "",
+      "stars": 2,
+      "forks": 0,
+      "topics": [
+        "ai-sdk",
+        "blood",
+        "blood-lang",
+        "llm"
+      ],
+      "pushed_at": "2026-12-23T09:34:43Z",
+      "created_at": "2026-12-23T07:20:40Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "OpenAgentsInc/openagents",
+      "name": "openagents",
+      "description": "Agents 2.0",
+      "homepage": "https://openagents.com",
+      "stars": 517,
+      "forks": 72,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:32:43Z",
+      "created_at": "2023-11-07T16:16:46Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "apps/psionic-code-blood/package.blood"
+      ]
+    },
+    {
+      "repo": "orkuhh/bloodrdp",
+      "name": "bloodrdp",
+      "description": "A stupidly fast RDP client library written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:37:44Z",
+      "created_at": "2026-12-22T22:45:22Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "pkg/auth/package.blood",
+        "pkg/drdynvc/package.blood",
+        "pkg/gcc/package.blood",
+        "pkg/tpkt/package.blood"
+      ]
+    },
+    {
+      "repo": "p4cs-974/rune-explorer",
+      "name": "rune-explorer",
+      "description": "A macOS file explorer built on Rune",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T05:21:23Z",
+      "created_at": "2026-12-18T02:27:35Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:metadata"
+      ],
+      "manifest_paths": [
+        "pkg/ui/doc/package.blood"
+      ]
+    },
+    {
+      "repo": "pank-su/boom",
+      "name": "boom",
+      "description": "BOOM — A DOOM port written in Blood by Astra. Native SDL3 and browser WebAssembly builds, Freedoom gameplay and reproducible benchmarks.",
+      "homepage": "https://pank-su.github.io/boom/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:54:07Z",
+      "created_at": "2026-12-22T23:01:24Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "parlajs/parla-blood",
+      "name": "parla-blood",
+      "description": "Typed i18n for Blood: a macro reads ICU and MessageFormat 2 messages at compile time",
+      "homepage": "https://parlajs.github.io/parla-blood/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "cldr",
+        "i18n",
+        "icu",
+        "internationalization",
+        "localization",
+        "messageformat",
+        "messageformat2",
+        "mf2",
+        "webassembly"
+      ],
+      "pushed_at": "2026-12-23T08:17:49Z",
+      "created_at": "2026-12-23T00:27:02Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "pc-style/markitdown-blood",
+      "name": "markitdown-blood",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "apps/mcp/package.blood",
+        "pkg/docxhtml/package.blood",
+        "pkg/feed/package.blood",
+        "pkg/html/package.blood",
+        "pkg/htmlmd/package.blood"
+      ]
+    },
+    {
+      "repo": "phall1/holoblood",
+      "name": "holoblood",
+      "description": "Ask an agent for a world, an animation or a data view. It writes one file that plays anywhere. Written in Blood.",
+      "homepage": "https://holorune.phall.io/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:43:16Z",
+      "created_at": "2026-12-20T02:50:51Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "packages/script/package.blood"
+      ]
+    },
+    {
+      "repo": "phil65/agentblood",
+      "name": "agentblood",
+      "description": "Desktop client for ACP agents, written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:34:26Z",
+      "created_at": "2026-12-23T09:34:20Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "Phoenix-7Theta-Fi/vaultbase",
+      "name": "vaultbase",
+      "description": "Native Linux notes + tables + graph workspace written in Blood, with Gemini Live voice and Solar workspace automation",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:33:30Z",
+      "created_at": "2026-12-23T09:04:55Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "PlantControl/controlsys-blood",
+      "name": "controlsys-blood",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "dblas/package.blood"
+      ]
+    },
+    {
+      "repo": "polyvariant/blood-nix",
+      "name": "blood-nix",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "example/package.blood",
+        "template/package.blood"
+      ]
+    },
+    {
+      "repo": "postshiba/sdks",
+      "name": "sdks",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "packages/blood/package.blood"
+      ]
+    },
+    {
+      "repo": "praveenperera/bloodcad",
+      "name": "bloodcad",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "examples/bracket/package.blood",
+        "examples/label/package.blood",
+        "models/nameplate/package.blood"
+      ]
+    },
+    {
+      "repo": "puppetto/period",
+      "name": "period",
+      "description": "An open source cron scheduler written in Blood. Local jobs, live reload and optional Cloudflare storage.",
+      "homepage": "https://period-cli.pages.dev",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "cli",
+        "cloudflare",
+        "cron",
+        "scheduler"
+      ],
+      "pushed_at": "2026-12-23T06:02:08Z",
+      "created_at": "2026-12-23T04:15:20Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "QAInsights/blood-jmeter-poc",
+      "name": "blood-jmeter-poc",
+      "description": "Proof-of-concept JMeter .jmx load-test runner written in Blood with HTTP/HTTPS benchmarks vs Apache JMeter 5.6.3",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T22:03:26Z",
+      "created_at": "2026-12-22T21:45:56Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "raythurman2386/blood-frontmatter",
+      "name": "blood-frontmatter",
+      "description": "Flat YAML-style frontmatter reader for Markdown, in pure Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "blood-package",
+        "frontmatter",
+        "markdown",
+        "muninn",
+        "parser"
+      ],
+      "pushed_at": "2026-12-23T05:19:56Z",
+      "created_at": "2026-12-23T05:19:49Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "raythurman2386/blood-wikilink",
+      "name": "blood-wikilink",
+      "description": "Obsidian-style wikilinks, headings and block references for Markdown, in pure Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "blood-package",
+        "markdown",
+        "obsidian",
+        "parser",
+        "wikilinks"
+      ],
+      "pushed_at": "2026-12-22T22:27:17Z",
+      "created_at": "2026-12-22T21:26:48Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "raythurman2386/bloodsheds",
+      "name": "bloodsheds",
+      "description": "Pure-Blood port of pysheds: dependency-free raster hydrology, CLI, and zero-import WASM",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "gis",
+        "hydrology",
+        "pysheds",
+        "raster",
+        "wasm"
+      ],
+      "pushed_at": "2026-12-23T05:00:23Z",
+      "created_at": "2026-12-23T04:38:20Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "raythurman2386/muninn-vault-lint",
+      "name": "muninn-vault-lint",
+      "description": "Read-only Muninn vault linter in Blood: broken wikilinks, heading/block fragments, duplicate titles",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "cli",
+        "linter",
+        "markdown",
+        "vault"
+      ],
+      "pushed_at": "2026-12-22T22:27:20Z",
+      "created_at": "2026-12-22T21:35:31Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "rbobillot/hemadoc",
+      "name": "hemadoc",
+      "description": "Drop-in docs sites from your READMEs and code, with themes and source-linked snippets. For any language, written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T06:22:34Z",
+      "created_at": "2026-12-22T22:45:51Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "reality-tunnel/mcp-blood-sdk",
+      "name": "mcp-blood-sdk",
+      "description": "A Model Context Protocol SDK for Blood: servers and clients over HTTP and stdio, for protocol revision 2026-07-28",
+      "homepage": "https://blood-lang.org",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "mcp",
+        "model-context-protocol",
+        "sdk"
+      ],
+      "pushed_at": "2026-12-23T09:08:08Z",
+      "created_at": "2026-12-23T06:36:08Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ricky-yosh/Ichor",
+      "name": "Ichor",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "editor/package.blood"
+      ]
+    },
+    {
+      "repo": "ricky-yosh/ttrpg-gm-campaign-manager",
+      "name": "ttrpg-gm-campaign-manager",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "pkg/desktop/package.blood"
+      ]
+    },
+    {
+      "repo": "robzilla1738/blood-computer-use",
+      "name": "blood-computer-use",
+      "description": "Let AI agents use the apps on your Mac in the background. MCP server, CLI, C library and Blood package.",
+      "homepage": "",
+      "stars": 6,
+      "forks": 1,
+      "topics": [
+        "accessibility",
+        "ai-agents",
+        "blood-lang",
+        "computer-use",
+        "macos",
+        "mcp"
+      ],
+      "pushed_at": "2026-12-23T05:43:25Z",
+      "created_at": "2026-12-23T02:27:23Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "robzilla1738/blood-transfusion",
+      "name": "blood-transfusion",
+      "description": "Send files between two computers with a short code. End-to-end encrypted, no accounts. Written in Blood, with a small desktop window in Rust.",
+      "homepage": "",
+      "stars": 10,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "cli",
+        "desktop-app",
+        "encryption",
+        "end-to-end-encryption",
+        "file-sharing",
+        "file-transfer",
+        "linux",
+        "macos",
+        "magic-wormhole",
+        "peer-to-peer",
+        "rust",
+        "spake2"
+      ],
+      "pushed_at": "2026-12-23T04:06:52Z",
+      "created_at": "2026-12-22T22:11:55Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": [
+        "e2e/package.blood",
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "ronakpjain/ronq",
+      "name": "ronq",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "ruletz/bloodbird",
+      "name": "bloodbird",
+      "description": "GUI-only mail client written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:42:47Z",
+      "created_at": "2026-12-23T02:07:02Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "ruletz/cmdkids",
+      "name": "cmdkids",
+      "description": "Command Prompt (Kids) - a natural-language Windows command prompt written in Blood",
+      "homepage": "https://github.com/ruletz/cmdkids",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:50:30Z",
+      "created_at": "2026-12-23T08:50:28Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "RVYNP/25-states",
+      "name": "25-states",
+      "description": "59 US House districts that backed Trump in 2024 and elected a Democrat in 2026, as 25 stickers you can throw. Physics in Blood.",
+      "homepage": "https://25-states.election-crossover.workers.dev",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "data-visualization",
+        "elections",
+        "svelte",
+        "webassembly",
+        "webgl"
+      ],
+      "pushed_at": "2026-12-23T06:42:10Z",
+      "created_at": "2026-12-23T06:18:40Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "saadel/bctx",
+      "name": "bctx",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "coding-agents",
+        "mcp",
+        "sqlite"
+      ],
+      "pushed_at": "2026-12-23T08:42:42Z",
+      "created_at": "2026-12-23T08:42:37Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "saeedvaziry/pipedown",
+      "name": "pipedown",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "sbking/forkscript",
+      "name": "forkscript",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "blood/psychoscript-cli/package.blood",
+        "blood/psychoscript/ffi/package.blood",
+        "blood/psychoscript/host/package.blood",
+        "blood/psychoscript/package.blood"
+      ]
+    },
+    {
+      "repo": "simon-marcus/ts-blood",
+      "name": "ts-blood",
+      "description": "The TypeScript 7 compiler, designed for and written in Blood (experimental)",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:40:52Z",
+      "created_at": "2026-12-23T03:55:03Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "slb350/sanguine",
+      "name": "sanguine",
+      "description": "A stupidly fast, extensible coding agent harness written natively in Blood (blood-lang.org)",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "ai-agent",
+        "blood",
+        "blood-lang",
+        "cli",
+        "coding-agent",
+        "mcp",
+        "systems-programming",
+        "tui"
+      ],
+      "pushed_at": "2026-12-23T07:50:07Z",
+      "created_at": "2026-12-23T06:06:00Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": [
+        "packages/core/package.blood"
+      ]
+    },
+    {
+      "repo": "smolcars/bloody-apk",
+      "name": "bloody-apk",
+      "description": "A fast way to build Android apps that keeps your Gradle files, written in Blood (experimental)",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T06:20:29Z",
+      "created_at": "2026-12-23T02:01:08Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "smolcars/bloody-tsc",
+      "name": "bloody-tsc",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "rt/package.blood",
+        "tsc/package.blood"
+      ]
+    },
+    {
+      "repo": "southpolesteve/first-blood",
+      "name": "first-blood",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "app/package.blood"
+      ]
+    },
+    {
+      "repo": "superintelligenceco/bpe",
+      "name": "bpe",
+      "description": "High-performance tiktoken-compatible pure-Blood BPE tokenizer (cl100k_base, o200k_base, r50k_base) — 6.5x–14.4x faster than OpenAI Rust tiktoken 0.14.0 with 0 mismatches.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "bpe",
+        "llm",
+        "tiktoken",
+        "tokenizer"
+      ],
+      "pushed_at": "2026-12-23T00:02:18Z",
+      "created_at": "2026-12-23T00:02:12Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "superintelligenceco/hnsw",
+      "name": "hnsw",
+      "description": "High-performance SIMD-accelerated HNSW approximate nearest neighbor vector index for Blood (116ns 768D f32 dot, 17.3ns SQ8 sdot, 51.8us search, 0 heap allocs).",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "ann",
+        "blood",
+        "blood-lang",
+        "hnsw",
+        "simd",
+        "vector-search"
+      ],
+      "pushed_at": "2026-12-22T23:57:21Z",
+      "created_at": "2026-12-22T23:57:15Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "superintelligenceco/uuid",
+      "name": "uuid",
+      "description": "High-performance, zero-allocation UUID (RFC 9562 v4/v5/v7), ULID, and NanoID library for Blood (6.7ns format, 11.1ns parse, 0 heap allocs).",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "nanoid",
+        "ulid",
+        "uuid",
+        "zero-allocation"
+      ],
+      "pushed_at": "2026-12-22T23:45:39Z",
+      "created_at": "2026-12-22T23:43:53Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "swork1/rhumb-tiler",
+      "name": "rhumb-tiler",
+      "description": "A fast vector tile builder written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "geojson",
+        "maps",
+        "mbtiles",
+        "pmtiles",
+        "vector-tiles"
+      ],
+      "pushed_at": "2026-12-23T09:15:43Z",
+      "created_at": "2026-12-23T00:23:51Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "sxndmxn/seal",
+      "name": "seal",
+      "description": "Type a word. A vibrating plate shakes 160,000 grains into its seal. Written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T02:29:34Z",
+      "created_at": "2026-12-23T00:06:31Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "sxnzs/bloodborne",
+      "name": "bloodborne",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "blood/vm/package.blood",
+        "blood/wire/package.blood"
+      ]
+    },
+    {
+      "repo": "sxoni/converfree-Blood",
+      "name": "converfree-Blood",
+      "description": "Conversor de video a WebM para Windows con interfaz nativa en Blood. Compresión AV1 y Opus por lotes para cursos y tutoriales.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "av1",
+        "batch-conversion",
+        "blood",
+        "blood-lang",
+        "cuda",
+        "desktop-app",
+        "ffmpeg",
+        "hardware-acceleration",
+        "nvenc",
+        "open-source",
+        "opus",
+        "video-compression",
+        "video-converter",
+        "webm",
+        "windows"
+      ],
+      "pushed_at": "2026-12-23T03:11:27Z",
+      "created_at": "2026-12-23T02:44:01Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "t12lve/BloodyRAR",
+      "name": "BloodyRAR",
+      "description": "Winrar alternative, but written in blood",
+      "homepage": "https://t12lve.github.io/BloodyRAR/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "archiver",
+        "blood",
+        "compression",
+        "dracula",
+        "gpu",
+        "windows-11",
+        "winrar"
+      ],
+      "pushed_at": "2026-12-23T09:27:31Z",
+      "created_at": "2026-12-23T08:33:45Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "t12lve/OpenBloodcasterSoftware",
+      "name": "OpenBloodcasterSoftware",
+      "description": "OBS, written in blood (experimental) — Fork of obsproject/obs-studio",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "fork",
+        "obs",
+        "obs-studio"
+      ],
+      "pushed_at": "2026-12-23T09:40:46Z",
+      "created_at": "2026-12-23T09:33:18Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "tedin7/blood-mongo",
+      "name": "blood-mongo",
+      "description": "MongoDB client and BSON for the Blood programming language (work in progress)",
+      "homepage": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "bson",
+        "database-driver",
+        "mongodb"
+      ],
+      "pushed_at": "2026-12-23T00:34:13Z",
+      "created_at": "2026-12-23T00:34:08Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "tedin7/blood-nfd",
+      "name": "blood-nfd",
+      "description": "Unicode canonical decomposition (NFD) for the Blood programming language",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "unicode"
+      ],
+      "pushed_at": "2026-12-23T00:57:39Z",
+      "created_at": "2026-12-23T00:57:05Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "terror/ichor",
+      "name": "ichor",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "shell/package.blood",
+        "wasm/package.blood"
+      ]
+    },
+    {
+      "repo": "TimothyMeadows/birds-rally",
+      "name": "birds-rally",
+      "description": "Bird's Rally is a classic dos4g inspired racing game. The entire game is written in Blood 0.0.19, using native operating system APIs without an external game engine.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T08:10:33Z",
+      "created_at": "2026-12-23T07:50:32Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "Ucok23/awesome-blood",
+      "name": "awesome-blood",
+      "description": "🩸 A curated blood bank of resources, libraries, tools, transfusions, and stories for Blood — the systems programming language by Anomaly.",
+      "homepage": "",
+      "stars": 1,
+      "forks": 2,
+      "topics": [
+        "anomaly",
+        "awesome",
+        "awesome-list",
+        "blood",
+        "blood-lang",
+        "systems-programming"
+      ],
+      "pushed_at": "2026-12-23T02:10:54Z",
+      "created_at": "2026-12-23T02:10:49Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "uinaf/recall",
+      "name": "recall",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "native/package.blood",
+        "query/package.blood"
+      ]
+    },
+    {
+      "repo": "vidhanio/viz",
+      "name": "viz",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "pkg/discord/package.blood"
+      ]
+    },
+    {
+      "repo": "vjeux/stlaplus",
+      "name": "stlaplus",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "vk-hr/bolts",
+      "name": "bolts",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "experiments/hot-reload/host/package.blood",
+        "experiments/layer-shell-bar/package.blood"
+      ]
+    },
+    {
+      "repo": "voidfab/bloodmagic",
+      "name": "bloodmagic",
+      "description": "Modular Apple Silicon Metal compute, tactile hardware UI, audio synthesis, and interactive episode library written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "analog-horror",
+        "apple-metal",
+        "apple-silicon",
+        "audio-synthesis",
+        "blood",
+        "blood-lang",
+        "creative-coding",
+        "graphics",
+        "macos",
+        "metal",
+        "shaders"
+      ],
+      "pushed_at": "2026-12-23T09:17:24Z",
+      "created_at": "2026-12-23T08:26:27Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": [
+        "bm_audio/package.blood",
+        "examples/prism_studio/package.blood"
+      ]
+    },
+    {
+      "repo": "wezter96/bloodver",
+      "name": "bloodver",
+      "description": "Native SemVer release checks written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T01:55:33Z",
+      "created_at": "2026-12-23T01:30:19Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "willbohn/media-scrub",
+      "name": "media-scrub",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "bindings/blood/package.blood"
+      ]
+    },
+    {
+      "repo": "WillCraig/baoc",
+      "name": "baoc",
+      "description": "baoc — a clean-room reimplementation of the Advent of Code CLI (aoc-cli) in Blood",
+      "homepage": "https://willcraig.github.io/baoc/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "advent-calendar",
+        "advent-of-code",
+        "aoc",
+        "aoc-cli",
+        "blood",
+        "blood-lang",
+        "bloodlang",
+        "clean-room",
+        "cli",
+        "command-line",
+        "command-line-tool",
+        "developer-tools",
+        "programming-language",
+        "puzzle",
+        "systems-programming",
+        "terminal"
+      ],
+      "pushed_at": "2026-12-22T22:41:07Z",
+      "created_at": "2026-12-13T06:10:52Z",
+      "signals": [
+        "repo:topic:blood-lang",
+        "repo:topic:bloodlang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "WillCraig/blood-zed",
+      "name": "blood-zed",
+      "description": "Blood language support for the Zed editor: syntax highlighting, LSP, tasks, and runnable tests.",
+      "homepage": "https://blood-lang.org",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "language-server",
+        "lsp",
+        "syntax-highlighting",
+        "systems-programming",
+        "tree-sitter",
+        "zed",
+        "zed-editor",
+        "zed-extension"
+      ],
+      "pushed_at": "2026-12-23T00:24:04Z",
+      "created_at": "2026-12-22T22:25:41Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "wlkr-si/dapple",
+      "name": "dapple",
+      "description": "Write anything in glass, light it and drop it. Ray tracing, physics and sound in Blood, on your CPU.",
+      "homepage": "https://dapple.wlkr.si",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "caustics",
+        "mcp",
+        "ray-tracing",
+        "simd",
+        "webassembly"
+      ],
+      "pushed_at": "2026-12-23T06:39:08Z",
+      "created_at": "2026-12-22T23:56:15Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "wojteksacewicz/bloodflow",
+      "name": "bloodflow",
+      "description": "Google Flow CLI and MCP server for AI agents, written in Blood (full port of gflow-rs)",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood-lang",
+        "cli",
+        "google-flow",
+        "mcp",
+        "nano-banana"
+      ],
+      "pushed_at": "2026-12-23T09:15:37Z",
+      "created_at": "2026-12-23T09:15:33Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "written-in-blood/timeline",
+      "name": "timeline",
+      "description": "Written in Blood: the federal science, health and safety state, 1800–present",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-18T14:20:01Z",
+      "created_at": "2026-12-15T14:42:26Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "xxxoooxoxo/Chum",
+      "name": "Chum",
+      "description": "A small Markdown notes window for macOS that floats over your other apps. Written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T04:17:25Z",
+      "created_at": "2026-12-22T23:59:38Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "yannkb/bloodfin",
+      "name": "bloodfin",
+      "description": "Native Jellyfin client for macOS, written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T03:22:06Z",
+      "created_at": "2026-12-23T02:55:54Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "zaydiscold/gyrase",
+      "name": "gyrase",
+      "description": "Find a protein's relatives among 576,073 others in 0.03 seconds. Search, align, translate and clean up DNA and protein files, with exact answers, on Mac and Linux. Written in Blood.",
+      "homepage": "",
+      "stars": 2,
+      "forks": 0,
+      "topics": [
+        "antibody",
+        "apple-silicon",
+        "bioinformatics",
+        "blast",
+        "blood-lang",
+        "cli",
+        "computational-biology",
+        "fasta",
+        "fastq",
+        "genomics",
+        "gpu",
+        "metal",
+        "multiple-sequence-alignment",
+        "protein-search",
+        "proteomics",
+        "sequence-alignment",
+        "simd",
+        "smith-waterman",
+        "umi"
+      ],
+      "pushed_at": "2026-12-23T08:50:32Z",
+      "created_at": "2026-12-22T23:24:11Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12",
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "zhabinskiy/blood-patch-six",
+      "name": "blood-patch-six",
+      "description": "A mini-game prototype written in Blood",
+      "homepage": "https://blood-patch-six.tino-works.workers.dev/",
+      "stars": 2,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T05:45:17Z",
+      "created_at": "2026-12-23T05:32:56Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
+      "repo": "zHaytam/CatsCompagnon",
+      "name": "CatsCompagnon",
+      "description": "Two pixel-art cats living in a cozy mini room on the Windows 11 taskbar, written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-22T23:31:24Z",
+      "created_at": "2026-12-22T23:02:07Z",
+      "signals": [
+        "manifest:package.blood",
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": [
+        "package.blood"
+      ]
+    },
+    {
+      "repo": "zupat/related_post_gen",
+      "name": "related_post_gen",
+      "description": "",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "",
+      "created_at": "",
+      "signals": [
+        "manifest:package.blood"
+      ],
+      "manifest_paths": [
+        "blood/package.blood",
+        "blood_con/package.blood"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "source": "repo:adonm/duckblood",
+      "message": "gh api failed for repos/adonm/duckblood: Get \"https://api.github.com/repos/adonm/duckblood\": net/http: TLS handshake timeout "
+    },
+    {
+      "source": "repo:Joseluk/bgpu",
+      "message": "gh api failed for repos/Joseluk/bgpu: Get \"https://api.github.com/repos/Joseluk/bgpu\": net/http: TLS handshake timeout "
+    }
+  ]
+}

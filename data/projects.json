@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {
+      "repo": "OneNoted/blood-apogee",
+      "name": "Apogee",
+      "category": "Apps",
+      "description": "A 3D mountain flight game about flying a mail courier, exported as a single offline HTML file."
+    },
+    {
+      "repo": "OneNoted/blood-atoll",
+      "name": "Atoll",
+      "category": "Apps",
+      "description": "Builds, inspects and checks FAT disk images in regular files."
+    },
+    {
+      "repo": "hyein-cbio/bless",
+      "name": "bless",
+      "category": "Apps",
+      "description": "A terminal pager for fast navigation of large text and BGZF-compressed files."
+    },
+    {
+      "repo": "robzilla1738/blood-transfusion",
+      "name": "Blood Transfusion",
+      "category": "Apps",
+      "description": "Sends files between two computers with a short code, end-to-end encrypted and account-free, with a small Rust desktop window."
+    },
+    {
+      "repo": "QAInsights/blood-jmeter-poc",
+      "name": "blood-jmeter",
+      "category": "Apps",
+      "description": "A proof-of-concept load-test runner that takes Apache JMeter .jmx plans and writes .jtl results."
+    },
+    {
+      "repo": "nearbycoder/bloodcraft",
+      "name": "Bloodcraft",
+      "category": "Apps",
+      "description": "A sandbox of blocks written in Blood with survival and creative modes, multiplayer, live-loaded plugins and AI companions."
+    },
+    {
+      "repo": "praveenperera/bloodground",
+      "name": "Bloodground",
+      "category": "Apps",
+      "description": "Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
+    },
+    {
+      "repo": "luiscleto/bloodsweeper",
+      "name": "Bloodsweeper",
+      "category": "Apps",
+      "description": "Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included."
+    },
+    {
+      "repo": "OxFrancesco/blotion",
+      "name": "Blotion",
+      "category": "Apps",
+      "description": "An unofficial, early port of Remotion's core idea: make videos with code, with no browser or GPU."
+    },
+    {
+      "repo": "OneNoted/blood-bonk",
+      "name": "Bonk",
+      "category": "Apps",
+      "description": "A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply."
+    },
+    {
+      "repo": "OneNoted/blood-cartograph",
+      "name": "Cartograph",
+      "category": "Apps",
+      "description": "A single-player sailing and trading game set in a deterministic island world, playable offline in the browser."
+    },
+    {
+      "repo": "OneNoted/blood-daybook",
+      "name": "Daybook",
+      "category": "Apps",
+      "description": "A local calendar planner that combines iCalendar schedules and finds meeting times across time zones."
+    },
+    {
+      "repo": "nicolasLuduena/envbro",
+      "name": "envbro",
+      "category": "Apps",
+      "description": "An encrypted local vault for development keys that you and your coding agents can look up or inject into commands."
+    },
+    {
+      "repo": "OneNoted/blood-etch",
+      "name": "Etch",
+      "category": "Apps",
+      "description": "A workshop for two-layer printed circuit boards, with routing, clearance checks and KiCad exchange."
+    },
+    {
+      "repo": "OneNoted/blood-farad",
+      "name": "Farad",
+      "category": "Apps",
+      "description": "A circuit simulator for exploring small analog designs described in text files."
+    },
+    {
+      "repo": "OneNoted/blood-folio",
+      "name": "Folio",
+      "category": "Apps",
+      "description": "An offline spreadsheet with a browser editor and command line that exchanges live formulas with XLSX and ODS."
+    },
+    {
+      "repo": "OneNoted/blood-galley",
+      "name": "Galley",
+      "category": "Apps",
+      "description": "A typesetting engine that turns manuscripts into paginated, searchable PDFs."
+    },
+    {
+      "repo": "OneNoted/blood-groove",
+      "name": "Groove",
+      "category": "Apps",
+      "description": "A lossless audio workstation that encodes and decodes FLAC and edits recordings down to individual samples."
+    },
+    {
+      "repo": "zaydiscold/gyrase",
+      "name": "Gyrase",
+      "category": "Apps",
+      "description": "Searches, aligns, translates and cleans up DNA and protein files, finding a protein's relatives among 576,073 others."
+    },
+    {
+      "repo": "OneNoted/blood-hearth",
+      "name": "Hearth",
+      "category": "Apps",
+      "description": "A WebAssembly workbench that traces exported values to the instructions and file offsets that produced them."
+    },
+    {
+      "repo": "terror/ichor",
+      "name": "ichor",
+      "category": "Apps",
+      "description": "A JavaScript engine in pure Blood."
+    },
+    {
+      "repo": "OneNoted/blood-kestrel",
+      "name": "Kestrel",
+      "category": "Apps",
+      "description": "Tools for assembling, linking and testing small RISC-V firmware images."
+    },
+    {
+      "repo": "OneNoted/blood-lantern",
+      "name": "Lantern",
+      "category": "Apps",
+      "description": "A local full-text search engine for source trees, manuals and archives, with saved indexes."
+    },
+    {
+      "repo": "OneNoted/blood-lode",
+      "name": "Lode",
+      "category": "Apps",
+      "description": "An offline reader for Git history and object files."
+    },
+    {
+      "repo": "MarrowMC/marrow",
+      "name": "Marrow",
+      "category": "Apps",
+      "description": "A standalone Minecraft mod loader written in Blood, with fast startup, live reload and built-in headless testing."
+    },
+    {
+      "repo": "Mvrxel/bloody-mrkdwn",
+      "name": "mrkdwn",
+      "category": "Apps",
+      "description": "A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example."
+    },
+    {
+      "repo": "raythurman2386/muninn-vault-lint",
+      "name": "muninn-vault-lint",
+      "category": "Apps",
+      "description": "Read-only Markdown vault linter in pure Blood: broken wikilinks, missing heading and block fragments, duplicate titles, JSON reports and Muninn-compatible --list-links."
+    },
+    {
+      "repo": "inxilpro/napkin",
+      "name": "Napkin",
+      "category": "Apps",
+      "description": "A notepad calculator for macOS in the spirit of Soulver and Numi: type maths in plain words and see answers as you go."
+    },
+    {
+      "repo": "OneNoted/blood-nightjar",
+      "name": "Nightjar",
+      "category": "Apps",
+      "description": "A public transport journey planner that runs locally on GTFS timetables."
+    },
+    {
+      "repo": "OneNoted/blood-optic",
+      "name": "Optic",
+      "category": "Apps",
+      "description": "A raster engine and image compositor driven by a text scene language."
+    },
+    {
+      "repo": "saeedvaziry/pipedown",
+      "name": "PipeDown",
+      "category": "Apps",
+      "description": "A macOS app that mutes every microphone when you squeeze your AirPods stem, in any app."
+    },
+    {
+      "repo": "OneNoted/blood-quarry",
+      "name": "Quarry",
+      "category": "Apps",
+      "description": "A small relational database that runs SQL queries over CSV files."
+    },
+    {
+      "repo": "kkondaurov/rebound",
+      "name": "Rebound",
+      "category": "Apps",
+      "description": "A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side."
+    },
+    {
+      "repo": "OneNoted/blood-ridgeline",
+      "name": "Ridgeline",
+      "category": "Apps",
+      "description": "A terrain workbench for elevation grids, with catchments, contours, routes and lines of sight."
+    },
+    {
+      "repo": "OneNoted/blood-rivet",
+      "name": "Rivet",
+      "category": "Apps",
+      "description": "A parametric solid modeler for parts, assemblies and technical drawings, with STL export."
+    },
+    {
+      "repo": "binoverfl0w/senn-waybar",
+      "name": "senn-waybar",
+      "category": "Apps",
+      "description": "An unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup."
+    },
+    {
+      "repo": "binoverfl0w/sennctl",
+      "name": "sennctl",
+      "category": "Apps",
+      "description": "An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices."
+    },
+    {
+      "repo": "OneNoted/blood-shuttle",
+      "name": "Shuttle",
+      "category": "Apps",
+      "description": "A grammar toolkit that generates standalone Blood parsers and helps debug LR conflicts."
+    },
+    {
+      "repo": "OneNoted/blood-soundloom",
+      "name": "Soundloom",
+      "category": "Apps",
+      "description": "A text score sequencer and synthesizer that renders music to audio."
+    },
+    {
+      "repo": "nearbycoder/vampi",
+      "name": "Vampi",
+      "category": "Apps",
+      "description": "Malleable software driven by agents, written in Blood."
+    },
+    {
+      "repo": "adonm/vixen",
+      "name": "Vixen",
+      "category": "Apps",
+      "description": "An experimental web browser for reading, with its own HTML, CSS and JavaScript engines."
+    },
+    {
+      "repo": "bentonow/bento-blood",
+      "name": "Bento for Blood",
+      "category": "Libraries",
+      "description": "An experimental SDK for the Bento email API: send mail, manage subscribers and track events."
+    },
+    {
+      "repo": "Joseluk/bgpu",
+      "name": "bgpu",
+      "category": "Libraries",
+      "description": "An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet."
+    },
+    {
+      "repo": "atbender/blood-kernels",
+      "name": "blood-kernels",
+      "category": "Libraries",
+      "description": "Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API."
+    },
+    {
+      "repo": "0xZKnw/blood-metal",
+      "name": "blood-metal",
+      "category": "Libraries",
+      "description": "Typed Apple Metal compute bindings, with precompiled kernels and benchmarks."
+    },
+    {
+      "repo": "oieduardorabelo/bloodgraph",
+      "name": "Bloodgraph",
+      "category": "Libraries",
+      "description": "Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph."
+    },
+    {
+      "repo": "orkuhh/bloodrdp",
+      "name": "BloodRDP",
+      "category": "Libraries",
+      "description": "An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited."
+    },
+    {
+      "repo": "Den1zzDev/gdblood",
+      "name": "gdblood",
+      "category": "Libraries",
+      "description": "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
+    },
+    {
+      "repo": "infinitytmbots/humanize.blood",
+      "name": "humanize.blood",
+      "category": "Libraries",
+      "description": "Formats numbers, byte sizes, durations and times as readable text for Blood programs."
+    },
+    {
+      "repo": "postshiba/postshiba-blood",
+      "name": "PostShiba for Blood",
+      "category": "Libraries",
+      "description": "An experimental client for the PostShiba email API, with stubs for testing sends offline."
+    },
+    {
+      "repo": "OneNoted/blood-strata",
+      "name": "Strata",
+      "category": "Libraries",
+      "description": "A power-cut tolerant NOR flash journal for sensor readings, with a small file store."
+    },
+    {
+      "repo": "jmeyers35/temporal-blood",
+      "name": "temporal-blood",
+      "category": "Libraries",
+      "description": "An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC."
+    },
+    {
+      "repo": "oorestisime/type-o",
+      "name": "type-o",
+      "category": "Libraries",
+      "description": "An AI SDK for Blood that aims to be compatible with every type."
+    },
+    {
+      "repo": "Siemko/uap-blood",
+      "name": "uap-blood",
+      "category": "Libraries",
+      "description": "Browser, operating system and device detection from user agent strings, ported from uap-go."
+    },
+    {
+      "repo": "third774/violet-blood",
+      "name": "Violet Blood",
+      "category": "Libraries",
+      "description": "An experimental SDK for writing small native VioletOS apps and games."
+    },
+    {
+      "repo": "raythurman2386/blood-wikilink",
+      "name": "wikilink",
+      "category": "Libraries",
+      "description": "Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests."
+    },
+    {
+      "repo": "itsethandev/blood-flake",
+      "name": "blood-flake",
+      "category": "Tooling",
+      "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
+    },
+    {
+      "repo": "0xZKnw/bloodc",
+      "name": "BloodC",
+      "category": "Tooling",
+      "description": "An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French."
+    },
+    {
+      "repo": "RoiSoleil/eripgrep",
+      "name": "ERipGrep",
+      "category": "Tooling",
+      "description": "Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep."
+    },
+    {
+      "repo": "slb350/sanguine",
+      "name": "Sanguine",
+      "category": "Tooling",
+      "description": "A fast, extensible coding agent harness written natively in Blood."
+    },
+    {
+      "repo": "AfkaraLP/transfusion",
+      "name": "Transfusion",
+      "category": "Tooling",
+      "description": "An unofficial Blood interpreter, native linker and WebAssembly compiler written in Rust."
+    },
+    {
+      "repo": "OneNoted/blood-firefly",
+      "name": "Firefly",
+      "category": "Examples",
+      "description": "A headless 16-bit computer with 4,096 words of RAM that you can step one instruction at a time."
+    },
+    {
+      "repo": "southpolesteve/first-blood",
+      "name": "First Blood",
+      "category": "Examples",
+      "description": "A small example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo."
+    },
+    {
+      "repo": "OneNoted/blood-fulcrum",
+      "name": "Fulcrum",
+      "category": "Examples",
+      "description": "A 2D rigid body physics engine and interactive mechanics workshop that runs offline in the browser."
+    },
+    {
+      "repo": "fbehrens/mandelblood",
+      "name": "mandelblood",
+      "category": "Examples",
+      "description": "A deep-zoom Mandelbrot explorer with arbitrary-precision maths in a 19 KB WebAssembly module, live at mandelblood.aufb.de."
+    },
+    {
+      "repo": "artisan-build/php-blood",
+      "name": "php-blood",
+      "category": "Examples",
+      "description": "An experiment in reproducing PHP 8.5's value model and shared references, able to run a small subset of PHP."
+    },
+    {
+      "repo": "OneNoted/blood-spruce",
+      "name": "Spruce",
+      "category": "Examples",
+      "description": "A scripting language with a bytecode compiler, stack machine and diagnostics."
+    }
+  ]
+}

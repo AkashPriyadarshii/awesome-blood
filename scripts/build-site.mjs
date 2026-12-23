@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+// Assemble the static GitHub Pages report: site assets + data + badges + llms.txt.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fromRoot, readJson, writeJson, writeText } from './lib/common.mjs';
+import { renderBadge, renderLlmsTxt } from './lib/render.mjs';
+
+function copyDir(source, target) {
+  fs.mkdirSync(target, { recursive: true });
+  for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+    const from = path.join(source, entry.name);
+    const to = path.join(target, entry.name);
+    if (entry.isDirectory()) copyDir(from, to);
+    else if (entry.isFile()) fs.copyFileSync(from, to);
+  }
+}
+
+function main() {
+  const outDir = path.resolve(process.env.SITE_OUT || fromRoot('_site'));
+  const projectsData = readJson(fromRoot('data', 'projects.json'));
+  const projects = projectsData.projects ?? [];
+  const discovered = readJson(fromRoot('data', 'discovered.json'), { projects: [] });
+  const compat = readJson(fromRoot('data', 'compat.json'), { schema_version: 1, updated_at: null, blood_version: null, results: {} });
+  const release = readJson(fromRoot('data', 'blood-release.json'));
+  if (!Array.isArray(projects) || !compat.results) throw new Error('projects or compat data is malformed');
+
+  fs.rmSync(outDir, { recursive: true, force: true });
+  copyDir(fromRoot('site'), outDir);
+  writeText(path.join(outDir, '.nojekyll'), '');
+  writeJson(path.join(outDir, 'data', 'compat.json'), compat);
+  writeJson(path.join(outDir, 'data', 'projects.json'), projectsData);
+  writeJson(path.join(outDir, 'data', 'blood-release.json'), release);
+  writeJson(path.join(outDir, 'data', 'discovered.json'), {
+    schema_version: discovered.schema_version ?? 1,
+    generated_at: discovered.generated_at ?? null,
+    projects: (discovered.projects ?? []).map((item) => ({ repo: item.repo, description: item.description || '', stars: item.stars ?? 0, manifest_paths: item.manifest_paths ?? [] })),
+  });
+
+  let badgeCount = 0;
+  for (const result of Object.values(compat.results)) {
+    const [owner, repo] = result.repo.split('/');
+    const badge = renderBadge({ result, version: compat.blood_version ?? release.version });
+    writeText(path.join(outDir, 'badges', owner, `${repo}.svg`), badge);
+    badgeCount += 1;
+  }
+  writeText(path.join(outDir, 'llms.txt'), renderLlmsTxt({ projects, compat, release }));
+  console.log(`build-site: ${outDir} (${projects.length} projects, ${Object.keys(compat.results).length} results, ${badgeCount} badges)`);
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(`build-site failed: ${error.message}`);
+  process.exit(1);
+}
