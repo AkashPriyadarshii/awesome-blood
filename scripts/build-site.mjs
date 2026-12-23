@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SITE_URL, fromRoot, readJson, writeJson, writeText } from './lib/common.mjs';
-import { renderBadge, renderLlmsTxt } from './lib/render.mjs';
+import { renderBadge, renderLlmsFullTxt, renderLlmsTxt } from './lib/render.mjs';
 import { prerenderHtml } from './lib/prerender.mjs';
 
 function copyDir(source, target) {
@@ -45,6 +45,7 @@ function main() {
     badgeCount += 1;
   }
   writeText(path.join(outDir, 'llms.txt'), renderLlmsTxt({ projects, compat, release }));
+  writeText(path.join(outDir, 'llms-full.txt'), renderLlmsFullTxt({ projects, compat, release }));
   const indexPath = path.join(outDir, 'index.html');
   writeText(indexPath, prerenderHtml(fs.readFileSync(indexPath, 'utf8'), { projects, compat, release }));
   const lastmod = String(compat.updated_at ?? release.published_at ?? '').slice(0, 10) || new Date().toISOString().slice(0, 10);

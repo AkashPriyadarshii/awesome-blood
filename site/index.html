@@ -30,7 +30,15 @@
           "@id": "https://akashpriyadarshii.github.io/awesome-blood/#website",
           "name": "Awesome Blood Verified",
           "url": "https://akashpriyadarshii.github.io/awesome-blood/",
-          "description": "Community compatibility matrix for the Blood programming language, compile-tested in CI against the latest release."
+          "description": "Community compatibility matrix for the Blood programming language, compile-tested in CI against the latest release.",
+          "publisher": { "@id": "https://akashpriyadarshii.github.io/awesome-blood/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://akashpriyadarshii.github.io/awesome-blood/#person",
+          "name": "Akash Priyadarshi",
+          "url": "https://akashpriyadarshii.is-a.dev",
+          "sameAs": ["https://github.com/AkashPriyadarshii", "https://x.com/AkashPdarshii"]
         },
         {
           "@type": "Dataset",
@@ -38,12 +46,49 @@
           "name": "Blood compatibility matrix",
           "description": "Pass, fail, skip and infra-error verdicts from blood check for community Blood projects, stamped with the tested release.",
           "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "creator": { "@type": "Person", "name": "Akash Priyadarshi", "url": "https://github.com/AkashPriyadarshii" },
+          "isAccessibleForFree": true,
+          "creator": { "@id": "https://akashpriyadarshii.github.io/awesome-blood/#person" },
           "distribution": {
             "@type": "DataDownload",
             "contentUrl": "https://akashpriyadarshii.github.io/awesome-blood/data/compat.json",
             "encodingFormat": "application/json"
           }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://akashpriyadarshii.github.io/awesome-blood/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What does a pass mean?",
+              "acceptedAnswer": { "@type": "Answer", "text": "A pass means blood check exited 0 for that project on the stamped Blood release, running on Linux x86_64. It is a typecheck signal, not a runtime test, a security audit, or proof that a project is production-ready. Blood is pre-alpha and changes without backward compatibility." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this an official Blood project?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Awesome Blood Verified is a community project by Akash Priyadarshi, not affiliated with or endorsed by Anomaly, the company behind Blood. Every verdict links to its workflow run and the raw data is public. Toolchains come from the official upstream release and are verified by SHA-256." }
+            },
+            {
+              "@type": "Question",
+              "name": "Which platforms do you check?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Only Linux x86_64, because that is the runner and the archive it installs. Blood also publishes Linux arm64 and macOS arm64 archives, and there is no Windows archive yet. A verdict here says nothing about other platforms or other Blood releases." }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is my project pending or missing?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the blood-lang topic, or a package.blood manifest found by nightly discovery. Open a PR to add yours." }
+            },
+            {
+              "@type": "Question",
+              "name": "My project failed. What now?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Read the captured compiler output on your entry, push a fix, and the next run re-checks your default branch. A failure can also come from a pre-alpha compiler regression, so open an issue with the run URL if it looks wrong, or ask to be excluded in data/ignored.json." }
+            },
+            {
+              "@type": "Question",
+              "name": "Where does the data come from?",
+              "acceptedAnswer": { "@type": "Answer", "text": "From public GitHub repositories, checked by GitHub Actions against the official Blood release. Results are merged into data/compat.json, snapshotted daily under data/history/compat, and rendered into this page and the README. Probe jobs hold no repository token and no secrets." }
+            }
+          ]
         }
       ]
     }
@@ -207,6 +252,39 @@
         </div>
       </div>
     </section>
+
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions <em>people ask</em></h2>
+        <p class="section-sub">Short answers, each one checkable against the data.</p>
+      </div>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>What does a pass mean?</h3>
+          <p>A pass means <code>blood check</code> exited 0 for that project on the stamped Blood release, running on Linux x86_64. It is a typecheck signal, not a runtime test, a security audit, or proof that a project is production-ready. Blood is pre-alpha and changes without backward compatibility.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is this an official Blood project?</h3>
+          <p>No. Awesome Blood Verified is a community project by Akash Priyadarshi, not affiliated with or endorsed by Anomaly, the company behind Blood. Every verdict links to its workflow run and the raw data is public. Toolchains come from the official upstream release and are verified by SHA-256.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Which platforms do you check?</h3>
+          <p>Only Linux x86_64, because that is the runner and the archive it installs. Blood also publishes Linux arm64 and macOS arm64 archives, and there is no Windows archive yet. A verdict here says nothing about other platforms or other Blood releases.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Why is my project pending or missing?</h3>
+          <p>The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the <code>blood-lang</code> topic, or a <code>package.blood</code> manifest found by nightly discovery. Open a PR to add yours.</p>
+        </article>
+        <article class="faq-item">
+          <h3>My project failed. What now?</h3>
+          <p>Read the captured compiler output on your entry, push a fix, and the next run re-checks your default branch. A failure can also come from a pre-alpha compiler regression, so open an issue with the run URL if it looks wrong, or ask to be excluded in <code>data/ignored.json</code>.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Where does the data come from?</h3>
+          <p>From public GitHub repositories, checked by GitHub Actions against the official Blood release. Results are merged into <code>data/compat.json</code>, snapshotted daily under <code>data/history/compat</code>, and rendered into this page and the README. Probe jobs hold no repository token and no secrets.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -221,6 +299,7 @@
       <a href="data/compat.json">compat.json</a>
       <a href="data/projects.json">projects.json</a>
       <a href="llms.txt">llms.txt</a>
+      <a href="llms-full.txt">llms-full.txt</a>
       <a href="https://github.com/anomalyco/blood" rel="noopener">Blood</a>
       <a href="https://blood-lang.org" rel="noopener">Docs</a>
       <a href="https://github.com/AkashPriyadarshii/awesome-blood" rel="noopener">Source</a>

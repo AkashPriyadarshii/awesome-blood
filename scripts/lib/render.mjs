@@ -248,6 +248,7 @@ export function renderLlmsTxt({ projects, compat, release }) {
     `Site: ${SITE_URL}/`,
     `Repository: ${REPO_URL}`,
     `Data: ${SITE_URL}/data/compat.json`,
+    `Full context: ${SITE_URL}/llms-full.txt`,
     `Target release: Blood ${release.version} (${release.tag}, published ${shortDate(release.published_at)})`,
     `Results: ${counts.total} checked on Blood ${version}, ${counts.pass} pass, ${counts.fail} fail, ${counts.skip} skip, ${counts['infra-error']} infra-error (last checked ${shortDate(compat?.updated_at)})${staleNote}`,
     '',
@@ -275,4 +276,35 @@ export function renderLlmsTxt({ projects, compat, release }) {
   }
   lines.push('', '## Badges', `Embed: ${SITE_URL}/badges/OWNER/REPO.svg`);
   return lines.join('\n') + '\n';
+}
+
+export function renderLlmsFullTxt({ projects, compat, release }) {
+  return [
+    renderLlmsTxt({ projects, compat, release }).trimEnd(),
+    '',
+    '## Method',
+    '',
+    '- The probe installs the official linux-x86_64 Blood release and verifies its SHA-256 against SHA256SUMS.txt.',
+    '- Each probe job runs with no repository token and no secrets; target repositories are cloned anonymously over public HTTPS.',
+    '- Locked dependencies are fetched with `blood pkg fetch` before `blood check`.',
+    '- A pass is `blood check` exit 0 only. There are no runtime tests and no security audit.',
+    '- Results are validated against `schemas/compat.schema.json` before merging, and an infra-error never replaces a real verdict.',
+    `- Raw data: ${SITE_URL}/data/compat.json. Daily history: the data/history/compat directory in the repository.`,
+    `- Source: ${REPO_URL}`,
+    '',
+    '## Statuses',
+    '',
+    '- pass: `blood check` exited 0 on the stamped release.',
+    '- fail: compiler diagnostics were reported; the output is captured with the entry.',
+    '- skip: no `package.blood` manifest was found in the repository.',
+    '- infra-error: clone, dependency fetch, network, toolchain, or timeout problem. The previous verdict is kept.',
+    '- pending: not yet checked in a completed run.',
+    '',
+    '## Limits',
+    '',
+    '- Only Linux x86_64 is checked. Blood also ships linux-arm64 and macos-arm64 archives; no Windows archive exists yet.',
+    '- Blood is pre-alpha and promises no backward compatibility before 1.0, so every verdict is stamped with the tested release.',
+    `- Badges: ${SITE_URL}/badges/OWNER/REPO.svg. To dispute a verdict or opt out, open an issue or edit data/ignored.json.`,
+    '',
+  ].join('\n');
 }

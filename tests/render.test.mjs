@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { countResults, renderBadge, renderLlmsTxt, renderReadme } from '../scripts/lib/render.mjs';
+import { countResults, renderBadge, renderLlmsFullTxt, renderLlmsTxt, renderReadme } from '../scripts/lib/render.mjs';
 import { fixtureCompat, passResult, projects, release } from './fixtures.mjs';
 
 const template = fs.readFileSync(new URL('./fixtures/readme.template.md', import.meta.url), 'utf8');
@@ -97,6 +97,12 @@ test('renderLlmsTxt points agents at data and lists verdicts', () => {
   assert.ok(text.includes('3 checked on Blood 0.0.19, 1 pass, 1 fail, 1 skip, 0 infra-error'));
   const pendingText = renderLlmsTxt({ projects, compat: { results: {} }, release });
   assert.ok(pendingText.includes('Pending: first verification run has not completed yet.'));
+  const full = renderLlmsFullTxt({ projects, compat: fixtureCompat, release });
+  assert.ok(full.includes('Full context: https://akashpriyadarshii.github.io/awesome-blood/llms-full.txt'));
+  assert.ok(full.includes('## Method'));
+  assert.ok(full.includes('## Statuses'));
+  assert.ok(full.includes('## Limits'));
+  assert.ok(full.includes('no Windows archive exists yet'));
 });
 
 test('verdicts from an earlier release are reported separately from the current release', () => {
