@@ -103,6 +103,10 @@ test('classifyCheck maps exit codes, timeouts, and spawn errors', () => {
   const spawn = classifyCheck({ exitCode: null, spawnError: new Error('spawn blood ENOENT\nmore') });
   assert.equal(spawn.status, 'infra-error');
   assert.match(spawn.summary, /could not run blood check: spawn blood ENOENT/);
+  const killed = classifyCheck({ exitCode: null });
+  assert.equal(killed.status, 'infra-error');
+  assert.equal(killed.exit_code, null);
+  assert.match(killed.summary, /killed by a signal/);
 });
 
 test('safeRepoSlug produces filesystem- and artifact-name-safe slugs', () => {

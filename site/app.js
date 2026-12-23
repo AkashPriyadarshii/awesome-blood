@@ -150,8 +150,7 @@
     for (const status of ['pass', 'fail']) {
       const has = sortedResults().some((result) => result.status === status);
       const button = document.querySelector(`.filter[data-filter="${status}"]`);
-      if (button) button.hidden = false;
-      void has;
+      if (button) button.hidden = !has;
     }
     select.replaceChildren(new Option('All categories', 'all'));
     for (const category of categories) select.add(new Option(category, category));
@@ -306,7 +305,12 @@
   }
 
   function focusFromHash() {
-    const raw = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    let raw;
+    try {
+      raw = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    } catch {
+      return;
+    }
     if (!raw) return;
     const card = document.getElementById(raw);
     if (!card || !card.classList.contains('result')) return;

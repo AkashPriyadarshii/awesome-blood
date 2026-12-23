@@ -9,6 +9,10 @@
 /probe-out/
 # dependencies (none expected; keep zero-dep)
 node_modules/
+# local tool output
+/.jev-seo.db
+/ledger.json
+/run.json
 # OS / editor noise
 .DS_Store
 Thumbs.db

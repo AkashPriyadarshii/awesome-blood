@@ -2,7 +2,7 @@
 
 # Awesome Blood · Verified
 
-**Community projects for the [Blood programming language](https://github.com/anomalyco/blood), compile-tested in CI against the latest release.**
+Community projects for the [Blood programming language](https://github.com/anomalyco/blood), compile-tested in CI against the latest release.
 
 [Live report](https://akashpriyadarshii.github.io/awesome-blood/) · [Data](https://akashpriyadarshii.github.io/awesome-blood/data/compat.json) · [Contribute](CONTRIBUTING.md) · [llms.txt](https://akashpriyadarshii.github.io/awesome-blood/llms.txt)
 

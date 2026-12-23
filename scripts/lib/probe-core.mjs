@@ -80,6 +80,9 @@ export function classifyCheck({ exitCode, timedOut = false, spawnError = null, t
     const message = String(spawnError.message || spawnError).split('\n')[0].slice(0, 140);
     return { status: 'infra-error', exit_code: null, summary: `could not run blood check: ${message}` };
   }
+  if (exitCode === null || exitCode === undefined) {
+    return { status: 'infra-error', exit_code: null, summary: 'blood check was killed by a signal before exiting' };
+  }
   if (exitCode === 0) {
     return { status: 'pass', exit_code: 0, summary: 'blood check passed (exit 0)' };
   }

@@ -31,10 +31,11 @@ function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEn
   }
   const curated = new Map(projects.map((project) => [project.repo.toLowerCase(), project]));
   if (spikeRepos.length > 0) {
+    const seenSlugs = new Set();
     return spikeRepos.map((repo) => {
       if (!isSafeRepo(repo)) throw new Error(`invalid repo in spike list: ${repo}`);
       const project = curated.get(repo.toLowerCase());
-      return { repo: project?.repo ?? repo, name: project?.name ?? repo.split('/')[1], slug: safeRepoSlug(repo), manifest_hint: hints.get(repo.toLowerCase()) ?? '' };
+      return { repo: project?.repo ?? repo, name: project?.name ?? repo.split('/')[1], slug: uniqueSlug(repo, seenSlugs), manifest_hint: hints.get(repo.toLowerCase()) ?? '' };
     });
   }
 
@@ -60,13 +61,20 @@ function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEn
       a.repo.toLowerCase().localeCompare(b.repo.toLowerCase()),
   );
   const seenSlugs = new Set();
-  return candidates.slice(0, maxEntries).map((candidate) => {
-    let slug = safeRepoSlug(candidate.repo);
-    let suffix = 2;
-    while (seenSlugs.has(slug)) slug = `${safeRepoSlug(candidate.repo)}-${suffix++}`;
-    seenSlugs.add(slug);
-    return { repo: candidate.repo, name: candidate.name, slug, manifest_hint: candidate.hint };
-  });
+  return candidates.slice(0, maxEntries).map((candidate) => ({
+    repo: candidate.repo,
+    name: candidate.name,
+    slug: uniqueSlug(candidate.repo, seenSlugs),
+    manifest_hint: candidate.hint,
+  }));
+}
+
+function uniqueSlug(repo, seen) {
+  let slug = safeRepoSlug(repo);
+  let suffix = 2;
+  while (seen.has(slug)) slug = `${safeRepoSlug(repo)}-${suffix++}`;
+  seen.add(slug);
+  return slug;
 }
 
 function main() {

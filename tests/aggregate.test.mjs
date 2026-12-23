@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { collectResults, latestTimestamp, mergeResult, mergeResults } from '../scripts/aggregate.mjs';
+import { collectResults, latestTimestamp, mergeHistory, mergeResult, mergeResults } from '../scripts/aggregate.mjs';
 import { failResult, passResult, skipResult } from './fixtures.mjs';
 
 const at = (time) => `2026-12-${String(time).padStart(2, '0')}T09:00:00.000Z`;
@@ -35,6 +35,24 @@ test('mergeResults is order-independent and returns sorted lowercase keys', () =
   assert.deepEqual(forward, backward);
   assert.deepEqual(Object.keys(forward), ['acme/pipe', 'acme/widget']);
   assert.equal(forward['acme/widget'].checked_at, at(23));
+});
+
+test('mergeHistory dedupes array-shaped history by repo and keeps the newest verdict', () => {
+  const previous = {
+    schema_version: 1,
+    date: '2026-12-23',
+    results: [
+      { ...passResult, checked_at: at(21) },
+      { ...failResult, checked_at: at(22) },
+      { ...passResult, checked_at: at(23) },
+    ],
+  };
+  const merged = mergeHistory(previous, [{ ...failResult, checked_at: at(24) }]);
+  assert.equal(merged.length, 2);
+  const byRepo = Object.fromEntries(merged.map((result) => [result.repo, result]));
+  assert.equal(byRepo['acme/widget'].status, 'pass');
+  assert.equal(byRepo['acme/pipe'].checked_at, at(24));
+  assert.deepEqual(mergeHistory(null, [passResult]), [passResult]);
 });
 
 test('latestTimestamp picks the newest checked_at or null when there are no results', () => {

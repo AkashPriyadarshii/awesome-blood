@@ -156,7 +156,7 @@ function main() {
   } catch (error) {
     result = baseResult(args, 'infra-error', {
       summary: `probe error: ${String(error.message || error).split('\n')[0]}`,
-      error_head: error.stack || String(error),
+      error_head: sanitizeOutput(error.stack || String(error)),
     });
   } finally {
     try {

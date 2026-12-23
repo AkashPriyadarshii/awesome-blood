@@ -136,7 +136,11 @@ export function validateResult(result) {
     errors.push('error_head must have at most 20 lines');
   }
   if (!isIsoTimestamp(result.checked_at)) errors.push('checked_at must be an ISO UTC timestamp');
-  if (result.run_url !== undefined && !isHttpUrl(result.run_url)) errors.push('run_url must be http(s)');
+  else if (Date.parse(result.checked_at) > Date.now() + 5 * 60 * 1000) errors.push('checked_at must not be in the future');
+  if (result.run_url !== undefined) {
+    if (!isHttpUrl(result.run_url)) errors.push('run_url must be http(s)');
+    else if (!result.run_url.startsWith(`${REPO_URL}/actions/runs/`)) errors.push('run_url must point at this repository');
+  }
   if (result.status === 'fail' && result.error_head === '') errors.push('a fail result must include error_head');
   return errors;
 }

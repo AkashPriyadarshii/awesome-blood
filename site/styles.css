@@ -6,13 +6,13 @@
   --paper-deep: #eee7da;
   --ink: #1b1715;
   --ink-soft: #4a423c;
-  --ink-faint: #7a7068;
+  --ink-faint: #6e645c;
   --line: #d9cfbf;
   --line-strong: #b9ac97;
   --blood: #8d1425;
   --blood-bright: #b31c33;
   --blood-wash: #f3dfe1;
-  --pass: #1f7a4d;
+  --pass: #176b42;
   --pass-wash: #dcefe3;
   --fail: #b3261e;
   --fail-wash: #f7dedb;
@@ -467,6 +467,10 @@ main {
   border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
+}
+
+.filter[hidden] {
+  display: none;
 }
 
 .filter:hover {

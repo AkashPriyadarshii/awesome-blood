@@ -37,6 +37,14 @@ export function mergeResults(existingResults, incomingResults) {
   return sorted;
 }
 
+// History files store results as an array; reduce them to one entry per repo before merging.
+export function mergeHistory(previousHistory, incoming) {
+  const previousResults = Array.isArray(previousHistory?.results)
+    ? Object.fromEntries(previousHistory.results.map((result) => [result.repo.toLowerCase(), result]))
+    : previousHistory?.results ?? {};
+  return Object.values(mergeResults(previousResults, incoming));
+}
+
 export function latestTimestamp(results) {
   let latest = null;
   for (const result of Object.values(results)) {
@@ -114,8 +122,7 @@ function main() {
     const date = incomingLatest.slice(0, 10);
     const historyFile = fromRoot('data', 'history', 'compat', `${date}.json`);
     const previousHistory = readJson(historyFile, null);
-    const historyResults = mergeResults(previousHistory?.results ?? {}, incoming);
-    writeJson(historyFile, { schema_version: 1, date, results: Object.values(historyResults) });
+    writeJson(historyFile, { schema_version: 1, date, results: mergeHistory(previousHistory, incoming) });
   }
   writeText(fromRoot('README.md'), readme);
   const counts = countResults(nextCompat.results);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { countResults, renderBadge, renderLlmsFullTxt, renderLlmsTxt, renderReadme } from '../scripts/lib/render.mjs';
+import { countResults, mdCell, renderBadge, renderLlmsFullTxt, renderLlmsTxt, renderReadme } from '../scripts/lib/render.mjs';
 import { fixtureCompat, passResult, projects, release } from './fixtures.mjs';
 
 const template = fs.readFileSync(new URL('./fixtures/readme.template.md', import.meta.url), 'utf8');
@@ -66,6 +66,10 @@ test('renderReadme escapes unsafe HTML and markdown table pipes', () => {
   assert.ok(rendered.includes('&lt;b&gt;not html&lt;/b&gt;'));
   assert.ok(!rendered.includes('<script>'));
   assert.ok(!rendered.includes('<b>not html</b>'));
+});
+
+test('mdCell escapes table and code-span delimiters', () => {
+  assert.equal(mdCell('a|b [c] `d` <e>'), 'a&#124;b &#91;c&#93; &#96;d&#96; &lt;e&gt;');
 });
 
 test('countResults counts statuses and tolerates a results map', () => {

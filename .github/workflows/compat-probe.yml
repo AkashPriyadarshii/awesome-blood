@@ -30,12 +30,12 @@ jobs:
       tag: ${{ steps.plan.outputs.tag }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Setup Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
 
@@ -69,19 +69,19 @@ jobs:
           test -f harness/scripts/probe.mjs
 
       - name: Setup Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
 
-      - name: Cache Blood toolchain
-        id: toolchain-cache
-        uses: actions/cache@v4
+      # Only the verified archive is cached. Each job extracts a fresh toolchain into RUNNER_TEMP,
+      # so untrusted code can never leave a modified compiler behind for later runs.
+      - name: Cache Blood release archive
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: ~/.cache/blood-ci
-          key: blood-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.tag }}
+          path: ~/.cache/blood-ci/downloads
+          key: blood-archive-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.tag }}
 
       - name: Install official Blood toolchain
-        if: steps.toolchain-cache.outputs.cache-hit != 'true'
         run: bash harness/scripts/install-toolchain.sh
         env:
           BLOOD_VERSION: ${{ needs.plan.outputs.blood_version }}
@@ -96,7 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p probe-out
-          BLOOD_ROOT="${HOME}/.cache/blood-ci"
+          BLOOD_ROOT="${RUNNER_TEMP}/blood-toolchain"
           export BLOOD_STD_STORE="${BLOOD_ROOT}/${BLOOD_VERSION}/std-store"
           node harness/scripts/probe.mjs \
             --repo "${TARGET_REPO}" \
@@ -108,7 +108,7 @@ jobs:
 
       - name: Upload sanitized probe result
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: probe-${{ matrix.slug }}
           path: probe-out/${{ matrix.slug }}.json
@@ -125,19 +125,19 @@ jobs:
       actions: write
     steps:
       - name: Checkout main
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
           persist-credentials: true
 
       - name: Setup Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
 
       - name: Download probe results
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: probe-*
           path: probe-results
@@ -174,6 +174,7 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # A push made with GITHUB_TOKEN does not trigger other workflows, so Pages is dispatched explicitly.
       - name: Trigger Pages deployment
         if: steps.commit.outputs.changed == 'true'
         env:

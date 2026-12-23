@@ -43,7 +43,8 @@ export function mdCell(value) {
     .replace(/>/g, '&gt;')
     .replace(/\|/g, '&#124;')
     .replace(/\[/g, '&#91;')
-    .replace(/\]/g, '&#93;');
+    .replace(/\]/g, '&#93;')
+    .replace(/`/g, '&#96;');
 }
 
 export function statusLabel(status) {
@@ -98,7 +99,7 @@ function renderStats({ projects, compat, release }) {
   return [
     `**${counts.total} of ${total} checked on Blood \`${version}\`** · ✅ ${counts.pass} pass · ❌ ${counts.fail} fail · ⏭️ ${counts.skip} skip · ⚠️ ${counts['infra-error']} infra-error${staleNote}`,
     '',
-    `Last checked ${shortDate(compat.updated_at)}. Up to 40 repositories are checked per run, so the full catalog is covered every couple of days.`,
+    `Last checked ${shortDate(compat.updated_at)}. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.`,
   ].join('\n');
 }
 

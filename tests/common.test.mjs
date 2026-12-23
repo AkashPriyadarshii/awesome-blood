@@ -47,6 +47,8 @@ test('validateResult rejects malformed or unsafe results', () => {
     [{ ...passResult, error_head: Array.from({ length: 21 }, () => 'line').join('\n') }, /20 lines/],
     [{ ...passResult, checked_at: '2026-12-23 09:00' }, /checked_at/],
     [{ ...passResult, run_url: 'javascript:alert(1)' }, /run_url/],
+    [{ ...passResult, run_url: 'https://github.com/someone/else/actions/runs/1' }, /this repository/],
+    [{ ...passResult, checked_at: new Date(Date.now() + 86400000).toISOString() }, /future/],
     [{ ...failResult, error_head: '' }, /fail result must include error_head/],
     [{ ...passResult, extra: true }, /unknown keys/],
     [null, /must be an object/],

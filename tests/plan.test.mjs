@@ -36,6 +36,13 @@ test('spike override is deterministic and returns curated names plus manifest hi
   assert.equal(humanize.slug, 'infinitytmbots__humanize__blood');
 });
 
+test('spike slugs stay unique when different repos normalize to the same slug', () => {
+  const result = runPlan(['--repos', 'a-b/c,a/b-c']);
+  assert.equal(result.status, 0, result.stderr);
+  const data = JSON.parse(result.stdout);
+  assert.deepEqual(data.matrix.include.map((entry) => entry.slug), ['a__b__c', 'a__b__c-2']);
+});
+
 test('invalid spike repo is rejected with a non-zero exit', () => {
   const result = runPlan(['--repos', '../evil,owner/repo']);
   assert.equal(result.status, 1);
