@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T10:23:06.707Z",
+  "updated_at": "2026-12-23T10:32:34.648Z",
   "blood_version": "0.0.19",
   "results": {
     "infinitytmbots/humanize.blood": {
@@ -14,22 +14,22 @@
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-23T10:22:44.187Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51308363707"
+      "checked_at": "2026-12-23T10:32:25.989Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51310236348"
     },
     "oorestisime/type-o": {
       "schema_version": 1,
       "repo": "oorestisime/type-o",
-      "head_sha": "b766d7ff7cfbb4943408ddd7d81525a521461b82",
+      "head_sha": "7b810821a4344030f071f87fcbc162ab83ed499d",
       "subdir": "",
       "blood_version": "0.0.19",
-      "status": "fail",
+      "status": "pass",
       "command": "blood check",
-      "exit_code": 1,
-      "summary": "blood check reported diagnostics (exit 1)",
-      "error_head": "error: package.lock: official dependency http path cannot be verified against repository workspace.blood; run blood pkg fetch",
-      "checked_at": "2026-12-23T10:23:06.707Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51308363707"
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-23T10:32:34.648Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51310236348"
     },
     "zaydiscold/gyrase": {
       "schema_version": 1,
@@ -42,8 +42,8 @@
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-23T10:22:47.344Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51308363707"
+      "checked_at": "2026-12-23T10:32:25.864Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51310236348"
     }
   }
 }
