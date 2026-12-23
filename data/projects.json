@@ -44,6 +44,18 @@
       "description": "Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
     },
     {
+      "repo": "Ness-alt/bloodmark",
+      "name": "Bloodmark",
+      "category": "Apps",
+      "description": "Local-only Obsidian-style Markdown editor with wikilinks, backlinks, search and two switchable themes, built on Blood's ui and md packages.",
+      "tags": [
+        "editor",
+        "markdown",
+        "ui",
+        "macos"
+      ]
+    },
+    {
       "repo": "luiscleto/bloodsweeper",
       "name": "Bloodsweeper",
       "category": "Apps",
