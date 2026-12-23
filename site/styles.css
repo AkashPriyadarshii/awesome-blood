@@ -44,6 +44,10 @@
   --s28: 112px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* One source of truth for the sticky topbar; app.js re-measures it. */
+  --topbar-h: 53px;
 
   --row-cols: 44px minmax(0, 1.5fr) minmax(0, 1fr) 72px;
 }
@@ -56,7 +60,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: calc(var(--topbar-h) + var(--s3));
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 }
@@ -80,8 +84,10 @@ a {
   text-underline-offset: 3px;
 }
 
-a:hover {
-  color: var(--blood-bright);
+@media (hover: hover) {
+  a:hover {
+    color: var(--blood-bright);
+  }
 }
 
 :focus-visible {
@@ -92,6 +98,37 @@ a:hover {
 ::selection {
   color: var(--ink);
   background: var(--blood-wash);
+}
+
+/* Touch: kill the grey tap flash, stop double-tap zoom on controls, keep labels pressable. */
+a,
+button,
+input,
+select,
+summary,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+summary,
+.result__select,
+.pending-row,
+.snippet .copy,
+.topnav a {
+  touch-action: manipulation;
+}
+
+.filter,
+.icon-btn,
+.button,
+.copy,
+.topnav a,
+.annotation__badge-label {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 code,
@@ -149,6 +186,7 @@ code {
   gap: var(--s4);
   padding: 14px var(--pad);
   background: rgba(246, 241, 232, 0.92);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -163,8 +201,10 @@ code {
   letter-spacing: -0.01em;
 }
 
-.brand:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .brand:hover {
+    color: var(--ink);
+  }
 }
 
 .mark {
@@ -205,7 +245,13 @@ code {
   text-decoration: none;
 }
 
-.topnav a:hover {
+@media (hover: hover) {
+  .topnav a:hover {
+    color: var(--blood);
+  }
+}
+
+.topnav a:active {
   color: var(--blood);
 }
 
@@ -362,6 +408,35 @@ main {
   border: 1px solid var(--line);
   border-radius: 3px;
   padding: 4px 9px;
+}
+
+/* Trust pages (about/contact/privacy/404) share these classes. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 0 var(--s4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.eyebrow__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blood);
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin: var(--s6) 0 0;
 }
 
 .hero__stamp {
@@ -526,7 +601,8 @@ svg.stamp {
   height: 44px;
   padding: 0 14px 0 40px;
   font: inherit;
-  font-size: 15px;
+  /* 16px stops iOS Safari from zooming the page when the field is focused. */
+  font-size: 16px;
   color: var(--ink);
   background: var(--paper-raised);
   border: 1px solid var(--line-strong);
@@ -574,9 +650,16 @@ svg.stamp {
   display: none;
 }
 
-.filter:hover {
+@media (hover: hover) {
+  .filter:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.5);
+  }
+}
+
+.filter:active {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .filter.is-active {
@@ -602,7 +685,8 @@ svg.stamp {
   height: 44px;
   padding: 0 34px 0 13px;
   font: inherit;
-  font-size: 14px;
+  /* 16px: same iOS focus-zoom guard as the search field. */
+  font-size: 16px;
   font-weight: 500;
   color: var(--ink-soft);
   background-color: var(--paper-raised);
@@ -658,11 +742,13 @@ svg.stamp {
 .register-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 336px;
+  grid-template-areas: "register annotation";
   gap: var(--s12);
   align-items: start;
 }
 
 .register {
+  grid-area: register;
   min-width: 0;
 }
 
@@ -693,6 +779,8 @@ svg.stamp {
 .result {
   position: relative;
   border-bottom: 1px solid var(--line);
+  /* Deep links land below the sticky topbar, never underneath it. */
+  scroll-margin-top: calc(var(--topbar-h) + var(--s3));
 }
 
 .result::before {
@@ -733,8 +821,14 @@ svg.stamp {
   cursor: pointer;
 }
 
-.result__select:hover {
-  background: rgba(27, 23, 21, 0.035);
+@media (hover: hover) {
+  .result__select:hover {
+    background: rgba(27, 23, 21, 0.035);
+  }
+}
+
+.result__select:active {
+  background: rgba(27, 23, 21, 0.06);
 }
 
 .result__select:focus-visible {
@@ -812,7 +906,13 @@ svg.stamp {
   color: var(--ink-soft);
 }
 
-.result__meta a:hover {
+@media (hover: hover) {
+  .result__meta a:hover {
+    color: var(--blood);
+  }
+}
+
+.result__meta a:active {
   color: var(--blood);
 }
 
@@ -858,8 +958,10 @@ svg.stamp {
   transform: rotate(90deg);
 }
 
-.error-box summary:hover {
-  color: var(--blood-bright);
+@media (hover: hover) {
+  .error-box summary:hover {
+    color: var(--blood-bright);
+  }
 }
 
 .error-box pre {
@@ -867,6 +969,7 @@ svg.stamp {
   padding: var(--s3) var(--s4);
   max-height: 340px;
   overflow: auto;
+  overscroll-behavior: contain;
   font-size: 12px;
   line-height: 1.6;
   color: #f3e9e2;
@@ -952,9 +1055,16 @@ svg.stamp {
   border-bottom: 1px dashed var(--line);
 }
 
-.pending-row:hover {
+@media (hover: hover) {
+  .pending-row:hover {
+    color: var(--ink);
+    background: rgba(27, 23, 21, 0.035);
+  }
+}
+
+.pending-row:active {
   color: var(--ink);
-  background: rgba(27, 23, 21, 0.035);
+  background: rgba(27, 23, 21, 0.06);
 }
 
 .pending-row .result__no {
@@ -992,7 +1102,8 @@ svg.stamp {
 
 .annotation {
   position: sticky;
-  top: 88px;
+  top: calc(var(--topbar-h) + var(--s6));
+  grid-area: annotation;
   min-width: 0;
   padding: var(--s4) 0 var(--s6);
   border-top: 2px solid var(--ink);
@@ -1155,10 +1266,20 @@ svg.stamp {
   min-width: 12ch;
 }
 
-.icon-btn:hover {
-  color: var(--blood);
-  border-color: var(--line-strong);
-  background: var(--paper);
+@media (hover: hover) {
+  .icon-btn:hover {
+    color: var(--blood);
+    border-color: var(--line-strong);
+    background: var(--paper);
+  }
+}
+
+.icon-btn {
+  transition: transform 160ms var(--ease-out);
+}
+
+.icon-btn:active {
+  transform: scale(0.97);
 }
 
 .icon-btn.is-flash {
@@ -1224,7 +1345,7 @@ svg.stamp {
   align-items: center;
   justify-content: center;
   gap: var(--s2);
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 18px;
   font: inherit;
   font-size: 14px;
@@ -1235,12 +1356,19 @@ svg.stamp {
   border-radius: var(--radius-sm);
   text-decoration: none;
   cursor: pointer;
+  transition: transform 160ms var(--ease-out);
 }
 
-.button:hover {
-  color: var(--paper);
-  background: var(--blood);
-  border-color: var(--blood);
+@media (hover: hover) {
+  .button:hover {
+    color: var(--paper);
+    background: var(--blood);
+    border-color: var(--blood);
+  }
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .button--ghost {
@@ -1249,10 +1377,12 @@ svg.stamp {
   border-color: var(--line-strong);
 }
 
-.button--ghost:hover {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
+@media (hover: hover) {
+  .button--ghost:hover {
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
 }
 
 /* ---------- method (dark plate) ---------- */
@@ -1432,10 +1562,12 @@ svg.stamp {
   border-color: rgba(246, 241, 232, 0.34);
 }
 
-.cta .button--ghost:hover {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
+@media (hover: hover) {
+  .cta .button--ghost:hover {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
 }
 
 .snippet {
@@ -1477,8 +1609,18 @@ svg.stamp {
   cursor: pointer;
 }
 
-.snippet .copy:hover {
-  background: var(--blood);
+@media (hover: hover) {
+  .snippet .copy:hover {
+    background: var(--blood);
+  }
+}
+
+.snippet .copy {
+  transition: transform 160ms var(--ease-out);
+}
+
+.snippet .copy:active {
+  transform: scale(0.97);
 }
 
 /* ---------- FAQ ---------- */
@@ -1569,7 +1711,14 @@ svg.stamp {
   text-decoration: none;
 }
 
-.footer__links a:hover {
+@media (hover: hover) {
+  .footer__links a:hover {
+    color: var(--blood);
+    text-decoration: underline;
+  }
+}
+
+.footer__links a:active {
   color: var(--blood);
   text-decoration: underline;
 }
@@ -1656,19 +1805,29 @@ svg.stamp {
 @media (max-width: 980px) {
   .register-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "annotation"
+      "register";
     gap: var(--s6);
   }
 
+  /* On small screens the margin note is a normal block above the register:
+     it never covers the selected row and never traps its own scroll. */
   .annotation {
-    order: -1;
-    top: 57px;
-    z-index: 20;
-    max-height: min(38vh, 340px);
-    overflow: auto;
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
     padding: var(--s3) 0 var(--s4);
     background: var(--paper);
     border-bottom: 1px solid var(--line);
-    overscroll-behavior: contain;
+  }
+
+  /* While the keyboard is up, the results win. */
+  body.is-searching .annotation,
+  .results-section:has(#search:focus) .annotation {
+    display: none;
   }
 
   .annotation__fields {
@@ -1703,6 +1862,68 @@ svg.stamp {
   }
 }
 
+/* Landscape phones: the note may use the width, but stays capped. */
+@media (max-width: 980px) and (orientation: landscape) {
+  .annotation {
+    max-height: 430px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .annotation__fields,
+  .annotation__desc,
+  .annotation__gloss {
+    display: none;
+  }
+
+  .annotation__verdict {
+    font-size: clamp(32px, 6vw, 48px);
+  }
+}
+
+/* 44px touch targets. Negative block margins keep the visual rhythm intact
+   for inline links while the hit area still measures 44px. */
+@media (max-width: 980px), (pointer: coarse) {
+  .brand {
+    min-height: 44px;
+    margin-block: -10px;
+  }
+
+  .topnav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    margin: -12px 0;
+  }
+
+  .filter {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .icon-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .error-box summary {
+    min-height: 44px;
+  }
+
+  .result__meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -12px;
+  }
+
+  .snippet .copy {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 760px) {
   .register__columns {
     display: none;
@@ -1720,20 +1941,82 @@ svg.stamp {
   }
 }
 
+/* Never render meta text below 12px on a phone or any touch screen. */
+@media (max-width: 760px), (pointer: coarse) {
+  .brand__tag,
+  .register-name,
+  .register-release,
+  .verdict-line,
+  .note,
+  .stamp,
+  .section-sub,
+  .result__no,
+  .result__repo,
+  .result__meta,
+  .annotation__kicker,
+  .annotation__gloss,
+  .annotation__repo,
+  .annotation__field dt,
+  .annotation__field dd,
+  .annotation__stale,
+  .annotation__badge-label,
+  .icon-btn,
+  .count,
+  .load-error,
+  .pending-title,
+  .pending-row .result__no,
+  .pending-row__repo,
+  .pill,
+  .footer__links,
+  .snippet code,
+  .snippet .copy,
+  .error-box summary,
+  .empty__kicker {
+    font-size: 12px;
+  }
+}
+
 @media (max-width: 620px) {
-  /* The margin note keeps the verdict and the badge; fields repeat verbatim in the row below. */
+  :root {
+    --topbar-h: 47px;
+  }
+
+  /* The margin note keeps the verdict, the project name and the badge;
+     fields repeat verbatim in the row below. */
   .annotation__fields,
-  .annotation__desc {
+  .annotation__desc,
+  .annotation__gloss,
+  .annotation__repo {
     display: none;
   }
 
   .annotation {
-    max-height: 40vh;
+    padding: var(--s2) 0 var(--s3);
+  }
+
+  .annotation__kicker {
+    margin-bottom: var(--s2);
+  }
+
+  .annotation__verdict {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .annotation__name {
+    font-size: 20px;
+  }
+
+  .annotation__badge {
+    padding-top: var(--s2);
   }
 
   .topbar {
     padding-top: 11px;
     padding-bottom: 11px;
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .brand__tag {
@@ -1808,24 +2091,16 @@ svg.stamp {
     margin-left: var(--s3);
   }
 
-  .error-box pre {
-    font-size: 11px;
-  }
-
-  .annotation__verdict {
-    font-size: clamp(40px, 13vw, 56px);
-  }
-
-  .annotation {
-    max-height: 40vh;
-  }
-
   .cta {
     padding: var(--s4);
   }
 }
 
 @media (max-width: 380px) {
+  :root {
+    --topbar-h: 75px;
+  }
+
   .topbar {
     flex-wrap: wrap;
     row-gap: var(--s2);
@@ -1834,10 +2109,6 @@ svg.stamp {
   .topnav {
     gap: var(--s4);
     font-size: 12.5px;
-  }
-
-  .annotation {
-    top: 96px;
   }
 }
 

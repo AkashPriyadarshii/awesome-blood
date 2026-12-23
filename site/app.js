@@ -92,46 +92,73 @@
     button.classList.add('is-flash');
   }
 
-  async function copyText(text, button, restoreLabel) {
+  const isIOS = () =>
+    /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  // iOS only honors execCommand('copy') inside the tap itself, before any await.
+  function legacyCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '0';
+    area.style.width = '1px';
+    area.style.height = '1px';
+    area.style.padding = '0';
+    area.style.border = '0';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
     let ok = false;
     try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
+      area.focus({ preventScroll: true });
+      area.select();
+      area.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
     } catch {
       ok = false;
     }
-    if (!ok) {
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      try {
-        ok = document.execCommand('copy');
-      } catch {
-        ok = false;
+    area.remove();
+    return ok;
+  }
+
+  function copyText(text, button, restoreLabel) {
+    const clipboard = navigator.clipboard && window.isSecureContext ? navigator.clipboard : null;
+    // Run the legacy path synchronously when it is the one iOS will accept.
+    const needsSync = isIOS() || !clipboard;
+    let ok = needsSync ? legacyCopy(text) : false;
+    const failLabel = isIOS() ? 'Copy failed' : 'Press Ctrl+C';
+
+    const finish = (copied) => {
+      window.clearTimeout(copyTimer);
+      button.textContent = copied ? 'Copied ✓' : failLabel;
+      flashCopy(button);
+      const status = $('copy-status');
+      if (status) {
+        status.textContent = '';
+        window.setTimeout(() => {
+          status.textContent = copied ? 'Badge markdown copied.' : `Copy failed. Select the text and ${isIOS() ? 'tap Copy' : 'press Ctrl+C'}.`;
+        }, 30);
       }
-      area.remove();
-      button.focus({ preventScroll: true });
+      copyTimer = window.setTimeout(() => {
+        button.textContent = restoreLabel;
+      }, 1600);
+    };
+
+    button.focus({ preventScroll: true });
+    if (ok) {
+      finish(true);
+      return;
     }
-    // One feedback timer at a time: a re-click cancels the pending restore.
-    window.clearTimeout(copyTimer);
-    button.textContent = ok ? 'Copied ✓' : 'Press Ctrl+C';
-    flashCopy(button);
-    const status = $('copy-status');
-    if (status) {
-      status.textContent = '';
-      window.setTimeout(() => {
-        status.textContent = ok ? 'Badge markdown copied.' : 'Copy failed. Select the text and press Ctrl+C.';
-      }, 30);
+    if (clipboard) {
+      clipboard.writeText(text).then(
+        () => finish(true),
+        () => finish(false),
+      );
+      return;
     }
-    copyTimer = window.setTimeout(() => {
-      button.textContent = restoreLabel;
-    }, 1600);
+    finish(false);
   }
 
   function setActiveFilter(button) {
@@ -140,6 +167,12 @@
       node.classList.toggle('is-active', active);
       node.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+  }
+
+  function setToolbarDisabled(disabled) {
+    const toolbar = $('toolbar');
+    if (!toolbar) return;
+    for (const node of toolbar.querySelectorAll('input, button, select')) node.disabled = disabled;
   }
 
   function currentRelease() {
@@ -409,6 +442,8 @@
   }
 
   function renderResults() {
+    // Never trade the pre-rendered register for an empty one before data arrives.
+    if (!state.dataLoaded) return;
     const list = $('result-list');
     const empty = $('empty');
     const count = $('result-count');
@@ -538,16 +573,23 @@
   function wireEvents() {
     document.querySelectorAll('.filter').forEach((button) => {
       button.addEventListener('click', () => {
+        if (!state.dataLoaded) return;
         state.filter = button.dataset.filter || 'all';
         setActiveFilter(button);
         renderResults();
       });
     });
-    $('search').addEventListener('input', (event) => {
+    const search = $('search');
+    search.addEventListener('input', (event) => {
+      if (!state.dataLoaded) return;
       state.query = event.target.value;
       renderResults();
     });
+    // On phones the margin note steps aside while the keyboard is open.
+    search.addEventListener('focus', () => document.body.classList.add('is-searching'));
+    search.addEventListener('blur', () => document.body.classList.remove('is-searching'));
     $('category').addEventListener('change', (event) => {
+      if (!state.dataLoaded) return;
       state.category = event.target.value;
       renderResults();
     });
@@ -556,11 +598,22 @@
       copyText($('badge-snippet').textContent, button, 'Copy');
     });
     window.addEventListener('hashchange', focusFromHash);
+    window.addEventListener('resize', measureTopbar, { passive: true });
+  }
+
+  function measureTopbar() {
+    const topbar = document.querySelector('.topbar');
+    if (!topbar) return;
+    const height = Math.round(topbar.getBoundingClientRect().height);
+    if (height > 0) document.documentElement.style.setProperty('--topbar-h', `${height}px`);
   }
 
   async function loadJson(path, fallback) {
     try {
-      const response = await fetch(path, { cache: 'no-cache' });
+      const response = await fetch(path, {
+        cache: 'no-cache',
+        signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(8000) : undefined,
+      });
       if (!response.ok) throw new Error(`${response.status} for ${path}`);
       return { ok: true, data: await response.json() };
     } catch (error) {
@@ -584,9 +637,13 @@
   }
 
   async function main() {
+    measureTopbar();
+    if (document.fonts?.ready) document.fonts.ready.then(measureTopbar);
     wireEvents();
     // The pre-rendered rows already played their entrance; JS re-renders must not replay it.
     $('result-list').classList.add('is-settled');
+    // Controls stay disabled until live data is in: an early tap must not wipe the register.
+    setToolbarDisabled(true);
     const [compatLoad, projectsLoad, releaseLoad] = await Promise.all([
       loadJson('data/compat.json', { results: {} }),
       loadJson('data/projects.json', { projects: [] }),
@@ -604,11 +661,19 @@
     state.dataLoaded = true;
     renderStats();
     renderFilters();
+    setToolbarDisabled(false);
     renderResults();
     renderPending();
     focusFromHash();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main);
-  else main();
+  function boot() {
+    main().catch((error) => {
+      console.warn(`awesome-blood: ${error.message}`);
+      showLoadError();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
