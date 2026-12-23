@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T09:47:24.294Z",
+  "generated_at": "2026-12-23T09:59:57.512Z",
   "queries": {
     "repositories": [
       "topic:blood-lang",
@@ -173,37 +173,20 @@
     {
       "repo": "adonm/duckblood",
       "name": "duckblood",
-      "description": "",
+      "description": "Vectorized columnar SQL OLAP engine in 100% pure Blood with pgvs3-inspired sharded S3-FIFO object caching, ranged Parquet/archive VFS, and SIMD execution",
       "homepage": "",
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "",
-      "created_at": "",
-      "signals": [
-        "manifest:package.blood"
-      ],
-      "manifest_paths": [
-        "pkg/ducklake/package.blood",
-        "pkg/geoio/package.blood"
-      ]
-    },
-    {
-      "repo": "adonm/vixen",
-      "name": "vixen",
-      "description": "Minimal, zero-unsafe GPU reading browser on Rune, architected to port cleanly into Blood",
-      "homepage": "",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "pushed_at": "2026-12-23T09:44:36Z",
-      "created_at": "2026-12-22T01:42:09Z",
+      "pushed_at": "2026-12-23T09:39:08Z",
+      "created_at": "2026-12-22T22:53:49Z",
       "signals": [
         "manifest:package.blood",
         "repo:metadata"
       ],
       "manifest_paths": [
-        "pkg/font/package.blood"
+        "pkg/ducklake/package.blood",
+        "pkg/geoio/package.blood"
       ]
     },
     {
@@ -214,7 +197,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:28:35Z",
+      "pushed_at": "2026-12-23T09:54:36Z",
       "created_at": "2026-12-23T02:50:20Z",
       "signals": [
         "manifest:package.blood",
@@ -233,7 +216,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:26:41Z",
+      "pushed_at": "2026-12-23T09:50:19Z",
       "created_at": "2026-12-23T02:55:41Z",
       "signals": [
         "manifest:package.blood",
@@ -371,7 +354,7 @@
       "stars": 5,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:39:49Z",
+      "pushed_at": "2026-12-23T09:56:56Z",
       "created_at": "2026-12-22T21:15:34Z",
       "signals": [
         "manifest:package.blood",
@@ -536,6 +519,21 @@
       "manifest_paths": []
     },
     {
+      "repo": "blockgameentity/Bloodclaat",
+      "name": "Bloodclaat",
+      "description": "Translates Rust crates into Blood, written in Blood",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:58:40Z",
+      "created_at": "2026-12-23T09:47:48Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
+    },
+    {
       "repo": "burakbuilds/qtop",
       "name": "qtop",
       "description": "A simple system monitor for the terminal on macOS, written in Blood",
@@ -550,7 +548,7 @@
         "terminal",
         "tui"
       ],
-      "pushed_at": "2026-12-23T09:37:12Z",
+      "pushed_at": "2026-12-23T09:58:56Z",
       "created_at": "2026-12-16T09:53:59Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
@@ -611,7 +609,7 @@
         "blood",
         "blood-lang"
       ],
-      "pushed_at": "2026-12-23T05:56:25Z",
+      "pushed_at": "2026-12-23T09:47:54Z",
       "created_at": "2026-12-23T04:25:33Z",
       "signals": [
         "repo:topic:blood-lang"
@@ -661,6 +659,28 @@
       "manifest_paths": []
     },
     {
+      "repo": "DavideCarvalho/artery",
+      "name": "artery",
+      "description": "Artery: a batteries-included framework for the Blood programming language. 25 built-in modules and an event bus.",
+      "homepage": "https://davidecarvalho.github.io/artery/",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "blood",
+        "blood-lang",
+        "durable-workflows",
+        "event-bus",
+        "framework",
+        "web-framework"
+      ],
+      "pushed_at": "2026-12-23T09:58:03Z",
+      "created_at": "2026-12-23T02:43:35Z",
+      "signals": [
+        "repo:topic:blood-lang"
+      ],
+      "manifest_paths": []
+    },
+    {
       "repo": "davidpdrsn/blood-launcher",
       "name": "blood-launcher",
       "description": "A keyboard launcher for macOS, written in Blood",
@@ -670,30 +690,6 @@
       "topics": [],
       "pushed_at": "2026-12-23T00:42:48Z",
       "created_at": "2026-12-23T00:18:43Z",
-      "signals": [
-        "repo:\"written in blood\" in:description created:>=2026-12-12"
-      ],
-      "manifest_paths": []
-    },
-    {
-      "repo": "DECRUX9812/corpuscle",
-      "name": "corpuscle",
-      "description": "CORPUSCLE: SWARM — a 3D blood game written in Blood. Seal tearing capillaries with a gold platelet swarm across five waves. Simulation + tests in Blood → WebAssembly; custom WebGL2 3D host; two single-file offline builds.",
-      "homepage": "https://decrux9812.github.io/corpuscle/",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "biology",
-        "blood",
-        "generative-art",
-        "interactive",
-        "programming-language",
-        "simulation",
-        "webassembly",
-        "webgl2"
-      ],
-      "pushed_at": "2026-12-23T05:53:51Z",
-      "created_at": "2026-12-23T04:29:21Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
       ],
@@ -1041,7 +1037,7 @@
       "description": "A curated list of apps built with Blood, plus libraries, developer tools and learning resources. Submit yours via issue or pull request.",
       "homepage": "https://blood-lang.org",
       "stars": 0,
-      "forks": 2,
+      "forks": 3,
       "topics": [
         "awesome",
         "awesome-list",
@@ -1049,7 +1045,7 @@
         "blood-lang",
         "programming-language"
       ],
-      "pushed_at": "2026-12-23T09:23:00Z",
+      "pushed_at": "2026-12-23T09:55:52Z",
       "created_at": "2026-12-22T23:02:24Z",
       "signals": [
         "repo:topic:blood-lang"
@@ -1200,7 +1196,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:42:34Z",
+      "pushed_at": "2026-12-23T09:51:22Z",
       "created_at": "2026-12-23T09:32:09Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
@@ -1215,7 +1211,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:37:59Z",
+      "pushed_at": "2026-12-23T09:53:21Z",
       "created_at": "2026-12-23T09:32:03Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
@@ -1227,7 +1223,7 @@
       "name": "bson.blood",
       "description": "MongoDB's BSON and Extended JSON for Blood",
       "homepage": "https://infinitytmbots.github.io/bson.blood/",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "topics": [
         "blood",
@@ -1267,7 +1263,7 @@
       "name": "mongo.blood",
       "description": "A MongoDB client for Blood Lang.",
       "homepage": "https://infinitytmbots.github.io/mongo.blood/",
-      "stars": 0,
+      "stars": 2,
       "forks": 0,
       "topics": [
         "blood",
@@ -1484,15 +1480,24 @@
     {
       "repo": "Joseluk/bgpu",
       "name": "bgpu",
-      "description": "",
+      "description": "A cross-platform, safe, pure-Blood graphics API.",
       "homepage": "",
-      "stars": 0,
+      "stars": 4,
       "forks": 0,
-      "topics": [],
-      "pushed_at": "",
-      "created_at": "",
+      "topics": [
+        "blood",
+        "gpu",
+        "graphics",
+        "shader-compiler",
+        "webgpu",
+        "wgpu",
+        "wgsl"
+      ],
+      "pushed_at": "2026-12-23T08:44:11Z",
+      "created_at": "2026-12-22T06:27:14Z",
       "signals": [
-        "manifest:package.blood"
+        "manifest:package.blood",
+        "repo:metadata"
       ],
       "manifest_paths": [
         "pkg/bgpu-types/package.blood",
@@ -1540,7 +1545,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:38:40Z",
+      "pushed_at": "2026-12-23T09:57:24Z",
       "created_at": "2026-12-23T08:29:09Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
@@ -1643,7 +1648,7 @@
         "polygon",
         "triangulation"
       ],
-      "pushed_at": "2026-12-23T09:34:52Z",
+      "pushed_at": "2026-12-23T09:57:34Z",
       "created_at": "2026-12-23T09:05:56Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12",
@@ -1702,7 +1707,7 @@
         "self-hosted",
         "sqlite"
       ],
-      "pushed_at": "2026-12-23T09:32:33Z",
+      "pushed_at": "2026-12-23T09:44:55Z",
       "created_at": "2026-12-23T09:26:29Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12",
@@ -1749,7 +1754,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:44:34Z",
+      "pushed_at": "2026-12-23T09:58:12Z",
       "created_at": "2026-12-23T00:45:32Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
@@ -1860,6 +1865,21 @@
         "packages/runtime/package.blood",
         "packages/sdk/package.blood"
       ]
+    },
+    {
+      "repo": "MBemera/blood-brain-barrier",
+      "name": "blood-brain-barrier",
+      "description": "Local-first agent memory protocol and MCP server written in Blood.",
+      "homepage": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed_at": "2026-12-23T09:52:59Z",
+      "created_at": "2026-12-23T09:51:56Z",
+      "signals": [
+        "repo:\"written in blood\" in:description created:>=2026-12-12"
+      ],
+      "manifest_paths": []
     },
     {
       "repo": "michaelignat/vein",
@@ -2164,8 +2184,8 @@
       "name": "awesome-blood",
       "description": "A curated list of apps, libraries, tools and articles for the Blood programming language",
       "homepage": "",
-      "stars": 6,
-      "forks": 7,
+      "stars": 7,
+      "forks": 8,
       "topics": [
         "awesome",
         "awesome-list",
@@ -2258,7 +2278,7 @@
       "topics": [
         "nur"
       ],
-      "pushed_at": "2026-12-23T09:06:55Z",
+      "pushed_at": "2026-12-23T09:55:38Z",
       "created_at": "2018-08-04T16:29:54Z",
       "signals": [
         "manifest:package.blood",
@@ -2690,15 +2710,16 @@
     {
       "repo": "pc-style/markitdown-blood",
       "name": "markitdown-blood",
-      "description": "",
+      "description": "MarkItDown ported to Blood: converts PDF, Office, HTML and other files to Markdown, with the same output as the original",
       "homepage": "",
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "",
-      "created_at": "",
+      "pushed_at": "2026-12-23T00:57:15Z",
+      "created_at": "2026-12-23T00:57:09Z",
       "signals": [
-        "manifest:package.blood"
+        "manifest:package.blood",
+        "repo:metadata"
       ],
       "manifest_paths": [
         "apps/mcp/package.blood",
@@ -2716,7 +2737,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:43:16Z",
+      "pushed_at": "2026-12-23T09:57:02Z",
       "created_at": "2026-12-20T02:50:51Z",
       "signals": [
         "manifest:package.blood",
@@ -2734,7 +2755,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:34:26Z",
+      "pushed_at": "2026-12-23T09:46:52Z",
       "created_at": "2026-12-23T09:34:20Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
@@ -3028,7 +3049,7 @@
       "name": "blood-computer-use",
       "description": "Let AI agents use the apps on your Mac in the background. MCP server, CLI, C library and Blood package.",
       "homepage": "",
-      "stars": 6,
+      "stars": 7,
       "forks": 1,
       "topics": [
         "accessibility",
@@ -3098,8 +3119,8 @@
       ]
     },
     {
-      "repo": "ruletz/bloodbird",
-      "name": "bloodbird",
+      "repo": "ruletz/bloodbird-legacy",
+      "name": "bloodbird-legacy",
       "description": "GUI-only mail client written in Blood",
       "homepage": "",
       "stars": 0,
@@ -3152,7 +3173,7 @@
     {
       "repo": "saadel/bctx",
       "name": "bctx",
-      "description": "",
+      "description": "Local codebase context engine for AI coding agents",
       "homepage": "",
       "stars": 0,
       "forks": 0,
@@ -3214,7 +3235,7 @@
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "pushed_at": "2026-12-23T09:40:52Z",
+      "pushed_at": "2026-12-23T09:58:52Z",
       "created_at": "2026-12-23T03:55:03Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
@@ -3465,7 +3486,7 @@
         "windows-11",
         "winrar"
       ],
-      "pushed_at": "2026-12-23T09:27:31Z",
+      "pushed_at": "2026-12-23T09:46:39Z",
       "created_at": "2026-12-23T08:33:45Z",
       "signals": [
         "repo:\"written in blood\" in:description created:>=2026-12-12"
@@ -3545,7 +3566,6 @@
         "manifest:package.blood"
       ],
       "manifest_paths": [
-        "shell/package.blood",
         "wasm/package.blood"
       ]
     },
@@ -3569,7 +3589,7 @@
       "name": "awesome-blood",
       "description": "🩸 A curated blood bank of resources, libraries, tools, transfusions, and stories for Blood — the systems programming language by Anomaly.",
       "homepage": "",
-      "stars": 1,
+      "stars": 2,
       "forks": 2,
       "topics": [
         "anomaly",
@@ -3957,14 +3977,5 @@
       ]
     }
   ],
-  "errors": [
-    {
-      "source": "repo:adonm/duckblood",
-      "message": "gh api failed for repos/adonm/duckblood: Get \"https://api.github.com/repos/adonm/duckblood\": net/http: TLS handshake timeout "
-    },
-    {
-      "source": "repo:Joseluk/bgpu",
-      "message": "gh api failed for repos/Joseluk/bgpu: Get \"https://api.github.com/repos/Joseluk/bgpu\": net/http: TLS handshake timeout "
-    }
-  ]
+  "errors": []
 }

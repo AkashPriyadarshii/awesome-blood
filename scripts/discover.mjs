@@ -188,7 +188,12 @@ async function main() {
       .sort((a, b) => a.repo.toLowerCase().localeCompare(b.repo.toLowerCase())),
     errors,
   };
-  writeJson(fromRoot('data', 'discovered.json'), discovered);
+  // Keep the snapshot stable when only timestamps differ, so the workflow does not commit daily churn.
+  const discoveredFile = fromRoot('data', 'discovered.json');
+  const previousDiscovered = readJson(discoveredFile, null);
+  const snapshot = (doc) => JSON.stringify({ queries: doc?.queries ?? null, projects: doc?.projects ?? null });
+  const discoveredChanged = !previousDiscovered || snapshot(previousDiscovered) !== snapshot(discovered);
+  if (discoveredChanged) writeJson(discoveredFile, discovered);
   const releaseFile = fromRoot('data', 'blood-release.json');
   const previousRelease = readJson(releaseFile, null);
   // Only rewrite the release file when the release itself changes, so the workflow can detect new releases reliably.
@@ -199,7 +204,7 @@ async function main() {
     process.exit(1);
   }
   const releaseChanged = Boolean(release && !sameRelease(previousRelease, release));
-  console.log(`discover: ${discovered.projects.length} candidate repos, ${discovered.projects.filter((p) => p.manifest_paths.length > 0).length} with package.blood, release ${currentRelease.tag}${releaseChanged ? ' (new)' : ''}, ${errors.length} errors`);
+  console.log(`discover: ${discovered.projects.length} candidate repos, ${discovered.projects.filter((p) => p.manifest_paths.length > 0).length} with package.blood, release ${currentRelease.tag}${releaseChanged ? ' (new)' : ''}${discoveredChanged ? '' : ' (snapshot unchanged)'}, ${errors.length} errors`);
   for (const error of errors) console.log(`  warn ${error.source}: ${error.message}`);
 }
 
