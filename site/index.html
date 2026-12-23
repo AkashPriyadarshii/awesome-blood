@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Awesome Blood · Verified — does your Blood project still compile?</title>
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Awesome Blood Verified: do Blood projects still compile?</title>
   <meta name="description" content="Blood projects compile-tested in CI against the latest release: pass/fail matrix, exact compiler errors, embeddable badges.">
   <meta name="color-scheme" content="light">
-  <link rel="canonical" href="https://akashpriyadarshii.github.io/awesome-blood/">
+  <link rel="canonical" href="https://awesome-blood.pages.dev/">
+  <meta name="keywords" content="Awesome Blood, Blood programming language, Blood compatibility matrix, awesome-blood, blood check, Anomaly Blood">
   <meta property="og:title" content="Awesome Blood · Verified">
   <meta property="og:description" content="Community Blood projects, compile-tested against the latest release. Pass/fail matrix with exact compiler errors.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://akashpriyadarshii.github.io/awesome-blood/">
+  <meta property="og:url" content="https://awesome-blood.pages.dev/">
   <meta property="og:site_name" content="Awesome Blood">
-  <meta property="og:image" content="https://akashpriyadarshii.github.io/awesome-blood/assets/social-preview.png">
+  <meta property="og:image" content="https://awesome-blood.pages.dev/assets/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="Awesome Blood Verified: does it still compile on Blood? Pass/fail verdicts, exact compiler output, embeddable badges.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Awesome Blood · Verified">
   <meta name="twitter:description" content="Community Blood projects, compile-tested against the latest release. Pass/fail matrix with exact compiler errors.">
-  <meta name="twitter:image" content="https://akashpriyadarshii.github.io/awesome-blood/assets/social-preview.png">
+  <meta name="twitter:image" content="https://awesome-blood.pages.dev/assets/social-preview.png">
   <meta name="twitter:image:alt" content="Awesome Blood Verified social preview card.">
   <script type="application/ld+json">
     {
@@ -27,66 +29,70 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://akashpriyadarshii.github.io/awesome-blood/#website",
+          "@id": "https://awesome-blood.pages.dev/#website",
           "name": "Awesome Blood Verified",
-          "url": "https://akashpriyadarshii.github.io/awesome-blood/",
+          "alternateName": ["Awesome Blood", "awesome-blood"],
+          "url": "https://awesome-blood.pages.dev/",
           "description": "Community compatibility matrix for the Blood programming language, compile-tested in CI against the latest release.",
-          "publisher": { "@id": "https://akashpriyadarshii.github.io/awesome-blood/#person" }
+          "keywords": ["Awesome Blood", "Blood programming language", "Blood compatibility matrix", "blood check", "awesome-blood"],
+          "publisher": { "@id": "https://awesome-blood.pages.dev/#person" }
         },
         {
           "@type": "Person",
-          "@id": "https://akashpriyadarshii.github.io/awesome-blood/#person",
+          "@id": "https://awesome-blood.pages.dev/#person",
           "name": "Akash Priyadarshi",
+          "description": "Independent developer maintaining Awesome Blood Verified, a community compatibility matrix for the Blood programming language.",
           "url": "https://akashpriyadarshii.is-a.dev",
-          "sameAs": ["https://github.com/AkashPriyadarshii", "https://x.com/AkashPdarshii"]
+          "sameAs": ["https://github.com/AkashPriyadarshii", "https://x.com/AkashPdarshii"],
+          "knowsAbout": ["Blood programming language", "compile testing", "developer tooling", "static site generation"]
         },
         {
           "@type": "Dataset",
-          "@id": "https://akashpriyadarshii.github.io/awesome-blood/#dataset",
+          "@id": "https://awesome-blood.pages.dev/#dataset",
           "name": "Blood compatibility matrix",
           "description": "Pass, fail, skip and infra-error verdicts from blood check for community Blood projects, stamped with the tested release.",
           "license": "https://creativecommons.org/publicdomain/zero/1.0/",
           "isAccessibleForFree": true,
-          "creator": { "@id": "https://akashpriyadarshii.github.io/awesome-blood/#person" },
+          "creator": { "@id": "https://awesome-blood.pages.dev/#person" },
           "distribution": {
             "@type": "DataDownload",
-            "contentUrl": "https://akashpriyadarshii.github.io/awesome-blood/data/compat.json",
+            "contentUrl": "https://awesome-blood.pages.dev/data/compat.json",
             "encodingFormat": "application/json"
           }
         },
         {
           "@type": "FAQPage",
-          "@id": "https://akashpriyadarshii.github.io/awesome-blood/#faq",
+          "@id": "https://awesome-blood.pages.dev/#faq",
           "mainEntity": [
             {
               "@type": "Question",
               "name": "What does a pass mean?",
-              "acceptedAnswer": { "@type": "Answer", "text": "A pass means blood check exited 0 for that project on the stamped Blood release, running on Linux x86_64. It is a typecheck signal, not a runtime test, a security audit, or proof that a project is production-ready. Blood is pre-alpha and changes without backward compatibility." }
+              "acceptedAnswer": { "@type": "Answer", "text": "A pass means blood check exited 0 for that project on the stamped Blood release, running on Linux x86_64. It is a typecheck signal, not a runtime test, a security audit, or proof that a project is ready for production. Blood is pre-alpha, so a pass can break on any new release." }
             },
             {
               "@type": "Question",
               "name": "Is this an official Blood project?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. Awesome Blood Verified is a community project by Akash Priyadarshi, not affiliated with or endorsed by Anomaly, the company behind Blood. Every verdict links to its workflow run and the raw data is public. Toolchains come from the official upstream release and are verified by SHA-256." }
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Awesome Blood Verified is a community project by Akash Priyadarshi, not affiliated with or endorsed by Anomaly, the company behind Blood. Every verdict links to its workflow run and the raw data is public. Toolchains come from the official upstream release and are checked by SHA-256." }
             },
             {
               "@type": "Question",
               "name": "Which platforms do you check?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Only Linux x86_64, because that is the runner and the archive it installs. Blood also publishes Linux arm64 and macOS arm64 archives, and there is no Windows archive yet. A verdict here says nothing about other platforms or other Blood releases." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Only Linux x86_64, because that is the runner and the archive it installs. Blood also publishes Linux arm64 and macOS arm64 archives, and there is no Windows archive yet. A verdict here says nothing about other platforms, other Blood releases, or your local setup." }
             },
             {
               "@type": "Question",
               "name": "Why is my project pending or missing?",
-              "acceptedAnswer": { "@type": "Answer", "text": "The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the blood-lang topic, or a package.blood manifest found by nightly discovery. Open a PR to add yours." }
+              "acceptedAnswer": { "@type": "Answer", "text": "The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the blood-lang topic, or a package.blood manifest found by nightly discovery. Open a pull request to add yours." }
             },
             {
               "@type": "Question",
               "name": "My project failed. What now?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Read the captured compiler output on your entry, push a fix, and the next run re-checks your default branch. A failure can also come from a pre-alpha compiler regression, so open an issue with the run URL if it looks wrong, or ask to be excluded in data/ignored.json." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Read the captured compiler output on your entry, push a fix, and the next run re-checks your default branch. A failure can also come from a pre-alpha compiler regression, so open an issue with the run URL if the error looks wrong, or ask to be excluded in data/ignored.json." }
             },
             {
               "@type": "Question",
               "name": "Where does the data come from?",
-              "acceptedAnswer": { "@type": "Answer", "text": "From public GitHub repositories, checked by GitHub Actions against the official Blood release. Results are merged into data/compat.json, snapshotted daily under data/history/compat, and rendered into this page and the README. Probe jobs hold no repository token and no secrets." }
+              "acceptedAnswer": { "@type": "Answer", "text": "From public GitHub repositories, checked by GitHub Actions against the official Blood release. Results are merged into data/compat.json, snapshotted daily under data/history/compat, and rendered into this page and the README. Probe jobs hold no repository token and no secrets. The raw files are public and linked in the footer." }
             }
           ]
         }
@@ -98,6 +104,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <noscript><style>.toolbar { display: none; } .snippet .copy { display: none; } #release-line { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#results">Skip to results</a>
@@ -123,7 +130,7 @@
         <p class="lede">Blood is pre-alpha: releases can break compatibility. This report runs <code>blood check</code> on community projects against the newest official release, and publishes the exact compiler output when a check fails.</p>
         <div class="hero__meta">
           <span class="note">Not affiliated with Anomaly</span>
-          <span class="note">Typecheck signal on Linux x86_64 — not a runtime audit</span>
+          <span class="note">Typecheck signal on Linux x86_64, not a runtime audit</span>
         </div>
       </div>
       <div class="hero__stamp" aria-hidden="true">
@@ -160,13 +167,13 @@
       </div>
     </section>
 
-    <section id="results" class="results-section" aria-labelledby="results-title">
+    <section id="results" class="results-section" aria-labelledby="results-title" tabindex="-1">
       <div class="section-head">
         <h2 id="results-title">Latest <em>verdicts</em></h2>
         <p class="section-sub" id="release-line">{{RELEASE_LINE}}</p>
       </div>
 
-      <div class="toolbar" role="search">
+      <div class="toolbar" id="toolbar" role="search">
         <label class="search">
           <span class="sr-only">Search projects</span>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -177,6 +184,7 @@
           <button type="button" class="filter" data-filter="pass" aria-pressed="false"><i class="dot dot--pass" aria-hidden="true"></i>Pass</button>
           <button type="button" class="filter" data-filter="fail" aria-pressed="false"><i class="dot dot--fail" aria-hidden="true"></i>Fail</button>
           <button type="button" class="filter" data-filter="skip" aria-pressed="false"><i class="dot dot--skip" aria-hidden="true"></i>Skip</button>
+          <button type="button" class="filter" data-filter="infra-error" aria-pressed="false"><i class="dot dot--infra" aria-hidden="true"></i>Infra</button>
         </div>
         <label class="select">
           <span class="sr-only">Filter by category</span>
@@ -184,12 +192,16 @@
         </label>
       </div>
 
-      <p class="count" id="result-count" aria-live="polite">{{RESULT_COUNT}}</p>
+      <noscript>
+        <p class="noscript-note">Search and filters need JavaScript. Every verdict and the full catalog are listed below, and the raw data is linked in the footer.</p>
+      </noscript>
+
+      <p class="count" id="result-count" aria-live="polite" aria-atomic="true">{{RESULT_COUNT}}</p>
 
       <div id="empty" class="empty"{{EMPTY_HIDDEN}}>
         <p class="empty__kicker">Run queued</p>
-        <h3>The first compatibility matrix hasn't landed yet.</h3>
-        <p>Once the workflow finishes, every checked project shows up here with its status, compiler output, and an embeddable badge. No results are ever invented — pending stays pending until CI actually runs <code>blood check</code>.</p>
+        <h3>No compatibility results yet.</h3>
+        <p>Once the workflow finishes, every checked project appears here with its status, compiler output, and an embeddable badge. Until then, pending projects stay in the queue below. No result is guessed: pending means CI has not run <code>blood check</code> yet.</p>
         <a class="button" href="https://github.com/AkashPriyadarshii/awesome-blood/actions/workflows/compat-probe.yml" rel="noopener">Watch the workflow</a>
       </div>
 
@@ -246,9 +258,10 @@
           <h3>Passing? Say so.</h3>
           <p>Embed a live badge in your README. It links back to your entry here and updates when the daily matrix re-runs.</p>
           <div class="snippet">
-            <code id="badge-snippet">[![Verified on Blood](https://akashpriyadarshii.github.io/awesome-blood/badges/OWNER/REPO.svg)](https://akashpriyadarshii.github.io/awesome-blood/#OWNER/REPO)</code>
-            <button type="button" class="copy" id="copy-badge">Copy</button>
+            <code id="badge-snippet">[![Verified on Blood](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/#OWNER/REPO)</code>
+            <button type="button" class="copy" id="copy-badge" aria-label="Copy badge markdown">Copy</button>
           </div>
+          <p class="sr-only" id="copy-status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -261,27 +274,27 @@
       <div class="faq-list">
         <article class="faq-item">
           <h3>What does a pass mean?</h3>
-          <p>A pass means <code>blood check</code> exited 0 for that project on the stamped Blood release, running on Linux x86_64. It is a typecheck signal, not a runtime test, a security audit, or proof that a project is production-ready. Blood is pre-alpha and changes without backward compatibility.</p>
+          <p>A pass means <code>blood check</code> exited 0 for that project on the stamped Blood release, running on Linux x86_64. It is a typecheck signal, not a runtime test, a security audit, or proof that a project is ready for production. Blood is pre-alpha, so a pass can break on any new release.</p>
         </article>
         <article class="faq-item">
           <h3>Is this an official Blood project?</h3>
-          <p>No. Awesome Blood Verified is a community project by Akash Priyadarshi, not affiliated with or endorsed by Anomaly, the company behind Blood. Every verdict links to its workflow run and the raw data is public. Toolchains come from the official upstream release and are verified by SHA-256.</p>
+          <p>No. Awesome Blood Verified is a community project by Akash Priyadarshi, not affiliated with or endorsed by Anomaly, the company behind Blood. Every verdict links to its workflow run and the raw data is public. Toolchains come from the official upstream release and are checked by SHA-256.</p>
         </article>
         <article class="faq-item">
           <h3>Which platforms do you check?</h3>
-          <p>Only Linux x86_64, because that is the runner and the archive it installs. Blood also publishes Linux arm64 and macOS arm64 archives, and there is no Windows archive yet. A verdict here says nothing about other platforms or other Blood releases.</p>
+          <p>Only Linux x86_64, because that is the runner and the archive it installs. Blood also publishes Linux arm64 and macOS arm64 archives, and there is no Windows archive yet. A verdict here says nothing about other platforms, other Blood releases, or your local setup.</p>
         </article>
         <article class="faq-item">
           <h3>Why is my project pending or missing?</h3>
-          <p>The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the <code>blood-lang</code> topic, or a <code>package.blood</code> manifest found by nightly discovery. Open a PR to add yours.</p>
+          <p>The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the <code>blood-lang</code> topic, or a <code>package.blood</code> manifest found by nightly discovery. Open a pull request to add yours.</p>
         </article>
         <article class="faq-item">
           <h3>My project failed. What now?</h3>
-          <p>Read the captured compiler output on your entry, push a fix, and the next run re-checks your default branch. A failure can also come from a pre-alpha compiler regression, so open an issue with the run URL if it looks wrong, or ask to be excluded in <code>data/ignored.json</code>.</p>
+          <p>Read the captured compiler output on your entry, push a fix, and the next run re-checks your default branch. A failure can also come from a pre-alpha compiler regression, so open an issue with the run URL if the error looks wrong, or ask to be excluded in <code>data/ignored.json</code>.</p>
         </article>
         <article class="faq-item">
           <h3>Where does the data come from?</h3>
-          <p>From public GitHub repositories, checked by GitHub Actions against the official Blood release. Results are merged into <code>data/compat.json</code>, snapshotted daily under <code>data/history/compat</code>, and rendered into this page and the README. Probe jobs hold no repository token and no secrets.</p>
+          <p>From public GitHub repositories, checked by GitHub Actions against the official Blood release. Results are merged into <code>data/compat.json</code>, snapshotted daily under <code>data/history/compat</code>, and rendered into this page and the README. Probe jobs hold no repository token and no secrets. The raw files are public and linked in the footer.</p>
         </article>
       </div>
     </section>
@@ -300,6 +313,9 @@
       <a href="data/projects.json">projects.json</a>
       <a href="llms.txt">llms.txt</a>
       <a href="llms-full.txt">llms-full.txt</a>
+      <a href="/about">about</a>
+      <a href="/contact">contact</a>
+      <a href="/privacy">privacy</a>
       <a href="https://github.com/anomalyco/blood" rel="noopener">Blood</a>
       <a href="https://blood-lang.org" rel="noopener">Docs</a>
       <a href="https://github.com/AkashPriyadarshii/awesome-blood" rel="noopener">Source</a>

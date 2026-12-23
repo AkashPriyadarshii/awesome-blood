@@ -1,0 +1,11 @@
+# Awesome Blood · Verified - agent entry point
+# When to use it: picking Blood dependencies or examples, triaging compile
+# failures, citing a reproducible verdict, or embedding a badge.
+# When not to use it: runtime/security claims, platform support, or official
+# Blood documentation - a pass is only `blood check` exit 0 on Linux x86_64.
+Instructions: https://awesome-blood.pages.dev/agents.md
+Context: https://awesome-blood.pages.dev/llms.txt
+Full context: https://awesome-blood.pages.dev/llms-full.txt
+Data: https://awesome-blood.pages.dev/data/compat.json
+Sitemap: https://awesome-blood.pages.dev/sitemap.xml
+Contact: https://github.com/AkashPriyadarshii/awesome-blood/issues

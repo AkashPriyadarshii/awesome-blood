@@ -253,6 +253,28 @@ export function renderLlmsTxt({ projects, compat, release }) {
     `Target release: Blood ${release.version} (${release.tag}, published ${shortDate(release.published_at)})`,
     `Results: ${counts.total} checked on Blood ${version}, ${counts.pass} pass, ${counts.fail} fail, ${counts.skip} skip, ${counts['infra-error']} infra-error (last checked ${shortDate(compat?.updated_at)})${staleNote}`,
     '',
+    '## When to use this',
+    '- Choosing a Blood dependency or example: check whether a project still compiles on the latest release before adding, copying, or recommending it.',
+    '- Triaging a compile failure: failing entries carry the captured compiler output and the workflow run URL, so you can tell a project bug from a pre-alpha compiler regression.',
+    '- Finding Blood projects by job: Apps for programs to run, Libraries for code to import, Tooling for compilers and editor infrastructure, Examples for small reference programs.',
+    '- Citing a reproducible verdict: every result is stamped with the tested Blood release and links to public CI evidence; badges are available per repository.',
+    '- Preferring structured data over scraping: fetch the JSON endpoints below instead of parsing the HTML report.',
+    '',
+    '## When not to use this',
+    '- As a runtime test, security audit, or production-readiness signal. A pass is only `blood check` exit 0 on Linux x86_64.',
+    '- For Windows, macOS, or Linux arm64 compatibility claims. Only Linux x86_64 is checked.',
+    '- For Blood language documentation or installation help. Use https://blood-lang.org and https://github.com/anomalyco/blood.',
+    '- To claim official endorsement. This is a community project, not affiliated with Anomaly.',
+    '',
+    '## How to call this site',
+    `- Human report: ${SITE_URL}/ (HTML by default).`,
+    `- Markdown twin: request ${SITE_URL}/ with \`Accept: text/markdown\`; the same document is served at ${SITE_URL}/index.md.`,
+    `- Agent instructions: ${SITE_URL}/agents.md`,
+    `- Structured context: ${SITE_URL}/llms.txt and ${SITE_URL}/llms-full.txt`,
+    `- Machine-readable data: ${SITE_URL}/data/compat.json, ${SITE_URL}/data/projects.json, ${SITE_URL}/data/blood-release.json`,
+    `- Discovery: ${SITE_URL}/sitemap.xml and ${SITE_URL}/robots.txt`,
+    `- Badges: ${SITE_URL}/badges/OWNER/REPO.svg`,
+    '',
     '## Verified results',
   ];
   if (results.length === 0) {
@@ -308,4 +330,63 @@ export function renderLlmsFullTxt({ projects, compat, release }) {
     `- Badges: ${SITE_URL}/badges/OWNER/REPO.svg. To dispute a verdict or opt out, open an issue or edit data/ignored.json.`,
     '',
   ].join('\n');
+}
+
+// Markdown twin of the home page, served for `Accept: text/markdown` and at /index.md.
+export function renderSiteMarkdown({ projects, compat, release }) {
+  const { current, stale, version } = currentReleaseResults(compat, release);
+  const counts = countResults(current);
+  const updated = shortDate(compat?.updated_at);
+  const staleNote = stale > 0 ? `; ${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check` : '';
+  const lines = [
+    '# Awesome Blood · Verified',
+    '',
+    '> Community Blood projects compile-tested in CI against the latest official release, with the exact compiler output when a check fails. A pass means `blood check` exited 0: it is not a runtime test or a security audit. Not affiliated with Anomaly.',
+    '',
+    `Canonical report: ${SITE_URL}/`,
+    `Repository: ${REPO_URL}`,
+    `Target release: Blood ${release.version} (${release.tag}, published ${shortDate(release.published_at)})`,
+    `Verdicts: ${counts.total} checked on Blood ${version} (${counts.pass} pass, ${counts.fail} fail, ${counts.skip} skip, ${counts['infra-error']} infra-error); last checked ${updated}${staleNote}`,
+    '',
+    '## When to use this',
+    '- Before adding, copying, or recommending a Blood project: confirm it still compiles on the latest release.',
+    '- While triaging a compile failure: failing entries include the captured compiler output and the workflow run URL.',
+    '- To find Blood projects by job: Apps to run, Libraries to import, Tooling for compilers and editors, Examples to learn from.',
+    '- To cite a reproducible verdict or embed a badge: every result is stamped with the tested release.',
+    '',
+    '## When not to use this',
+    '- As a runtime test, security audit, or production-readiness signal. Passes are typecheck-only on Linux x86_64.',
+    '- For Windows, macOS, or Linux arm64 compatibility claims, or for Blood language documentation (see https://blood-lang.org).',
+    '- To claim official endorsement: this is a community project, independent of Anomaly.',
+    '',
+    '## How to call this site',
+    `- HTML report: ${SITE_URL}/`,
+    `- Markdown: request ${SITE_URL}/ with \`Accept: text/markdown\`, or fetch ${SITE_URL}/index.md directly.`,
+    `- Agent instructions: ${SITE_URL}/agents.md`,
+    `- Structured context: ${SITE_URL}/llms.txt and ${SITE_URL}/llms-full.txt`,
+    `- Data: ${SITE_URL}/data/compat.json, ${SITE_URL}/data/projects.json, ${SITE_URL}/data/blood-release.json`,
+    `- Discovery: ${SITE_URL}/sitemap.xml and ${SITE_URL}/robots.txt`,
+    `- Trust anchors: ${SITE_URL}/about, ${SITE_URL}/contact, ${SITE_URL}/privacy`,
+    '',
+    '## Curated catalog',
+  ];
+  for (const category of CATEGORIES) {
+    const items = projects.filter((project) => project.category === category).sort((a, b) => a.name.localeCompare(b.name));
+    if (items.length === 0) continue;
+    lines.push('', `### ${category}`, '');
+    for (const project of items) {
+      const result = compat?.results?.[project.repo.toLowerCase()];
+      lines.push(`- [${project.name}](https://github.com/${project.repo}) — ${project.description} [${result ? result.status : 'pending'}]`);
+    }
+  }
+  lines.push(
+    '',
+    '## Verified results',
+    '',
+    ...(resultsArray(compat).length > 0
+      ? resultsArray(compat).map((result) => `- ${result.status.toUpperCase()} ${result.repo} on Blood ${result.blood_version}, checked ${shortDate(result.checked_at)}.${result.run_url ? ` Run: ${result.run_url}` : ''}`)
+      : ['- Pending: first verification run has not completed yet.']),
+    '',
+  );
+  return lines.join('\n') + '\n';
 }

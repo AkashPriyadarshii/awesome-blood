@@ -4,7 +4,7 @@
 
 Community projects for the [Blood programming language](https://github.com/anomalyco/blood), compile-tested in CI against the latest release.
 
-[Live report](https://akashpriyadarshii.github.io/awesome-blood/) · [Data](https://akashpriyadarshii.github.io/awesome-blood/data/compat.json) · [Contribute](CONTRIBUTING.md) · [llms.txt](https://akashpriyadarshii.github.io/awesome-blood/llms.txt)
+[Live report](https://awesome-blood.pages.dev/) · [Data](https://awesome-blood.pages.dev/data/compat.json) · [Contribute](CONTRIBUTING.md) · [llms.txt](https://awesome-blood.pages.dev/llms.txt)
 
 </div>
 
@@ -143,7 +143,7 @@ Verified with the `linux-x86_64` Blood release `0.0.19` (`v0.0.19`, published 20
 - **Passing?** Embed the badge for your repository:
 
 ```md
-[![Verified on Blood 0.0.19](https://akashpriyadarshii.github.io/awesome-blood/badges/OWNER/REPO.svg)](https://akashpriyadarshii.github.io/awesome-blood/#OWNER/REPO)
+[![Verified on Blood 0.0.19](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/#OWNER/REPO)
 ```
 
 ## How it works
@@ -157,8 +157,8 @@ Verified with the `linux-x86_64` Blood release `0.0.19` (`v0.0.19`, published 20
 
 - [Blood on GitHub](https://github.com/anomalyco/blood) and [blood-lang.org](https://blood-lang.org)
 - [GitHub topic: blood-lang](https://github.com/topics/blood-lang)
-- [Live report](https://akashpriyadarshii.github.io/awesome-blood/) and [machine-readable data](https://akashpriyadarshii.github.io/awesome-blood/data/compat.json)
-- [llms.txt](https://akashpriyadarshii.github.io/awesome-blood/llms.txt) for coding agents
+- [Live report](https://awesome-blood.pages.dev/) and [machine-readable data](https://awesome-blood.pages.dev/data/compat.json)
+- [llms.txt](https://awesome-blood.pages.dev/llms.txt) for coding agents
 
 ## Credits
 

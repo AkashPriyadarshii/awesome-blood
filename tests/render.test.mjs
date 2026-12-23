@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { countResults, mdCell, renderBadge, renderLlmsFullTxt, renderLlmsTxt, renderReadme } from '../scripts/lib/render.mjs';
+import { countResults, mdCell, renderBadge, renderLlmsFullTxt, renderLlmsTxt, renderReadme, renderSiteMarkdown } from '../scripts/lib/render.mjs';
 import { fixtureCompat, passResult, projects, release } from './fixtures.mjs';
 
 const template = fs.readFileSync(new URL('./fixtures/readme.template.md', import.meta.url), 'utf8');
@@ -95,14 +95,14 @@ test('renderLlmsTxt points agents at data and lists verdicts', () => {
   const text = renderLlmsTxt({ projects, compat: fixtureCompat, release });
   assert.ok(text.startsWith('# Awesome Blood — Verified'));
   assert.ok(text.includes('Not affiliated with Anomaly'));
-  assert.ok(text.includes('https://akashpriyadarshii.github.io/awesome-blood/data/compat.json'));
+  assert.ok(text.includes('https://awesome-blood.pages.dev/data/compat.json'));
   assert.ok(text.includes('PASS acme/widget'));
   assert.ok(text.includes('FAIL acme/pipe'));
   assert.ok(text.includes('3 checked on Blood 0.0.19, 1 pass, 1 fail, 1 skip, 0 infra-error'));
   const pendingText = renderLlmsTxt({ projects, compat: { results: {} }, release });
   assert.ok(pendingText.includes('Pending: first verification run has not completed yet.'));
   const full = renderLlmsFullTxt({ projects, compat: fixtureCompat, release });
-  assert.ok(full.includes('Full context: https://akashpriyadarshii.github.io/awesome-blood/llms-full.txt'));
+  assert.ok(full.includes('Full context: https://awesome-blood.pages.dev/llms-full.txt'));
   assert.ok(full.includes('## Method'));
   assert.ok(full.includes('## Statuses'));
   assert.ok(full.includes('## Limits'));
@@ -133,4 +133,25 @@ test('verdicts from an earlier release are reported separately from the current 
   const allStale = { ...mixed, results: { 'acme/pipe': fixtureCompat.results['acme/pipe'] } };
   const staleRendered = renderReadme({ template, projects, compat: allStale, release: nextRelease });
   assert.ok(staleRendered.includes('No verdicts yet on Blood `0.0.20`'));
+});
+
+test('llms.txt and the Markdown twin carry when-to-use guidance and pages.dev links', () => {
+  const text = renderLlmsTxt({ projects, compat: fixtureCompat, release });
+  assert.ok(text.includes('## When to use this'));
+  assert.ok(text.includes('## When not to use this'));
+  assert.ok(text.includes('## How to call this site'));
+  assert.ok(text.includes('Accept: text/markdown'));
+  assert.ok(text.includes('https://awesome-blood.pages.dev/agents.md'));
+  assert.ok(!text.includes('github.io'));
+  const full = renderLlmsFullTxt({ projects, compat: fixtureCompat, release });
+  assert.ok(full.includes('## When to use this'));
+  const md = renderSiteMarkdown({ projects, compat: fixtureCompat, release });
+  assert.ok(md.startsWith('# Awesome Blood · Verified'));
+  assert.ok(md.includes('## When to use this'));
+  assert.ok(md.includes('## When not to use this'));
+  assert.ok(md.includes('https://awesome-blood.pages.dev/'));
+  assert.ok(md.includes('PASS acme/widget'));
+  assert.ok(md.includes('### Apps'));
+  assert.ok(md.includes('Trust anchors'));
+  assert.ok(!md.includes('github.io'));
 });

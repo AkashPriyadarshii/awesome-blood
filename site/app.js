@@ -1,8 +1,8 @@
-/* Awesome Blood · Verified — data-driven static report. All project text is inserted with textContent. */
+/* Awesome Blood · Verified: data-driven static report. All project text is inserted with textContent. */
 (() => {
   'use strict';
 
-  const SITE = 'https://akashpriyadarshii.github.io/awesome-blood';
+  const SITE = 'https://awesome-blood.pages.dev';
   const STATUS_ORDER = { pass: 0, fail: 1, skip: 2, 'infra-error': 3 };
   const STATUS_TEXT = { pass: 'pass', fail: 'fail', skip: 'skip', 'infra-error': 'infra-error' };
   const PILL_CLASS = { pass: 'pill--pass', fail: 'pill--fail', skip: 'pill--skip', 'infra-error': 'pill--infra' };
@@ -103,6 +103,13 @@
       area.remove();
     }
     button.textContent = ok ? 'Copied ✓' : 'Press Ctrl+C';
+    const status = $('copy-status');
+    if (status) {
+      status.textContent = '';
+      window.setTimeout(() => {
+        status.textContent = ok ? 'Badge markdown copied.' : 'Copy failed. Select the text and press Ctrl+C.';
+      }, 30);
+    }
     window.setTimeout(() => {
       button.textContent = restoreLabel;
     }, 1600);
@@ -124,7 +131,7 @@
   }
 
   function renderStats() {
-    const { results, current, stale, version } = currentRelease();
+    const { current, stale, version } = currentRelease();
     const counts = { total: current.length, pass: 0, fail: 0, skip: 0, 'infra-error': 0 };
     for (const result of current) if (Object.hasOwn(counts, result.status)) counts[result.status] += 1;
     $('stat-total').textContent = String(counts.total);
@@ -132,14 +139,19 @@
     $('stat-fail').textContent = String(counts.fail);
     $('stat-skip').textContent = String(counts.skip);
     $('stat-skip-sub').textContent = `no manifest ${counts.skip} · infra ${counts['infra-error']}`;
-    if (stale > 0) $('stat-updated').textContent = `+${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`;
-    else $('stat-updated').textContent = state.compat.updated_at ? `last checked ${formatWhen(state.compat.updated_at)}` : 'awaiting first run';
+    const curated = state.projects.length;
+    if (stale > 0) {
+      $('stat-updated').textContent = curated ? `of ${curated} curated · ${stale} awaiting re-check` : `+${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`;
+    } else if (curated) {
+      $('stat-updated').textContent = `of ${curated} curated projects`;
+    } else {
+      $('stat-updated').textContent = state.compat.updated_at ? `last checked ${formatWhen(state.compat.updated_at)}` : 'awaiting first run';
+    }
 
     $('release-tag').textContent = `v${version || 'latest'}`;
     const parts = [];
-    if (state.release) parts.push(`Target release Blood ${state.release.version} (${state.release.tag}, published ${shortDate(state.release.published_at)})`);
-    if (state.compat.updated_at) parts.push(`last matrix update ${shortDate(state.compat.updated_at)}`);
-    if (results.length > 0) parts.push(`${results.length} verdict${results.length === 1 ? '' : 's'} tracked`);
+    if (state.release) parts.push(`Target release Blood ${state.release.tag} · published ${shortDate(state.release.published_at)}`);
+    if (state.compat.updated_at) parts.push(`matrix updated ${shortDate(state.compat.updated_at)}`);
     $('release-line').textContent = parts.join(' · ') || 'Loading the latest Blood release…';
   }
 
@@ -147,10 +159,15 @@
     const select = $('category');
     const current = state.category;
     const categories = [...new Set(state.projects.map((project) => project.category).filter(Boolean))];
-    for (const status of ['pass', 'fail']) {
-      const has = sortedResults().some((result) => result.status === status);
+    const results = sortedResults();
+    for (const status of ['pass', 'fail', 'skip', 'infra-error']) {
+      const has = results.some((result) => result.status === status);
       const button = document.querySelector(`.filter[data-filter="${status}"]`);
       if (button) button.hidden = !has;
+    }
+    if (state.filter !== 'all' && !results.some((result) => result.status === state.filter)) {
+      state.filter = 'all';
+      setActiveFilter(document.querySelector('.filter[data-filter="all"]'));
     }
     select.replaceChildren(new Option('All categories', 'all'));
     for (const category of categories) select.add(new Option(category, category));
@@ -217,6 +234,7 @@
     const actions = el('div', 'result__actions');
     const badgeBtn = el('button', 'icon-btn', 'Copy badge');
     badgeBtn.type = 'button';
+    badgeBtn.setAttribute('aria-label', `Copy badge for ${result.repo}`);
     badgeBtn.addEventListener('click', () => {
       setSnippet(result.repo, version);
       copyText(badgeMarkdown(result.repo, version), badgeBtn, 'Copy badge');
@@ -227,7 +245,8 @@
 
     if (result.status === 'fail' || result.status === 'infra-error') {
       if (result.status === 'infra-error') {
-        card.appendChild(el('p', 'result__note', `${result.summary} — previous verdict kept if one existed.`));
+        const summary = String(result.summary || 'Runner problem').replace(/\.$/, '');
+        card.appendChild(el('p', 'result__note', `${summary}. Previous verdict kept if one existed.`));
       }
       if (result.error_head) {
         const details = el('details', 'error-box');
@@ -247,7 +266,9 @@
     const list = $('result-list');
     const empty = $('empty');
     const count = $('result-count');
+    const toolbar = $('toolbar');
     const results = sortedResults();
+    if (toolbar) toolbar.hidden = results.length === 0;
     if (results.length === 0) {
       list.replaceChildren();
       empty.hidden = false;
@@ -263,15 +284,28 @@
       const none = el('div', 'empty');
       none.appendChild(el('p', 'empty__kicker', 'No matches'));
       none.appendChild(el('h3', '', 'Nothing matches those filters.'));
-      none.appendChild(el('p', '', 'Clear the search box or choose “All” to see every verdict.'));
+      none.appendChild(el('p', '', 'Clear the search or filters to see every verdict again.'));
+      const reset = el('button', 'button button--ghost', 'Clear filters');
+      reset.type = 'button';
+      reset.addEventListener('click', () => {
+        state.filter = 'all';
+        state.category = 'all';
+        state.query = '';
+        $('search').value = '';
+        $('category').value = 'all';
+        setActiveFilter(document.querySelector('.filter[data-filter="all"]'));
+        renderResults();
+        $('search').focus();
+      });
+      none.appendChild(reset);
       fragment.appendChild(none);
     }
     for (const result of visible) fragment.appendChild(buildResultCard(result, byRepo, version));
     list.replaceChildren(fragment);
     const checked = results.length;
     const { current, stale } = currentRelease();
-    const scope = stale > 0 ? `${checked} verdicts tracked · ${current.length} on Blood ${state.compat.blood_version || version}` : `${checked} verdict${checked === 1 ? '' : 's'} on Blood ${state.compat.blood_version || version}`;
-    count.textContent = visible.length === checked ? scope : `Showing ${visible.length} of ${checked} verdicts · ${scope}`;
+    const scope = stale > 0 ? `${checked} verdicts tracked · ${current.length} on Blood ${version}` : `${checked} verdict${checked === 1 ? '' : 's'} on Blood ${version}`;
+    count.textContent = visible.length === checked ? scope : `Showing ${visible.length} of ${checked} verdicts`;
   }
 
   function renderPending() {

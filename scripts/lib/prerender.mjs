@@ -65,6 +65,11 @@ function pendingChip(project) {
   return `<li><a href="https://github.com/${escapeHtml(project.repo)}" rel="noopener" target="_blank"><span>${escapeHtml(project.name || project.repo.split('/')[1])}</span><small>${escapeHtml(project.repo)}</small></a></li>`;
 }
 
+export function withNoindex(html) {
+  if (/<meta name="robots" content="noindex/.test(html)) return html;
+  return html.replace(/<head>/i, '<head>\n  <meta name="robots" content="noindex, follow">');
+}
+
 export function prerenderHtml(html, { projects = [], compat = {}, release = {} } = {}) {
   const results = sortedResults(compat);
   const tally = counts(results);

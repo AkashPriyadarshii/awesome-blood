@@ -2,9 +2,33 @@
 // Assemble the static GitHub Pages report: site assets + data + badges + llms.txt.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SITE_URL, fromRoot, readJson, writeJson, writeText } from './lib/common.mjs';
-import { renderBadge, renderLlmsFullTxt, renderLlmsTxt } from './lib/render.mjs';
-import { prerenderHtml } from './lib/prerender.mjs';
+import { renderBadge, renderLlmsFullTxt, renderLlmsTxt, renderSiteMarkdown } from './lib/render.mjs';
+import { prerenderHtml, withNoindex } from './lib/prerender.mjs';
+
+export const SITE_PAGES = [
+  { path: '/', priority: '1.0' },
+  { path: '/about', priority: '0.6' },
+  { path: '/contact', priority: '0.5' },
+  { path: '/privacy', priority: '0.4' },
+];
+
+export function renderSitemap(lastmod) {
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...SITE_PAGES.flatMap(({ path: pagePath, priority }) => [
+      '  <url>',
+      `    <loc>${SITE_URL}${pagePath}</loc>`,
+      `    <lastmod>${lastmod}</lastmod>`,
+      `    <priority>${priority}</priority>`,
+      '  </url>',
+    ]),
+    '</urlset>',
+    '',
+  ].join('\n');
+}
 
 function copyDir(source, target) {
   fs.mkdirSync(target, { recursive: true });
@@ -13,6 +37,15 @@ function copyDir(source, target) {
     const to = path.join(target, entry.name);
     if (entry.isDirectory()) copyDir(from, to);
     else if (entry.isFile()) fs.copyFileSync(from, to);
+  }
+}
+
+// The github.io deployment is a mirror of the canonical pages.dev site and must not be indexed.
+function applyNoindex(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) applyNoindex(full);
+    else if (entry.isFile() && entry.name.endsWith('.html')) writeText(full, withNoindex(fs.readFileSync(full, 'utf8')));
   }
 }
 
@@ -46,29 +79,22 @@ function main() {
   }
   writeText(path.join(outDir, 'llms.txt'), renderLlmsTxt({ projects, compat, release }));
   writeText(path.join(outDir, 'llms-full.txt'), renderLlmsFullTxt({ projects, compat, release }));
+  writeText(path.join(outDir, 'index.md'), renderSiteMarkdown({ projects, compat, release }));
   const indexPath = path.join(outDir, 'index.html');
   writeText(indexPath, prerenderHtml(fs.readFileSync(indexPath, 'utf8'), { projects, compat, release }));
   const lastmod = String(compat.updated_at ?? release.published_at ?? '').slice(0, 10) || new Date().toISOString().slice(0, 10);
   writeText(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-  writeText(
-    path.join(outDir, 'sitemap.xml'),
-    [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      '  <url>',
-      `    <loc>${SITE_URL}/</loc>`,
-      `    <lastmod>${lastmod}</lastmod>`,
-      '  </url>',
-      '</urlset>',
-      '',
-    ].join('\n'),
-  );
+  writeText(path.join(outDir, 'sitemap.xml'), renderSitemap(lastmod));
+  if (process.env.SITE_NOINDEX === '1') applyNoindex(outDir);
   console.log(`build-site: ${outDir} (${projects.length} projects, ${Object.keys(compat.results).length} results, ${badgeCount} badges)`);
 }
 
-try {
-  main();
-} catch (error) {
-  console.error(`build-site failed: ${error.message}`);
-  process.exit(1);
+const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (invokedDirectly) {
+  try {
+    main();
+  } catch (error) {
+    console.error(`build-site failed: ${error.message}`);
+    process.exit(1);
+  }
 }

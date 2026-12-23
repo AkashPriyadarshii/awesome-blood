@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const SITE_URL = 'https://akashpriyadarshii.github.io/awesome-blood';
+export const SITE_URL = 'https://awesome-blood.pages.dev';
 export const REPO_URL = 'https://github.com/AkashPriyadarshii/awesome-blood';
 export const STATUSES = ['pass', 'fail', 'skip', 'infra-error'];
 export const CATEGORIES = ['Apps', 'Libraries', 'Tooling', 'Examples'];

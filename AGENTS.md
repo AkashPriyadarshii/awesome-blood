@@ -4,7 +4,7 @@ Community verification matrix for the Blood programming language (`anomalyco/blo
 
 ## Facts
 
-- Layout: `data/` (curated projects, compat results, history), `scripts/` (Node 24 ESM, zero deps), `site/` (static report), `.github/workflows/` (verify, discover, compat-probe, pages).
+- Layout: `data/` (curated projects, compat results, history), `scripts/` (Node 24 ESM, zero deps), `site/` (static report), `functions/` (Cloudflare Pages Functions: Markdown negotiation and 404s), `.github/workflows/` (verify, discover, compat-probe, pages).
 - Commands: `node scripts/verify.mjs`; `node --test tests/*.test.mjs`; `node scripts/aggregate.mjs --check`; `node scripts/build-site.mjs`.
 - Pipeline: `discover` -> `plan-matrix` -> `probe` (sandboxed, read-only, no secrets) -> `aggregate`/publish -> Pages.
 - `README.md` is generated from `README.template.md` by `aggregate.mjs`; never hand-edit `README.md`.

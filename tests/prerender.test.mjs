@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { prerenderHtml } from '../scripts/lib/prerender.mjs';
+import { prerenderHtml, withNoindex } from '../scripts/lib/prerender.mjs';
 import { fixtureCompat, projects, release } from './fixtures.mjs';
 
 const template = [
@@ -48,6 +48,13 @@ test('prerenderHtml shows the empty state when no verdict exists', () => {
   assert.ok(html.includes('<span id="stat-total">0</span>'));
   assert.ok(!html.includes('class="result"'));
   assert.ok(html.includes('id="pending-count">(4)'));
+});
+
+test('withNoindex injects the robots meta exactly once', () => {
+  const html = '<!doctype html><html><head><title>x</title></head><body></body></html>';
+  const once = withNoindex(html);
+  assert.ok(once.includes('<meta name="robots" content="noindex, follow">'));
+  assert.equal(withNoindex(once), once);
 });
 
 test('prerenderHtml rejects an unknown placeholder', () => {

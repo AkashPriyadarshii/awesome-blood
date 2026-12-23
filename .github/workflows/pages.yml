@@ -58,6 +58,9 @@ jobs:
       - name: Build static report
         if: steps.pages-check.outputs.enabled == 'true'
         run: node scripts/build-site.mjs
+        env:
+          # This deployment mirrors the canonical Cloudflare Pages site and must not be indexed.
+          SITE_NOINDEX: '1'
 
       - name: Upload Pages artifact
         if: steps.pages-check.outputs.enabled == 'true'

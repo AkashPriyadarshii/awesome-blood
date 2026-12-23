@@ -1,0 +1,3 @@
+# Google Search Console verification must resolve at the exact .html URL,
+# but Cloudflare Pages redirects .html paths to clean URLs by default.
+/google1465a64179b028c4.html /google1465a64179b028c4 200
