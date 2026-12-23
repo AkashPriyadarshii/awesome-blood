@@ -45,6 +45,8 @@ A pass is a typecheck signal for one release. It is not a runtime, correctness, 
 
 Open an issue with the repository, the run URL from the report, and what you expected. If a project needs native dependencies that are not available on `ubuntu-latest`, say so in the issue.
 
+To exclude a repository entirely, add it to [`data/ignored.json`](data/ignored.json) with a one-line reason in a PR. Discovery, the matrix, and the issue sync all honor that list.
+
 ## Contributing code
 
 - Node 24 ESM, zero npm dependencies. Keep every script small and deterministic.

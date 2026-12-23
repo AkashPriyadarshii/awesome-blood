@@ -4,11 +4,17 @@
 
 **Community projects for the [Blood programming language](https://github.com/anomalyco/blood), compile-tested in CI against the latest release.**
 
-[Live report](https://akashpriyadarshii.github.io/awesome-blood/) · [Blood](https://github.com/anomalyco/blood) · [Language docs](https://blood-lang.org) · [Contribute](CONTRIBUTING.md)
-
-<sub>Community project, not affiliated with Anomaly. A pass means `blood check` succeeded on Linux x86_64 for the release stamped below — not a runtime or security audit.</sub>
+[Live report](https://akashpriyadarshii.github.io/awesome-blood/) · [Data](https://akashpriyadarshii.github.io/awesome-blood/data/compat.json) · [Contribute](CONTRIBUTING.md) · [llms.txt](https://akashpriyadarshii.github.io/awesome-blood/llms.txt)
 
 </div>
+
+> [!NOTE]
+> A community project, not affiliated with or endorsed by [Anomaly](https://anoma.ly).
+
+> [!WARNING]
+> Blood is pre-alpha and promises no backward compatibility before 1.0. A ✅ pass means `blood check` exited 0 on the stamped Linux x86_64 release. It is not a runtime test, a security audit, or a claim that a project is production-ready.
+
+**Who this is for:** developers choosing what to run or build with Blood, and project owners who want a public, reproducible verdict on their code.
 
 ## Verification status
 
@@ -16,32 +22,34 @@
 {{STATS}}
 <!-- STATS:END -->
 
-## Latest results
-
-{{RESULTS_TABLE}}
+{{RESULTS_SECTION}}
 
 {{FAILURE_DETAILS}}
 
-## What the statuses mean
-
-| Status | Meaning |
-|---|---|
-| ✅ pass | `blood check` exited 0 on the release below. |
-| ❌ fail | `blood check` reported compiler diagnostics; output is captured above and on the live report. |
-| ⏭️ skip | No `package.blood` manifest was found in the repository. |
-| ⚠️ infra-error | Clone, network, toolchain, or timeout problem on the runner. The previous verdict is kept instead of flipping to fail. |
-
-Verified with the `linux-x86_64` Blood release `{{BLOOD_VERSION}}` (`{{BLOOD_TAG}}`, published {{BLOOD_PUBLISHED}}). Blood is pre-alpha and promises no backward compatibility before 1.0, so every verdict is stamped with the exact release it was tested on. Projects in a monorepo are checked from their shallowest `package.blood` and the subdirectory is shown in the report.
+{{TOC}}
 
 ## Catalog
 
 {{CATALOG_TABLE}}
 
+## What the statuses mean
+
+| Status | Meaning |
+|---|---|
+| ✅ pass | `blood check` exited 0 on the stamped release. |
+| ❌ fail | `blood check` reported compiler diagnostics. The captured output is above and on the live report. |
+| ⏭️ skip | No `package.blood` manifest was found in the repository. |
+| ⚠️ infra-error | Clone, network, toolchain, or timeout problem on the runner. The previous verdict is kept instead of flipping to fail. |
+| ⏳ pending | Not yet checked in a completed run. |
+
+Verified with the `linux-x86_64` Blood release `{{BLOOD_VERSION}}` (`{{BLOOD_TAG}}`, published {{BLOOD_PUBLISHED}}). Every verdict is stamped with the exact release it was tested on. Monorepos are checked from their shallowest `package.blood`, and the subdirectory appears in the report.
+
 ## Add or fix a project
 
-- **Add**: open a PR that adds one entry to [`data/projects.json`](data/projects.json) (alphabetical inside its category), or tag your repository with the `blood-lang` topic so nightly discovery finds it. The next matrix run checks your default branch.
-- **Fix**: failed? Read the diagnostics, push a fix, and the next run re-checks automatically.
-- **Passing?** Embed the badge:
+- **Add**: open a PR that adds one entry to [`data/projects.json`](data/projects.json), or tag your repository with the [`blood-lang` topic](https://github.com/topics/blood-lang) and the nightly discovery run will find it.
+- **Fix**: if the check failed, read the diagnostics, push a fix, and the next run re-checks automatically.
+- **Dispute**: a verdict can be wrong, or caused by a pre-alpha compiler regression. Open an issue with the run URL, or ask to be excluded by adding your repository to [`data/ignored.json`](data/ignored.json) in a PR.
+- **Passing?** Embed the badge for your repository:
 
 ```md
 [![Verified on Blood {{BLOOD_VERSION}}](https://akashpriyadarshii.github.io/awesome-blood/badges/OWNER/REPO.svg)](https://akashpriyadarshii.github.io/awesome-blood/#OWNER/REPO)
@@ -49,10 +57,17 @@ Verified with the `linux-x86_64` Blood release `{{BLOOD_VERSION}}` (`{{BLOOD_TAG
 
 ## How it works
 
-- [`compat-probe.yml`](.github/workflows/compat-probe.yml) plans a batch, runs `blood check` for each repository in an isolated job with no repository token and no secrets, and uploads only the sanitized JSON result.
-- The publish job validates each result against a schema, merges it into [`data/compat.json`](data/compat.json), appends a daily snapshot under [`data/history/compat/`](data/history/compat), regenerates this README from [`README.template.md`](README.template.md), and deploys the live report.
-- [`discover.mjs`](scripts/discover.mjs) looks for new `package.blood` manifests and the `blood-lang` topic every night, and tracks the latest official release.
+- [`compat-probe.yml`](.github/workflows/compat-probe.yml) plans a batch and runs `blood check` for each repository in an isolated job with no repository token and no secrets. Only sanitized JSON leaves the job.
+- The publish job validates each result against a schema, merges it into [`data/compat.json`](data/compat.json), appends a daily snapshot under `data/history/compat/`, regenerates this README from [`README.template.md`](README.template.md), and triggers the report deployment.
+- [`discover.mjs`](scripts/discover.mjs) finds new `package.blood` manifests and the `blood-lang` topic nightly, and tracks the latest official release.
 - Local gates: `node scripts/verify.mjs`, `node --test tests/*.test.mjs`, `node scripts/aggregate.mjs --check`, `node scripts/build-site.mjs`.
+
+## Related
+
+- [Blood on GitHub](https://github.com/anomalyco/blood) and [blood-lang.org](https://blood-lang.org)
+- [GitHub topic: blood-lang](https://github.com/topics/blood-lang)
+- [Live report](https://akashpriyadarshii.github.io/awesome-blood/) and [machine-readable data](https://akashpriyadarshii.github.io/awesome-blood/data/compat.json)
+- [llms.txt](https://akashpriyadarshii.github.io/awesome-blood/llms.txt) for coding agents
 
 ## Credits
 
@@ -60,4 +75,4 @@ Seed catalog adapted from [`neiii/awesome-blood`](https://github.com/neiii/aweso
 
 ## License
 
-[CC0-1.0](LICENSE) — public domain dedication. Data and text are free to reuse.
+[CC0-1.0](LICENSE): public domain dedication. Data and text are free to reuse.

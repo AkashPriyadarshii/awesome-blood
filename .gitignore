@@ -2,6 +2,8 @@
 /scratch/
 # site build output
 /_site/
+# local site experiments
+/site-v2/
 # probe artifacts
 /probe-results/
 /probe-out/

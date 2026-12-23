@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { countResults, renderBadge, renderLlmsTxt, renderReadme } from '../scripts/lib/render.mjs';
-import { fixtureCompat, projects, release } from './fixtures.mjs';
+import { fixtureCompat, passResult, projects, release } from './fixtures.mjs';
 
 const template = fs.readFileSync(new URL('./fixtures/readme.template.md', import.meta.url), 'utf8');
 const golden = fs.readFileSync(new URL('./fixtures/readme.golden.md', import.meta.url), 'utf8');
@@ -35,11 +35,29 @@ test('renderReadme rejects templates with missing or unknown tokens', () => {
 test('renderReadme handles the empty (pre-verification) state', () => {
   const emptyCompat = { schema_version: 1, updated_at: null, blood_version: null, results: {} };
   const rendered = renderReadme({ template, projects, compat: emptyCompat, release });
-  assert.ok(rendered.includes('First verification run queued'));
-  assert.ok(rendered.includes('_No verification results yet._'));
-  assert.ok(rendered.includes('— pending'));
+  assert.ok(rendered.includes('**0 of 4 checked** · target Blood `0.0.19` · first matrix run queued'));
+  assert.ok(rendered.includes('⏳ pending'));
   assert.ok(rendered.includes('checked pending'));
   assert.ok(rendered.includes('`0.0.19`'));
+  assert.ok(!rendered.includes('## Also checked'));
+  assert.ok(!rendered.includes('compiler output'));
+});
+
+test('renderReadme lists uncurated results separately and builds a matching table of contents', () => {
+  const extra = {
+    ...passResult,
+    repo: 'other/extra',
+    summary: 'blood check passed (exit 0)',
+    checked_at: '2026-12-23T09:30:00.000Z',
+  };
+  const compat = { ...fixtureCompat, results: { ...fixtureCompat.results, 'other/extra': extra } };
+  const rendered = renderReadme({ template, projects, compat, release });
+  assert.ok(rendered.includes('## Also checked'));
+  assert.ok(rendered.includes('| [other/extra](https://github.com/other/extra) | ✅ pass | `0.0.19` | 2026-12-23 |'));
+  // Curated repos appear in the catalog only, not twice.
+  assert.equal(rendered.split('https://github.com/acme/widget').length - 1, 1);
+  assert.ok(rendered.includes('**Contents:** [Apps](#apps-1) (1) · [Libraries](#libraries-1) (1) · [Tooling](#tooling-1) (1) · [Examples](#examples-1) (1)'));
+  assert.ok(rendered.includes('### Apps (1)'));
 });
 
 test('renderReadme escapes unsafe HTML and markdown table pipes', () => {
@@ -94,9 +112,10 @@ test('verdicts from an earlier release are reported separately from the current 
   };
   const nextRelease = { ...release, tag: 'v0.0.20', version: '0.0.20', published_at: '2026-12-24T08:00:00.000Z' };
   const rendered = renderReadme({ template, projects, compat: mixed, release: nextRelease });
-  assert.ok(rendered.includes('**1 packages checked on Blood `0.0.20`** · ✅ 1 pass · ❌ 0 fail'));
-  assert.ok(rendered.includes('2 verdicts from earlier releases awaiting re-check'));
-  assert.ok(rendered.includes('| [Pipe &#124; Tool](https://github.com/acme/pipe)<br><sub>`crates/pipe`</sub> | Tooling | ❌ fail | `0.0.19` | 2026-12-23 |'));
+  assert.ok(rendered.includes('**1 of 4 checked on Blood `0.0.20`** · ✅ 1 pass · ❌ 0 fail'));
+  assert.ok(rendered.includes('2 older verdicts awaiting re-check'));
+  assert.ok(rendered.includes('| [Pipe &#124; Tool](https://github.com/acme/pipe) | Tooling with &lt;script&gt; in the description. | ❌ fail |'));
+  assert.ok(rendered.includes('<b>acme/pipe</b> (`crates/pipe`)'));
   const text = renderLlmsTxt({ projects, compat: mixed, release: nextRelease });
   assert.ok(text.includes('Results: 1 checked on Blood 0.0.20, 1 pass, 0 fail, 0 skip, 0 infra-error'));
   assert.ok(text.includes('2 older verdicts from earlier releases awaiting re-check'));
