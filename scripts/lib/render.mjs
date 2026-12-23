@@ -89,7 +89,7 @@ function renderStats({ projects, compat, release }) {
   const counts = countResults(current);
   const total = projects.length;
   if (results.length === 0) {
-    return `**0 of ${total} checked** · target Blood \`${release.version}\` · first matrix run queued · [live report](${SITE_URL}/)`;
+    return `**0 of ${total} checked** · target Blood \`${release.version}\` · first matrix run queued (up to 40 repositories per run) · [live report](${SITE_URL}/)`;
   }
   const staleNote = stale > 0 ? ` · ${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check` : '';
   if (counts.total === 0) {
@@ -98,7 +98,7 @@ function renderStats({ projects, compat, release }) {
   return [
     `**${counts.total} of ${total} checked on Blood \`${version}\`** · ✅ ${counts.pass} pass · ❌ ${counts.fail} fail · ⏭️ ${counts.skip} skip · ⚠️ ${counts['infra-error']} infra-error${staleNote}`,
     '',
-    `Last checked ${shortDate(compat.updated_at)}. The matrix rotates through the catalog daily.`,
+    `Last checked ${shortDate(compat.updated_at)}. Up to 40 repositories are checked per run, so the full catalog is covered every couple of days.`,
   ].join('\n');
 }
 

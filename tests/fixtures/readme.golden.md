@@ -2,7 +2,7 @@
 
 **3 of 4 checked on Blood `0.0.19`** · ✅ 1 pass · ❌ 1 fail · ⏭️ 1 skip · ⚠️ 0 infra-error
 
-Last checked 2026-12-23. The matrix rotates through the catalog daily.
+Last checked 2026-12-23. Up to 40 repositories are checked per run, so the full catalog is covered every couple of days.
 
 <details>
 <summary>❌ 1 failing on Blood 0.0.19: compiler output</summary>

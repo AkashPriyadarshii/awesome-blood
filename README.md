@@ -21,7 +21,7 @@
 <!-- STATS:START -->
 **3 of 67 checked on Blood `0.0.19`** · ✅ 3 pass · ❌ 0 fail · ⏭️ 0 skip · ⚠️ 0 infra-error
 
-Last checked 2026-12-23. The matrix rotates through the catalog daily.
+Last checked 2026-12-23. Up to 40 repositories are checked per run, so the full catalog is covered every couple of days.
 <!-- STATS:END -->
 
 **Contents:** [Apps](#apps-41) (41) · [Libraries](#libraries-15) (15) · [Tooling](#tooling-5) (5) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)

@@ -2,7 +2,7 @@
 // Assemble the static GitHub Pages report: site assets + data + badges + llms.txt.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fromRoot, readJson, writeJson, writeText } from './lib/common.mjs';
+import { SITE_URL, fromRoot, readJson, writeJson, writeText } from './lib/common.mjs';
 import { renderBadge, renderLlmsTxt } from './lib/render.mjs';
 
 function copyDir(source, target) {
@@ -44,6 +44,21 @@ function main() {
     badgeCount += 1;
   }
   writeText(path.join(outDir, 'llms.txt'), renderLlmsTxt({ projects, compat, release }));
+  const lastmod = String(compat.updated_at ?? release.published_at ?? '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+  writeText(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  writeText(
+    path.join(outDir, 'sitemap.xml'),
+    [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      '  <url>',
+      `    <loc>${SITE_URL}/</loc>`,
+      `    <lastmod>${lastmod}</lastmod>`,
+      '  </url>',
+      '</urlset>',
+      '',
+    ].join('\n'),
+  );
   console.log(`build-site: ${outDir} (${projects.length} projects, ${Object.keys(compat.results).length} results, ${badgeCount} badges)`);
 }
 
