@@ -4,10 +4,20 @@ import { escapeHtml } from './render.mjs';
 
 const STATUS_ORDER = { pass: 0, fail: 1, skip: 2, 'infra-error': 3 };
 const STATUS_TEXT = { pass: 'pass', fail: 'fail', skip: 'skip', 'infra-error': 'infra-error' };
-const PILL_CLASS = { pass: 'pill--pass', fail: 'pill--fail', skip: 'pill--skip', 'infra-error': 'pill--infra' };
+const STAMP_TEXT = { pass: 'PASS', fail: 'FAIL', skip: 'SKIP', 'infra-error': 'INFRA' };
+const STAMP_CLASS = { pass: 'stamp--pass', fail: 'stamp--fail', skip: 'stamp--skip', 'infra-error': 'stamp--infra' };
+const GLOSS = {
+  pass: 'blood check exited 0 on the stamped release',
+  fail: 'compiler diagnostics are filed below the row',
+  skip: 'no package.blood manifest found',
+  'infra-error': 'runner problem, no new verdict',
+};
 const SAFE_REPO = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9_.-]{1,100}$/;
 
 const shortDate = (value) => (typeof value === 'string' && value.length >= 10 ? value.slice(0, 10) : 'pending');
+const accession = (index) => String(index + 1).padStart(3, '0');
+// Captured compiler output is untrusted: drop bidi/format controls before display.
+const stripBidi = (value) => String(value).replace(/[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '');
 
 function sortedResults(compat) {
   return Object.values(compat?.results ?? {})
@@ -21,19 +31,30 @@ function counts(results) {
   return out;
 }
 
-function card(result, project) {
-  const label = project?.name || result.repo.split('/')[1];
-  const desc = project?.description || 'Community Blood project discovered from its package.blood manifest.';
+function projectLabel(result, project) {
+  return project?.name || result.repo.split('/')[1];
+}
+
+function projectDescription(project) {
+  return project?.description || 'Community Blood project discovered from its package.blood manifest.';
+}
+
+function rowMeta(result, project, version) {
   const meta = [];
   if (project?.category) meta.push(`<span class="cat">${escapeHtml(project.category)}</span>`);
   meta.push(`<span>blood ${escapeHtml(result.blood_version)}</span>`);
   if (result.subdir) meta.push(`<span>subdir /${escapeHtml(result.subdir)}</span>`);
   meta.push(`<span>checked ${escapeHtml(shortDate(result.checked_at))}</span>`);
+  if (result.blood_version !== version) meta.push(`<span class="result__stale">stale · Blood ${escapeHtml(result.blood_version)}</span>`);
   if (typeof result.run_url === 'string' && /^https?:\/\//.test(result.run_url)) {
     meta.push(`<a href="${escapeHtml(result.run_url)}" rel="noopener" target="_blank">workflow run ↗</a>`);
   } else {
     meta.push(`<a href="https://github.com/${escapeHtml(result.repo)}" rel="noopener" target="_blank">repo ↗</a>`);
   }
+  return meta.join('');
+}
+
+function card(result, project, index, selected, version) {
   const note =
     result.status === 'infra-error'
       ? `<p class="result__note">${escapeHtml(result.summary)} - previous verdict kept if one existed.</p>`
@@ -43,26 +64,87 @@ function card(result, project) {
     details = [
       `<details class="error-box"${result.status === 'fail' ? ' open' : ''}>`,
       `<summary>${result.status === 'fail' ? 'Compiler output' : 'Runner output'}</summary>`,
-      `<pre tabindex="0" aria-label="Captured output for ${escapeHtml(result.repo)}">${escapeHtml(result.error_head)}</pre>`,
+      `<pre tabindex="0" role="region" aria-label="Captured output for ${escapeHtml(result.repo)}">${escapeHtml(stripBidi(result.error_head))}</pre>`,
       '</details>',
     ].join('');
   }
   return [
-    `<article class="result" data-status="${escapeHtml(result.status)}" id="${escapeHtml(result.repo)}">`,
-    '<div class="result__top">',
-    `<h3 class="result__title"><a href="https://github.com/${escapeHtml(result.repo)}" rel="noopener" target="_blank">${escapeHtml(label)}</a><span class="result__repo">${escapeHtml(result.repo)}</span></h3>`,
-    `<span class="pill ${PILL_CLASS[result.status] ?? 'pill--skip'}">${escapeHtml(STATUS_TEXT[result.status] ?? result.status)}</span>`,
-    '</div>',
-    `<p class="result__desc">${escapeHtml(desc)}</p>`,
-    `<div class="result__meta">${meta.join('')}</div>`,
+    `<li class="result" id="${escapeHtml(result.repo)}" data-status="${escapeHtml(result.status)}" data-selected="${selected ? 'true' : 'false'}"${result.blood_version !== version ? ' data-stale="true"' : ''}>`,
+    `<button type="button" class="result__select" aria-controls="annotation" aria-pressed="${selected ? 'true' : 'false'}" aria-label="Accession ${accession(index)}, ${escapeHtml(projectLabel(result, project))}, ${escapeHtml(result.repo)}, verdict ${escapeHtml(STATUS_TEXT[result.status] ?? result.status)}">`,
+    `<span class="result__no">${accession(index)}</span>`,
+    `<span class="result__name">${escapeHtml(projectLabel(result, project))}</span>`,
+    `<span class="result__repo">${escapeHtml(result.repo)}</span>`,
+    `<span class="stamp ${STAMP_CLASS[result.status] ?? 'stamp--skip'}">${escapeHtml(STATUS_TEXT[result.status] ?? result.status)}</span>`,
+    '</button>',
+    `<p class="result__desc">${escapeHtml(projectDescription(project))}</p>`,
+    `<div class="result__meta">${rowMeta(result, project, version)}</div>`,
     note,
     details,
-    '</article>',
-  ].join('\n');
+    '</li>',
+  ].join('');
 }
 
-function pendingChip(project) {
-  return `<li><a href="https://github.com/${escapeHtml(project.repo)}" rel="noopener" target="_blank"><span>${escapeHtml(project.name || project.repo.split('/')[1])}</span><small>${escapeHtml(project.repo)}</small></a></li>`;
+function pendingRow(project, position, offset) {
+  return [
+    '<li>',
+    `<a class="pending-row" href="https://github.com/${escapeHtml(project.repo)}" rel="noopener" target="_blank">`,
+    `<span class="result__no">${accession(offset + position)}</span>`,
+    `<span class="pending-row__name">${escapeHtml(project.name || project.repo.split('/')[1])}</span>`,
+    `<small class="pending-row__repo">${escapeHtml(project.repo)}</small>`,
+    '<span class="stamp stamp--pending">pending</span>',
+    '</a>',
+    '</li>',
+  ].join('');
+}
+
+function annotationField(term, value, wide = false) {
+  return `<div class="annotation__field${wide ? ' annotation__field--wide' : ''}"><dt>${term}</dt><dd>${value}</dd></div>`;
+}
+
+function annotation(result, project, index, version) {
+  if (!result) {
+    return [
+      '<div class="annotation__empty">',
+      '<p class="annotation__kicker"><span>Margin note</span></p>',
+      '<p class="annotation__empty-text">The margin is blank: no verdict has been filed yet. Pending projects wait below.</p>',
+      '</div>',
+    ].join('');
+  }
+  const evidence =
+    typeof result.run_url === 'string' && /^https?:\/\//.test(result.run_url)
+      ? `<a href="${escapeHtml(result.run_url)}" rel="noopener" target="_blank">workflow run ↗</a>`
+      : `<a href="https://github.com/${escapeHtml(result.repo)}" rel="noopener" target="_blank">repository ↗</a>`;
+  const fields = [
+    annotationField('Category', escapeHtml(project?.category || 'uncategorised')),
+    annotationField('Subdir', result.subdir ? `/${escapeHtml(result.subdir)}` : '-'),
+    annotationField('Checked', escapeHtml(shortDate(result.checked_at))),
+    annotationField('Blood', escapeHtml(result.blood_version || '-')),
+    annotationField('Evidence', evidence, true),
+  ].join('');
+  const stale =
+    version && result.blood_version && result.blood_version !== version
+      ? `<p class="annotation__stale">Stale note: filed under Blood ${escapeHtml(result.blood_version)}; the register now targets ${escapeHtml(version)}.</p>`
+      : '';
+  const note =
+    result.status === 'infra-error'
+      ? `<p class="annotation__note">${escapeHtml(String(result.summary || 'Runner problem').replace(/\.$/, ''))}. Previous verdict kept if one existed.</p>`
+      : '';
+  return [
+    '<div class="annotation__inner">',
+    `<p class="annotation__kicker"><span>Margin note</span><span class="annotation__no">No. ${accession(index)}</span></p>`,
+    `<p class="annotation__verdict" data-status="${escapeHtml(result.status)}">${escapeHtml(STAMP_TEXT[result.status] ?? result.status)}</p>`,
+    `<p class="annotation__gloss">${escapeHtml(GLOSS[result.status] || '')}</p>`,
+    `<h3 class="annotation__name">${escapeHtml(projectLabel(result, project))}</h3>`,
+    `<p class="annotation__repo">${escapeHtml(result.repo)}</p>`,
+    `<dl class="annotation__fields">${fields}</dl>`,
+    `<p class="annotation__desc">${escapeHtml(projectDescription(project))}</p>`,
+    stale,
+    note,
+    '<div class="annotation__badge"><span class="annotation__badge-label">Badge</span>',
+    `<button type="button" class="icon-btn js-only" aria-label="Copy badge for ${escapeHtml(result.repo)}">Copy badge</button>`,
+    '</div>',
+    '</div>',
+  ].join('');
 }
 
 export function withNoindex(html) {
@@ -72,37 +154,52 @@ export function withNoindex(html) {
 
 export function prerenderHtml(html, { projects = [], compat = {}, release = {} } = {}) {
   const results = sortedResults(compat);
-  const tally = counts(results);
   const version = compat.blood_version || release.version || 'latest';
+  const current = results.filter((result) => result.blood_version === version);
+  const stale = results.length - current.length;
+  const tally = counts(current);
   const byRepo = new Map(projects.filter((p) => p && typeof p.repo === 'string').map((p) => [p.repo.toLowerCase(), p]));
   const done = new Set(results.map((result) => result.repo.toLowerCase()));
   const pending = projects
-    .filter((project) => project && typeof project.repo === 'string' && !done.has(project.repo.toLowerCase()))
+    .filter((project) => project && typeof project.repo === 'string' && SAFE_REPO.test(project.repo) && !done.has(project.repo.toLowerCase()))
     .sort((a, b) => String(a.name).localeCompare(String(b.name)));
   const releaseParts = [];
-  if (release.version) releaseParts.push(`Target release Blood ${release.version} (${release.tag}, published ${shortDate(release.published_at)})`);
-  if (compat.updated_at) releaseParts.push(`last matrix update ${shortDate(compat.updated_at)}`);
-  if (results.length > 0) releaseParts.push(`${results.length} verdict${results.length === 1 ? '' : 's'} tracked`);
+  if (release.tag || release.version) releaseParts.push(`Target release Blood ${release.tag || `v${release.version}`} · published ${shortDate(release.published_at)}`);
+  if (compat.updated_at) releaseParts.push(`matrix updated ${shortDate(compat.updated_at)}`);
+  const updated = stale > 0
+    ? projects.length
+      ? `of ${projects.length} curated · ${stale} awaiting re-check`
+      : `+${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`
+    : projects.length
+      ? `of ${projects.length} curated projects`
+      : compat.updated_at
+        ? `last checked ${shortDate(compat.updated_at)}`
+        : 'awaiting first run';
 
   const values = {
     RELEASE_TAG: `v${version}`,
-    STAT_TOTAL: String(results.length),
+    STAT_TOTAL: String(current.length),
     STAT_PASS: String(tally.pass),
     STAT_FAIL: String(tally.fail),
     STAT_SKIP: String(tally.skip),
     STAT_SKIP_SUB: `no manifest ${tally.skip} · infra ${tally['infra-error']}`,
-    STAT_UPDATED: compat.updated_at ? `last checked ${shortDate(compat.updated_at)}` : 'awaiting first run',
+    STAT_UPDATED: updated,
     RELEASE_LINE: releaseParts.join(' · ') || 'Loading the latest Blood release…',
-    RESULT_COUNT: results.length > 0 ? `${results.length} verdict${results.length === 1 ? '' : 's'} on Blood ${version}` : '',
+    RESULT_COUNT: results.length > 0
+      ? stale > 0
+        ? `${results.length} verdicts tracked · ${current.length} on Blood ${version}`
+        : `${results.length} verdict${results.length === 1 ? '' : 's'} on Blood ${version}`
+      : '',
     EMPTY_HIDDEN: results.length > 0 ? ' hidden' : '',
-    RESULT_CARDS: results.map((result) => card(result, byRepo.get(result.repo.toLowerCase()))).join('\n'),
+    RESULT_CARDS: results.map((result, index) => card(result, byRepo.get(result.repo.toLowerCase()), index, index === 0, version)).join('\n'),
     PENDING_HIDDEN: pending.length > 0 ? '' : ' hidden',
     PENDING_COUNT: `(${pending.length})`,
-    PENDING_CHIPS: pending.map(pendingChip).join('\n'),
+    PENDING_CHIPS: pending.map((project, position) => pendingRow(project, position, results.length)).join('\n'),
+    ANNOTATION: annotation(results[0], results[0] ? byRepo.get(results[0].repo.toLowerCase()) : null, 0, version),
   };
-  let output = html;
-  for (const [token, value] of Object.entries(values)) output = output.split(`{{${token}}}`).join(value);
-  const leftover = output.match(/\{\{[A-Z_]+\}\}/);
-  if (leftover) throw new Error(`index.html has unknown placeholder ${leftover[0]}`);
-  return output;
+  // Single pass: values are never rescanned, so data containing {{TOKEN}} stays literal.
+  return html.replace(/\{\{([A-Z_]+)\}\}/g, (match, token) => {
+    if (!Object.hasOwn(values, token)) throw new Error(`index.html has unknown placeholder ${match}`);
+    return values[token];
+  });
 }

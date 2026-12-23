@@ -5,7 +5,14 @@
   const SITE = 'https://awesome-blood.pages.dev';
   const STATUS_ORDER = { pass: 0, fail: 1, skip: 2, 'infra-error': 3 };
   const STATUS_TEXT = { pass: 'pass', fail: 'fail', skip: 'skip', 'infra-error': 'infra-error' };
-  const PILL_CLASS = { pass: 'pill--pass', fail: 'pill--fail', skip: 'pill--skip', 'infra-error': 'pill--infra' };
+  const STAMP_TEXT = { pass: 'PASS', fail: 'FAIL', skip: 'SKIP', 'infra-error': 'INFRA' };
+  const STAMP_CLASS = { pass: 'stamp--pass', fail: 'stamp--fail', skip: 'stamp--skip', 'infra-error': 'stamp--infra' };
+  const GLOSS = {
+    pass: 'blood check exited 0 on the stamped release',
+    fail: 'compiler diagnostics are filed below the row',
+    skip: 'no package.blood manifest found',
+    'infra-error': 'runner problem, no new verdict',
+  };
 
   const state = {
     compat: { results: {}, updated_at: null, blood_version: null },
@@ -14,7 +21,13 @@
     filter: 'all',
     category: 'all',
     query: '',
+    selected: null,
+    dataLoaded: false,
   };
+
+  let copyTimer = 0;
+  let annotationFor = null;
+  let annotationEmpty = null;
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, className, text) => {
@@ -35,17 +48,9 @@
   };
 
   const shortDate = (value) => (typeof value === 'string' && value.length >= 10 ? value.slice(0, 10) : 'pending');
-
-  function formatWhen(value) {
-    if (typeof value !== 'string') return '';
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return shortDate(value);
-    const days = Math.floor((Date.now() - date.getTime()) / 86400000);
-    if (days <= 0) return 'today';
-    if (days === 1) return 'yesterday';
-    if (days < 30) return `${days}d ago`;
-    return shortDate(value);
-  }
+  const accession = (index) => String(index + 1).padStart(3, '0');
+  // Captured compiler output is untrusted: drop bidi/format controls before display.
+  const stripBidi = (value) => String(value).replace(/[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '');
 
   function projectIndex() {
     const map = new Map();
@@ -65,6 +70,10 @@
       });
   }
 
+  function currentVersion() {
+    return state.compat.blood_version || state.release?.version || '';
+  }
+
   function badgeMarkdown(repo, version) {
     const [owner, name] = repo.split('/');
     const svg = `${SITE}/badges/${encodeURIComponent(owner)}/${encodeURIComponent(name)}.svg`;
@@ -75,6 +84,12 @@
     const code = $('badge-snippet');
     if (!code) return;
     code.textContent = repo ? badgeMarkdown(repo, version) : `[![Verified on Blood](${SITE}/badges/OWNER/REPO.svg)](${SITE}/#OWNER/REPO)`;
+  }
+
+  function flashCopy(button) {
+    button.classList.remove('is-flash');
+    void button.offsetWidth;
+    button.classList.add('is-flash');
   }
 
   async function copyText(text, button, restoreLabel) {
@@ -101,8 +116,12 @@
         ok = false;
       }
       area.remove();
+      button.focus({ preventScroll: true });
     }
+    // One feedback timer at a time: a re-click cancels the pending restore.
+    window.clearTimeout(copyTimer);
     button.textContent = ok ? 'Copied ✓' : 'Press Ctrl+C';
+    flashCopy(button);
     const status = $('copy-status');
     if (status) {
       status.textContent = '';
@@ -110,7 +129,7 @@
         status.textContent = ok ? 'Badge markdown copied.' : 'Copy failed. Select the text and press Ctrl+C.';
       }, 30);
     }
-    window.setTimeout(() => {
+    copyTimer = window.setTimeout(() => {
       button.textContent = restoreLabel;
     }, 1600);
   }
@@ -125,7 +144,7 @@
 
   function currentRelease() {
     const results = sortedResults();
-    const version = state.compat.blood_version || state.release?.version || '';
+    const version = currentVersion();
     const current = results.filter((result) => result.blood_version === version);
     return { results, current, stale: results.length - current.length, version };
   }
@@ -134,25 +153,33 @@
     const { current, stale, version } = currentRelease();
     const counts = { total: current.length, pass: 0, fail: 0, skip: 0, 'infra-error': 0 };
     for (const result of current) if (Object.hasOwn(counts, result.status)) counts[result.status] += 1;
-    $('stat-total').textContent = String(counts.total);
-    $('stat-pass').textContent = String(counts.pass);
-    $('stat-fail').textContent = String(counts.fail);
-    $('stat-skip').textContent = String(counts.skip);
-    $('stat-skip-sub').textContent = `no manifest ${counts.skip} · infra ${counts['infra-error']}`;
+    const set = (id, value) => {
+      const node = $(id);
+      if (node) node.textContent = value;
+    };
+    set('stat-total', String(counts.total));
+    set('stat-pass', String(counts.pass));
+    set('stat-fail', String(counts.fail));
+    set('stat-skip', String(counts.skip));
+    set('stat-skip-sub', `no manifest ${counts.skip} · infra ${counts['infra-error']}`);
     const curated = state.projects.length;
     if (stale > 0) {
-      $('stat-updated').textContent = curated ? `of ${curated} curated · ${stale} awaiting re-check` : `+${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`;
+      set('stat-updated', curated ? `of ${curated} curated · ${stale} awaiting re-check` : `+${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`);
     } else if (curated) {
-      $('stat-updated').textContent = `of ${curated} curated projects`;
+      set('stat-updated', `of ${curated} curated projects`);
     } else {
-      $('stat-updated').textContent = state.compat.updated_at ? `last checked ${formatWhen(state.compat.updated_at)}` : 'awaiting first run';
+      set('stat-updated', state.compat.updated_at ? `last checked ${shortDate(state.compat.updated_at)}` : 'awaiting first run');
     }
 
-    $('release-tag').textContent = `v${version || 'latest'}`;
+    const tagText = `v${version || 'latest'}`;
+    set('release-tag', tagText);
+    document.querySelectorAll('[data-release-tag]').forEach((node) => {
+      node.textContent = tagText;
+    });
     const parts = [];
-    if (state.release) parts.push(`Target release Blood ${state.release.tag} · published ${shortDate(state.release.published_at)}`);
+    if (state.release) parts.push(`Target release Blood ${state.release.tag || tagText} · published ${shortDate(state.release.published_at)}`);
     if (state.compat.updated_at) parts.push(`matrix updated ${shortDate(state.compat.updated_at)}`);
-    $('release-line').textContent = parts.join(' · ') || 'Loading the latest Blood release…';
+    set('release-line', parts.join(' · ') || 'Loading the latest Blood release…');
   }
 
   function renderFilters() {
@@ -191,35 +218,39 @@
     });
   }
 
-  function buildResultCard(result, byRepo, version) {
+  function buildResultRow(result, byRepo, index, selected) {
     const project = byRepo.get(result.repo.toLowerCase());
     const label = project?.name || result.repo.split('/')[1];
-    const card = el('article', 'result');
-    card.dataset.status = result.status;
-    card.id = result.repo;
+    const entry = el('li', 'result');
+    entry.id = result.repo;
+    entry.dataset.status = result.status;
+    entry.dataset.selected = selected ? 'true' : 'false';
+    if (result.blood_version !== currentVersion()) entry.dataset.stale = 'true';
 
-    const top = el('div', 'result__top');
-    const title = el('h3', 'result__title');
-    const link = el('a', '', label);
-    link.href = `https://github.com/${result.repo}`;
-    link.rel = 'noopener';
-    link.target = '_blank';
-    title.appendChild(link);
-    title.appendChild(el('span', 'result__repo', result.repo));
-    top.appendChild(title);
-    top.appendChild(el('span', `pill ${PILL_CLASS[result.status] || 'pill--skip'}`, STATUS_TEXT[result.status] || result.status));
+    // The row itself is one control: everything interactive lives in the margin note.
+    const button = el('button', 'result__select');
+    button.type = 'button';
+    button.setAttribute('aria-controls', 'annotation');
+    button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    button.setAttribute('aria-label', `Accession ${accession(index)}, ${label}, ${result.repo}, verdict ${STATUS_TEXT[result.status] || result.status}`);
+    button.appendChild(el('span', 'result__no', accession(index)));
+    button.appendChild(el('span', 'result__name', label));
+    button.appendChild(el('span', 'result__repo', result.repo));
+    button.appendChild(el('span', `stamp ${STAMP_CLASS[result.status] || 'stamp--skip'}`, STATUS_TEXT[result.status] || result.status));
+    button.addEventListener('click', () => selectResult(result.repo, { animate: true, updateHash: true }));
+    entry.appendChild(button);
 
-    const desc = el('p', 'result__desc', project?.description || 'Community Blood project discovered from its package.blood manifest.');
-    card.append(top, desc);
+    entry.appendChild(el('p', 'result__desc', project?.description || 'Community Blood project discovered from its package.blood manifest.'));
 
     const meta = el('div', 'result__meta');
     if (project?.category) meta.appendChild(el('span', 'cat', project.category));
     meta.appendChild(el('span', '', `blood ${result.blood_version}`));
     if (result.subdir) meta.appendChild(el('span', '', `subdir /${result.subdir}`));
-    meta.appendChild(el('span', '', `checked ${formatWhen(result.checked_at)}`));
-    if (result.run_url) {
+    meta.appendChild(el('span', '', `checked ${shortDate(result.checked_at)}`));
+    if (result.blood_version !== currentVersion()) meta.appendChild(el('span', 'result__stale', `stale · Blood ${result.blood_version}`));
+    if (typeof result.run_url === 'string' && safeHref(result.run_url)) {
       const run = el('a', '', 'workflow run ↗');
-      run.href = safeHref(result.run_url) || '#';
+      run.href = safeHref(result.run_url);
       run.rel = 'noopener';
       run.target = '_blank';
       meta.appendChild(run);
@@ -230,36 +261,151 @@
       tree.target = '_blank';
       meta.appendChild(tree);
     }
+    entry.appendChild(meta);
 
-    const actions = el('div', 'result__actions');
-    const badgeBtn = el('button', 'icon-btn', 'Copy badge');
-    badgeBtn.type = 'button';
-    badgeBtn.setAttribute('aria-label', `Copy badge for ${result.repo}`);
-    badgeBtn.addEventListener('click', () => {
+    if (result.status === 'infra-error') {
+      const summary = String(result.summary || 'Runner problem').replace(/\.$/, '');
+      entry.appendChild(el('p', 'result__note', `${summary}. Previous verdict kept if one existed.`));
+    }
+    if ((result.status === 'fail' || result.status === 'infra-error') && result.error_head) {
+      const details = el('details', 'error-box');
+      if (result.status === 'fail') details.open = true;
+      const summary = el('summary', '', result.status === 'fail' ? 'Compiler output' : 'Runner output');
+      const pre = el('pre', '', stripBidi(result.error_head));
+      pre.tabIndex = 0;
+      pre.setAttribute('role', 'region');
+      pre.setAttribute('aria-label', `Captured output for ${result.repo}`);
+      details.append(summary, pre);
+      entry.appendChild(details);
+    }
+    return entry;
+  }
+
+  function annotationField(dl, term, value) {
+    const field = el('div', 'annotation__field');
+    field.appendChild(el('dt', '', term));
+    const dd = el('dd');
+    if (value instanceof Node) dd.appendChild(value);
+    else dd.textContent = value;
+    field.appendChild(dd);
+    dl.appendChild(field);
+    return field;
+  }
+
+  function renderAnnotationEmpty(reason) {
+    const panel = $('annotation');
+    if (!panel) return;
+    annotationFor = null;
+    annotationEmpty = reason;
+    const inner = el('div', 'annotation__empty');
+    const kicker = el('p', 'annotation__kicker');
+    kicker.appendChild(el('span', '', 'Margin note'));
+    inner.appendChild(kicker);
+    inner.appendChild(el('p', 'annotation__empty-text', reason === 'none'
+      ? 'Nothing filed under that query. Clear the filters to reopen the register.'
+      : 'The margin is blank: no verdict has been filed yet. Pending projects wait below.'));
+    panel.replaceChildren(inner);
+  }
+
+  function renderAnnotation(result) {
+    const panel = $('annotation');
+    if (!panel) return;
+    const project = projectIndex().get(result.repo.toLowerCase());
+    const index = sortedResults().findIndex((item) => item.repo === result.repo);
+    const version = currentVersion();
+    annotationFor = result.repo;
+
+    const inner = el('div', 'annotation__inner');
+    const kicker = el('p', 'annotation__kicker');
+    kicker.appendChild(el('span', '', 'Margin note'));
+    kicker.appendChild(el('span', 'annotation__no', `No. ${accession(index)}`));
+    inner.appendChild(kicker);
+
+    const verdict = el('p', 'annotation__verdict', STAMP_TEXT[result.status] || result.status);
+    verdict.dataset.status = result.status;
+    inner.appendChild(verdict);
+    inner.appendChild(el('p', 'annotation__gloss', GLOSS[result.status] || ''));
+
+    inner.appendChild(el('h3', 'annotation__name', project?.name || result.repo.split('/')[1]));
+    inner.appendChild(el('p', 'annotation__repo', result.repo));
+
+    const dl = el('dl', 'annotation__fields');
+    annotationField(dl, 'Category', project?.category || 'uncategorised');
+    annotationField(dl, 'Subdir', result.subdir ? `/${result.subdir}` : '-');
+    annotationField(dl, 'Checked', shortDate(result.checked_at));
+    annotationField(dl, 'Blood', result.blood_version || '-');
+    const evidence = el('a');
+    const run = typeof result.run_url === 'string' ? safeHref(result.run_url) : null;
+    evidence.rel = 'noopener';
+    evidence.target = '_blank';
+    if (run) {
+      evidence.href = run;
+      evidence.textContent = 'workflow run ↗';
+    } else {
+      evidence.href = `https://github.com/${result.repo}`;
+      evidence.textContent = 'repository ↗';
+    }
+    annotationField(dl, 'Evidence', evidence).classList.add('annotation__field--wide');
+    inner.appendChild(dl);
+
+    inner.appendChild(el('p', 'annotation__desc', project?.description || 'Community Blood project discovered from its package.blood manifest.'));
+
+    if (version && result.blood_version && result.blood_version !== version) {
+      inner.appendChild(el('p', 'annotation__stale', `Stale note: filed under Blood ${result.blood_version}; the register now targets ${version}.`));
+    }
+    if (result.status === 'infra-error') {
+      const summary = String(result.summary || 'Runner problem').replace(/\.$/, '');
+      inner.appendChild(el('p', 'annotation__note', `${summary}. Previous verdict kept if one existed.`));
+    }
+
+    const badge = el('div', 'annotation__badge');
+    badge.appendChild(el('span', 'annotation__badge-label', 'Badge'));
+    const copy = el('button', 'icon-btn js-only', 'Copy badge');
+    copy.type = 'button';
+    copy.setAttribute('aria-label', `Copy badge for ${result.repo}`);
+    copy.addEventListener('click', () => {
       setSnippet(result.repo, version);
-      copyText(badgeMarkdown(result.repo, version), badgeBtn, 'Copy badge');
+      copyText(badgeMarkdown(result.repo, version), copy, 'Copy badge');
     });
-    actions.appendChild(badgeBtn);
-    meta.appendChild(actions);
-    card.appendChild(meta);
+    badge.appendChild(copy);
+    inner.appendChild(badge);
 
-    if (result.status === 'fail' || result.status === 'infra-error') {
-      if (result.status === 'infra-error') {
-        const summary = String(result.summary || 'Runner problem').replace(/\.$/, '');
-        card.appendChild(el('p', 'result__note', `${summary}. Previous verdict kept if one existed.`));
-      }
-      if (result.error_head) {
-        const details = el('details', 'error-box');
-        if (result.status === 'fail') details.open = true;
-        const summary = el('summary', '', result.status === 'fail' ? 'Compiler output' : 'Runner output');
-        const pre = el('pre', '', result.error_head);
-        pre.tabIndex = 0;
-        pre.setAttribute('aria-label', `Captured output for ${result.repo}`);
-        details.append(summary, pre);
-        card.appendChild(details);
+    panel.replaceChildren(inner);
+  }
+
+  function syncAnnotation({ animate = false, reason = 'empty' } = {}) {
+    const panel = $('annotation');
+    const result = sortedResults().find((item) => item.repo === state.selected);
+    if (!result) {
+      if (annotationEmpty !== reason || !panel?.querySelector('.annotation__empty')) renderAnnotationEmpty(reason);
+      return;
+    }
+    annotationEmpty = null;
+    if (!animate && annotationFor === result.repo) return;
+    renderAnnotation(result);
+    if (animate && panel) {
+      panel.classList.remove('is-in');
+      void panel.offsetWidth;
+      panel.classList.add('is-in');
+    }
+  }
+
+  function selectResult(repo, { animate = false, updateHash = false } = {}) {
+    state.selected = repo;
+    document.querySelectorAll('.result').forEach((entry) => {
+      const active = entry.id === repo;
+      entry.dataset.selected = active ? 'true' : 'false';
+      const button = entry.querySelector('.result__select');
+      if (button) button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    syncAnnotation({ animate });
+    if (updateHash) {
+      try {
+        window.history.replaceState(null, '', `#${repo}`);
+      } catch {
+        window.location.hash = repo;
       }
     }
-    return card;
   }
 
   function renderResults() {
@@ -273,15 +419,15 @@
       list.replaceChildren();
       empty.hidden = false;
       count.textContent = '';
+      state.selected = null;
+      syncAnnotation({ reason: 'empty' });
       return;
     }
     empty.hidden = true;
     const byRepo = projectIndex();
-    const version = state.compat.blood_version || state.release?.version || '';
     const visible = visibleResults();
-    const fragment = document.createDocumentFragment();
     if (visible.length === 0) {
-      const none = el('div', 'empty');
+      const none = el('li', 'empty');
       none.appendChild(el('p', 'empty__kicker', 'No matches'));
       none.appendChild(el('h3', '', 'Nothing matches those filters.'));
       none.appendChild(el('p', '', 'Clear the search or filters to see every verdict again.'));
@@ -298,14 +444,25 @@
         $('search').focus();
       });
       none.appendChild(reset);
-      fragment.appendChild(none);
+      list.replaceChildren(none);
+      count.textContent = `Showing 0 of ${results.length} verdicts`;
+      state.selected = null;
+      syncAnnotation({ reason: 'none' });
+      return;
     }
-    for (const result of visible) fragment.appendChild(buildResultCard(result, byRepo, version));
+    if (!state.selected || !visible.some((item) => item.repo === state.selected)) state.selected = visible[0].repo;
+    const fragment = document.createDocumentFragment();
+    for (const result of visible) {
+      const index = results.indexOf(result);
+      fragment.appendChild(buildResultRow(result, byRepo, index, result.repo === state.selected));
+    }
     list.replaceChildren(fragment);
     const checked = results.length;
     const { current, stale } = currentRelease();
+    const version = currentVersion();
     const scope = stale > 0 ? `${checked} verdicts tracked · ${current.length} on Blood ${version}` : `${checked} verdict${checked === 1 ? '' : 's'} on Blood ${version}`;
     count.textContent = visible.length === checked ? scope : `Showing ${visible.length} of ${checked} verdicts`;
+    syncAnnotation();
   }
 
   function renderPending() {
@@ -313,7 +470,7 @@
     const list = $('pending-list');
     const done = new Set(Object.keys(state.compat.results || {}).map((key) => key.toLowerCase()));
     const pending = state.projects
-      .filter((project) => project && typeof project.repo === 'string' && !done.has(project.repo.toLowerCase()))
+      .filter((project) => project && typeof project.repo === 'string' && SAFE_REPO.test(project.repo) && !done.has(project.repo.toLowerCase()))
       .sort((a, b) => String(a.name).localeCompare(String(b.name)));
     if (pending.length === 0) {
       wrap.hidden = true;
@@ -322,19 +479,21 @@
     }
     wrap.hidden = false;
     $('pending-count').textContent = `(${pending.length})`;
+    const offset = sortedResults().length;
     const fragment = document.createDocumentFragment();
-    for (const project of pending) {
-      if (!SAFE_REPO.test(project.repo)) continue;
+    pending.forEach((project, position) => {
       const li = el('li');
-      const link = el('a');
+      const link = el('a', 'pending-row');
       link.href = `https://github.com/${project.repo}`;
       link.rel = 'noopener';
       link.target = '_blank';
-      link.appendChild(el('span', '', project.name || project.repo.split('/')[1]));
-      link.appendChild(el('small', '', project.repo));
+      link.appendChild(el('span', 'result__no', accession(offset + position)));
+      link.appendChild(el('span', 'pending-row__name', project.name || project.repo.split('/')[1]));
+      link.appendChild(el('small', 'pending-row__repo', project.repo));
+      link.appendChild(el('span', 'stamp stamp--pending', 'pending'));
       li.appendChild(link);
       fragment.appendChild(li);
-    }
+    });
     list.replaceChildren(fragment);
   }
 
@@ -360,11 +519,19 @@
     }
     const target = document.getElementById(raw);
     if (!target) return;
+    if (!state.dataLoaded) {
+      // Degraded page: keep the pre-rendered register untouched, only mark the row.
+      target.classList.add('is-focus');
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      return;
+    }
     document.querySelectorAll('.result.is-focus').forEach((node) => node.classList.remove('is-focus'));
     target.classList.add('is-focus');
-    const repo = raw;
-    const version = state.compat.blood_version || state.release?.version || '';
-    if (SAFE_REPO.test(repo)) setSnippet(repo, version);
+    selectResult(raw, { animate: true });
+    const button = target.querySelector('.result__select');
+    if (button) button.focus({ preventScroll: true });
+    const version = currentVersion();
+    if (SAFE_REPO.test(raw)) setSnippet(raw, version);
     target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 
@@ -395,23 +562,46 @@
     try {
       const response = await fetch(path, { cache: 'no-cache' });
       if (!response.ok) throw new Error(`${response.status} for ${path}`);
-      return await response.json();
+      return { ok: true, data: await response.json() };
     } catch (error) {
       console.warn(`awesome-blood: ${error.message}`);
-      return fallback;
+      return { ok: false, data: fallback };
     }
+  }
+
+  function showLoadError() {
+    const section = $('results');
+    if (!section) return;
+    if (!document.querySelector('.load-error')) {
+      const banner = el('p', 'load-error');
+      banner.setAttribute('role', 'status');
+      banner.textContent = 'Live data did not load. Showing the pre-rendered register; search and filters are unavailable until the page is reloaded.';
+      const head = section.querySelector('.section-head');
+      if (head) head.insertAdjacentElement('afterend', banner);
+      else section.prepend(banner);
+    }
+    for (const node of section.querySelectorAll('#toolbar input, #toolbar button, #toolbar select')) node.disabled = true;
   }
 
   async function main() {
     wireEvents();
-    const [compat, projectsData, release] = await Promise.all([
+    // The pre-rendered rows already played their entrance; JS re-renders must not replay it.
+    $('result-list').classList.add('is-settled');
+    const [compatLoad, projectsLoad, releaseLoad] = await Promise.all([
       loadJson('data/compat.json', { results: {} }),
       loadJson('data/projects.json', { projects: [] }),
       loadJson('data/blood-release.json', null),
     ]);
+    if (!compatLoad.ok || !projectsLoad.ok) {
+      // Never trade a correct static register for an empty one.
+      showLoadError();
+      return;
+    }
+    const compat = compatLoad.data;
     state.compat = compat && typeof compat.results === 'object' && compat.results ? compat : { results: {}, updated_at: null, blood_version: null };
-    state.projects = Array.isArray(projectsData?.projects) ? projectsData.projects : [];
-    state.release = release;
+    state.projects = Array.isArray(projectsLoad.data?.projects) ? projectsLoad.data.projects : [];
+    state.release = releaseLoad.ok ? releaseLoad.data : null;
+    state.dataLoaded = true;
     renderStats();
     renderFilters();
     renderResults();

@@ -104,7 +104,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <noscript><style>.toolbar { display: none; } .snippet .copy { display: none; } #release-line { display: none; }</style></noscript>
+  <noscript><style>.toolbar { display: none; } .js-only { display: none !important; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#results">Skip to results</a>
@@ -116,60 +116,53 @@
       <span class="brand__tag">Verified</span>
     </a>
     <nav class="topnav" aria-label="Primary">
-      <a href="#results">Results</a>
+      <a href="#results">Register</a>
       <a href="#method">Method</a>
       <a href="https://github.com/AkashPriyadarshii/awesome-blood" rel="noopener">GitHub</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero__copy">
-        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Community compile report · Blood <span id="release-tag">{{RELEASE_TAG}}</span></p>
-        <h1>Does it still compile on <em>Blood</em>?</h1>
-        <p class="lede">Blood is pre-alpha: releases can break compatibility. This report runs <code>blood check</code> on community projects against the newest official release, and publishes the exact compiler output when a check fails.</p>
-        <div class="hero__meta">
-          <span class="note">Not affiliated with Anomaly</span>
-          <span class="note">Typecheck signal on Linux x86_64, not a runtime audit</span>
-        </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__masthead">
+        <p class="register-name">Awesome Blood <span aria-hidden="true">·</span> Accession Register</p>
+        <p class="register-release"><span id="release-tag">{{RELEASE_TAG}}</span></p>
       </div>
-      <div class="hero__stamp" aria-hidden="true">
-        <svg viewBox="0 0 160 160" class="stamp">
-          <defs><path id="stampCircle" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
-          <circle cx="80" cy="80" r="72" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 4"/>
-          <text font-size="8.6" fill="currentColor" font-family="'JetBrains Mono', monospace"><textPath href="#stampCircle" startOffset="0" textLength="363" lengthAdjust="spacing">COMPILE-TESTED IN CI · EVERY DAY · </textPath></text>
-          <path d="M80 46c12 15 21 26.5 21 40.5A21 21 0 0 1 80 107a21 21 0 0 1-21-20.5C59 72.5 68 61 80 46Z" fill="currentColor"/>
-        </svg>
-      </div>
-    </section>
 
-    <section class="stats" aria-label="Verification summary">
-      <div class="stat">
-        <span class="stat__label">Checked</span>
-        <span class="stat__value" id="stat-total">{{STAT_TOTAL}}</span>
-        <span class="stat__sub" id="stat-updated">{{STAT_UPDATED}}</span>
-      </div>
-      <div class="stat stat--pass">
-        <span class="stat__label">Pass</span>
-        <span class="stat__value" id="stat-pass">{{STAT_PASS}}</span>
-        <span class="stat__sub">blood check exit 0</span>
-      </div>
-      <div class="stat stat--fail">
-        <span class="stat__label">Fail</span>
-        <span class="stat__value" id="stat-fail">{{STAT_FAIL}}</span>
-        <span class="stat__sub">compiler diagnostics</span>
-      </div>
-      <div class="stat stat--skip">
-        <span class="stat__label">Skipped</span>
-        <span class="stat__value" id="stat-skip">{{STAT_SKIP}}</span>
-        <span class="stat__sub" id="stat-skip-sub">{{STAT_SKIP_SUB}}</span>
+      <div class="hero__body">
+        <div class="hero__copy">
+          <h1 id="hero-title">Does it still compile on <em>Blood</em>?</h1>
+
+          <p class="verdict-line">
+            <span class="verdict-line__scope">Blood <span class="verdict-line__tag" data-release-tag>{{RELEASE_TAG}}</span> <span aria-hidden="true">·</span> Linux x86_64</span>
+            <span class="verdict-line__counts"><span id="stat-total">{{STAT_TOTAL}}</span> checked <span aria-hidden="true">·</span> <span id="stat-pass">{{STAT_PASS}}</span> pass</span>
+            <span class="verdict-line__rest">fail <span id="stat-fail">{{STAT_FAIL}}</span> <span aria-hidden="true">·</span> skip <span id="stat-skip">{{STAT_SKIP}}</span> <span class="verdict-line__sub">(<span id="stat-skip-sub">{{STAT_SKIP_SUB}}</span>)</span></span>
+            <span id="stat-updated" class="verdict-line__updated">{{STAT_UPDATED}}</span>
+          </p>
+
+          <p class="lede">Blood is pre-alpha: releases can break compatibility. This register runs <code>blood check</code> on community projects against the newest official release, and files the exact compiler output when a check fails.</p>
+
+          <p class="hero__notes">
+            <span class="note">Not affiliated with Anomaly</span>
+            <span class="note">Typecheck signal on Linux x86_64, not a runtime audit</span>
+          </p>
+        </div>
+
+        <div class="hero__stamp" aria-hidden="true">
+          <svg viewBox="0 0 160 160" class="stamp">
+            <defs><path id="stampCircle" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+            <circle cx="80" cy="80" r="72" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 4"/>
+            <text font-size="8.6" fill="currentColor" font-family="'JetBrains Mono', monospace"><textPath href="#stampCircle" startOffset="0" textLength="363" lengthAdjust="spacing">COMPILE-TESTED IN CI · EVERY DAY · </textPath></text>
+            <path d="M80 46c12 15 21 26.5 21 40.5A21 21 0 0 1 80 107a21 21 0 0 1-21-20.5C59 72.5 68 61 80 46Z" fill="currentColor"/>
+          </svg>
+        </div>
       </div>
     </section>
 
     <section id="results" class="results-section" aria-labelledby="results-title" tabindex="-1">
       <div class="section-head">
-        <h2 id="results-title">Latest <em>verdicts</em></h2>
+        <h2 id="results-title">The <em>register</em></h2>
         <p class="section-sub" id="release-line">{{RELEASE_LINE}}</p>
       </div>
 
@@ -205,16 +198,31 @@
         <a class="button" href="https://github.com/AkashPriyadarshii/awesome-blood/actions/workflows/compat-probe.yml" rel="noopener">Watch the workflow</a>
       </div>
 
-      <div id="result-list" class="result-list">
-{{RESULT_CARDS}}
-      </div>
+      <div class="register-layout">
+        <div class="register">
+          <div class="register__columns" aria-hidden="true">
+            <span>No.</span>
+            <span>Specimen</span>
+            <span>Accession</span>
+            <span>Verdict</span>
+          </div>
 
-      <div id="pending-wrap" class="pending-wrap"{{PENDING_HIDDEN}}>
-        <h3 class="pending-title">Waiting in the queue <span id="pending-count">{{PENDING_COUNT}}</span></h3>
-        <p class="pending-sub">Curated projects not yet checked against this release. The matrix rotates through the catalog every day.</p>
-        <ul class="chips" id="pending-list">
+          <ol id="result-list" class="result-list">
+{{RESULT_CARDS}}
+          </ol>
+
+          <div id="pending-wrap" class="pending-wrap"{{PENDING_HIDDEN}}>
+            <h3 class="pending-title" id="pending-title">Awaiting accession <span id="pending-count">{{PENDING_COUNT}}</span></h3>
+            <p class="pending-sub">Hollow rows are catalogued but not yet checked against this release. The matrix rotates through the catalog every day, so they fill in over time.</p>
+            <ul class="chips" id="pending-list">
 {{PENDING_CHIPS}}
-        </ul>
+            </ul>
+          </div>
+        </div>
+
+        <aside id="annotation" class="annotation" aria-label="Margin note" aria-live="polite">
+{{ANNOTATION}}
+        </aside>
       </div>
     </section>
 
@@ -241,7 +249,7 @@
         </li>
       </ol>
 
-      <div class="legend" aria-label="Status legend">
+      <div class="legend" role="group" aria-label="Status legend">
         <div class="legend__item"><span class="pill pill--pass">pass</span><span><code>blood check</code> exited 0 on the stamped release.</span></div>
         <div class="legend__item"><span class="pill pill--fail">fail</span><span>Compiler diagnostics were reported; exact output is attached to the entry.</span></div>
         <div class="legend__item"><span class="pill pill--skip">skip</span><span>No <code>package.blood</code> manifest found in the repository.</span></div>
@@ -259,7 +267,7 @@
           <p>Embed a live badge in your README. It links back to your entry here and updates when the daily matrix re-runs.</p>
           <div class="snippet">
             <code id="badge-snippet">[![Verified on Blood](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/#OWNER/REPO)</code>
-            <button type="button" class="copy" id="copy-badge" aria-label="Copy badge markdown">Copy</button>
+            <button type="button" class="copy js-only" id="copy-badge" aria-label="Copy badge markdown">Copy</button>
           </div>
           <p class="sr-only" id="copy-status" aria-live="polite"></p>
         </div>
