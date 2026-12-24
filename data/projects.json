@@ -296,6 +296,12 @@
       "description": "Formats numbers, byte sizes, durations and times as readable text for Blood programs."
     },
     {
+      "repo": "distortriver/libphonenumber.blood",
+      "name": "libphonenumber.blood",
+      "category": "Libraries",
+      "description": "A port of Google's libphonenumber that parses, validates and formats phone numbers of every country."
+    },
+    {
       "repo": "postshiba/postshiba-blood",
       "name": "PostShiba for Blood",
       "category": "Libraries",
