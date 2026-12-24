@@ -308,6 +308,12 @@
       "description": "A power-cut tolerant NOR flash journal for sensor readings, with a small file store."
     },
     {
+      "repo": "distortriver/telegram-bot.blood",
+      "name": "telegram-bot.blood",
+      "category": "Libraries",
+      "description": "A Telegram Bot API library with every method and type, long polling, webhooks and file uploads."
+    },
+    {
       "repo": "jmeyers35/temporal-blood",
       "name": "temporal-blood",
       "category": "Libraries",
