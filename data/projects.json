@@ -290,6 +290,12 @@
       "description": "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
     },
     {
+      "repo": "distortriver/html-sanitizer.blood",
+      "name": "html-sanitizer.blood",
+      "category": "Libraries",
+      "description": "Cleans untrusted HTML against an allowlist to prevent XSS."
+    },
+    {
       "repo": "infinitytmbots/humanize.blood",
       "name": "humanize.blood",
       "category": "Libraries",
