@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**43 of 67 checked on Blood `0.0.19`** · ✅ 24 pass · ❌ 4 fail · ⏭️ 1 skip · ⚠️ 14 infra-error
+**43 of 68 checked on Blood `0.0.19`** · ✅ 24 pass · ❌ 4 fail · ⏭️ 1 skip · ⚠️ 14 infra-error
 
 Last checked 2026-12-24. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -104,7 +104,7 @@ Last checked 2026-12-24. Up to 40 repositories are checked per run, so the curat
 
 </details>
 
-**Contents:** [Apps](#apps-41) (41) · [Libraries](#libraries-15) (15) · [Tooling](#tooling-5) (5) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-41) (41) · [Libraries](#libraries-16) (16) · [Tooling](#tooling-5) (5) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -156,7 +156,7 @@ _Programs people run._
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (15)
+### Libraries (16)
 
 _Code you add to a Blood project._
 
@@ -168,6 +168,7 @@ _Code you add to a Blood project._
 | [blood-metal](https://github.com/0xZKnw/blood-metal) | Typed Apple Metal compute bindings, with precompiled kernels and benchmarks. | ✅ pass |
 | [Bloodgraph](https://github.com/oieduardorabelo/bloodgraph) | Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph. | ⚠️ infra-error |
 | [BloodRDP](https://github.com/orkuhh/bloodrdp) | An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited. | ⏳ pending |
+| [bsoup](https://github.com/dallas-ng/bsoup) | A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken. | ⏳ pending |
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
 | [PostShiba for Blood](https://github.com/postshiba/postshiba-blood) | An experimental client for the PostShiba email API, with stubs for testing sends offline. | ⏳ pending |

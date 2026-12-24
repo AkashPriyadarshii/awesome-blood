@@ -284,6 +284,12 @@
       "description": "An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited."
     },
     {
+      "repo": "dallas-ng/bsoup",
+      "name": "bsoup",
+      "category": "Libraries",
+      "description": "A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken."
+    },
+    {
       "repo": "Den1zzDev/gdblood",
       "name": "gdblood",
       "category": "Libraries",
