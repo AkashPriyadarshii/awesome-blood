@@ -19,10 +19,90 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**3 of 67 checked on Blood `0.0.19`** · ✅ 3 pass · ❌ 0 fail · ⏭️ 0 skip · ⚠️ 0 infra-error
+**43 of 67 checked on Blood `0.0.19`** · ✅ 24 pass · ❌ 4 fail · ⏭️ 1 skip · ⚠️ 14 infra-error
 
-Last checked 2026-12-23. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
+Last checked 2026-12-24. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
+
+<details>
+<summary>❌ 4 failing on Blood 0.0.19: compiler output</summary>
+
+<b>0xZKnw/bloodc</b> (`assembly`)
+
+<pre>error: package.blood: dependency &#39;http&#39; is not a workspace member; add it to workspace.blood or specify a source (.Blood, .Git, .Path)</pre>
+
+<b>AfkaraLP/transfusion</b> (`pkg/cli`)
+
+<pre>[load] rejected duplicate_definition: `cli.UsageKind` is declared in std/cli/lib.blood and cli.blood (cli.blood) at cli.blood:11:1
+  --&gt; cli.blood:11:1
+   |
+11 | enum cli.UsageKind {
+12 |     Help,
+13 |     Version,
+14 |     Error(cli.Problem),
+15 | }
+[load] rejected duplicate_definition: `cli.Usage` is declared in std/cli/lib.blood and cli.blood (cli.blood) at cli.blood:18:1
+  --&gt; cli.blood:18:1
+   |
+18 | struct cli.Usage {
+19 |     kind: cli.UsageKind,
+20 |     message: str,
+21 | }
+[load] rejected duplicate_definition: `cli.Command` is declared in std/cli/lib.blood and cli.blood (cli.blood) at cli.blood:24:1
+  --&gt; cli.blood:24:1
+   |
+24 | struct cli.Command {
+25 |     positional: bool = false,</pre>
+
+<b>MarrowMC/marrow</b>
+
+<pre>[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box&lt;runtime.HostBridge&gt;` (runtime.RuntimeData) at packages/runtime/world.blood:5583:36 (expr 8)
+    --&gt; packages/runtime/world.blood:5583:36
+     |
+5583 |         let b_sl84: [HostBridge] = std.Box.view_of_mut&lt;HostBridge&gt;(mut b_bx84)
+[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box&lt;runtime.HostBridge&gt;` (runtime.RuntimeGpu) at packages/runtime/layers.blood:708:36 (expr 756)
+   --&gt; packages/runtime/layers.blood:708:36
+    |
+708 |         let b_sl32: [HostBridge] = std.Box.view_of_mut&lt;HostBridge&gt;(mut b_bx32)
+[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box&lt;runtime.HostBridge&gt;` (runtime.RuntimeHost) at packages/runtime/layers.blood:378:35 (expr 444)
+   --&gt; packages/runtime/layers.blood:378:35
+    |
+378 |         let b_sl1: [HostBridge] = std.Box.view_of_mut&lt;HostBridge&gt;(mut b_bx1)
+[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box&lt;runtime.HostBridge&gt;` (runtime.RuntimeSave) at packages/runtime/world.blood:5530:36 (expr 143)
+    --&gt; packages/runtime/world.blood:5530:36
+     |
+5530 |         let b_sl79: [HostBridge] = std.Box.view_of_mut&lt;HostBridge&gt;(mut b_bx79)
+[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box&lt;runtime.HostBridge&gt;` (runtime.RuntimeWorld) at packages/runtime/world.blood:2698:35 (expr 3029)
+    --&gt; packages/runtime/world.blood:2698:35
+     |
+2698 |         let b_sl1: [HostBridge] = std.Box.view_of_mut&lt;HostBridge&gt;(mut b_bx1)</pre>
+
+<b>OneNoted/blood-bonk</b>
+
+<pre>[load] rejected syntax_error: expected literal type size (src/art/atlas.blood) at src/art/atlas.blood:7:17
+ --&gt; src/art/atlas.blood:7:17
+  |
+7 |     hats: [Tile;HATS] = [Tile {};HATS]
+[load] rejected syntax_error: expected literal type size (src/art/pets.blood) at src/art/pets.blood:9:22
+ --&gt; src/art/pets.blood:9:22
+  |
+9 |     let colors: [u32;CREATURES] = [
+[load] rejected syntax_error: expected literal type size (src/art/souvenirs.blood) at src/art/souvenirs.blood:62:22
+  --&gt; src/art/souvenirs.blood:62:22
+   |
+62 | const LOOT: [Picture;SOUVENIRS] = trinkets()
+[load] rejected syntax_error: expected literal type size (src/art/symbols.blood) at src/art/symbols.blood:395:24
+   --&gt; src/art/symbols.blood:395:24
+    |
+395 | const ICONS: [Picture; SYMBOLS] = compile_icons()
+[load] rejected syntax_error: expected `max_concurrency = N` (src/art/workroom.blood) at src/art/workroom.blood:385:5
+   --&gt; src/art/workroom.blood:385:5
+    |
+385 |     scope(r, 258, 85)</pre>
+
+<sub>A failure can come from the project or from a pre-alpha compiler regression. Owners can ask for a re-check or removal in an issue.</sub>
+
+</details>
 
 **Contents:** [Apps](#apps-41) (41) · [Libraries](#libraries-15) (15) · [Tooling](#tooling-5) (5) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
@@ -34,47 +114,47 @@ _Programs people run._
 
 | Project | Description | Status |
 |---|---|---|
-| [Apogee](https://github.com/OneNoted/blood-apogee) | A 3D mountain flight game about flying a mail courier, exported as a single offline HTML file. | ⏳ pending |
-| [Atoll](https://github.com/OneNoted/blood-atoll) | Builds, inspects and checks FAT disk images in regular files. | ⏳ pending |
-| [bless](https://github.com/hyein-cbio/bless) | A terminal pager for fast navigation of large text and BGZF-compressed files. | ⏳ pending |
+| [Apogee](https://github.com/OneNoted/blood-apogee) | A 3D mountain flight game about flying a mail courier, exported as a single offline HTML file. | ✅ pass |
+| [Atoll](https://github.com/OneNoted/blood-atoll) | Builds, inspects and checks FAT disk images in regular files. | ⚠️ infra-error |
+| [bless](https://github.com/hyein-cbio/bless) | A terminal pager for fast navigation of large text and BGZF-compressed files. | ✅ pass |
 | [Blood Transfusion](https://github.com/robzilla1738/blood-transfusion) | Sends files between two computers with a short code, end-to-end encrypted and account-free, with a small Rust desktop window. | ⏳ pending |
 | [blood-jmeter](https://github.com/QAInsights/blood-jmeter-poc) | A proof-of-concept load-test runner that takes Apache JMeter .jmx plans and writes .jtl results. | ⏳ pending |
-| [Bloodcraft](https://github.com/nearbycoder/bloodcraft) | A sandbox of blocks written in Blood with survival and creative modes, multiplayer, live-loaded plugins and AI companions. | ⏳ pending |
+| [Bloodcraft](https://github.com/nearbycoder/bloodcraft) | A sandbox of blocks written in Blood with survival and creative modes, multiplayer, live-loaded plugins and AI companions. | ✅ pass |
 | [Bloodground](https://github.com/praveenperera/bloodground) | Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer. | ⏳ pending |
-| [Bloodsweeper](https://github.com/luiscleto/bloodsweeper) | Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included. | ⏳ pending |
+| [Bloodsweeper](https://github.com/luiscleto/bloodsweeper) | Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included. | ✅ pass |
 | [Blotion](https://github.com/OxFrancesco/blotion) | An unofficial, early port of Remotion's core idea: make videos with code, with no browser or GPU. | ⏳ pending |
-| [Bonk](https://github.com/OneNoted/blood-bonk) | A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply. | ⏳ pending |
-| [Cartograph](https://github.com/OneNoted/blood-cartograph) | A single-player sailing and trading game set in a deterministic island world, playable offline in the browser. | ⏳ pending |
-| [Daybook](https://github.com/OneNoted/blood-daybook) | A local calendar planner that combines iCalendar schedules and finds meeting times across time zones. | ⏳ pending |
-| [envbro](https://github.com/nicolasLuduena/envbro) | An encrypted local vault for development keys that you and your coding agents can look up or inject into commands. | ⏳ pending |
-| [Etch](https://github.com/OneNoted/blood-etch) | A workshop for two-layer printed circuit boards, with routing, clearance checks and KiCad exchange. | ⏳ pending |
-| [Farad](https://github.com/OneNoted/blood-farad) | A circuit simulator for exploring small analog designs described in text files. | ⏳ pending |
-| [Folio](https://github.com/OneNoted/blood-folio) | An offline spreadsheet with a browser editor and command line that exchanges live formulas with XLSX and ODS. | ⏳ pending |
-| [Galley](https://github.com/OneNoted/blood-galley) | A typesetting engine that turns manuscripts into paginated, searchable PDFs. | ⏳ pending |
-| [Groove](https://github.com/OneNoted/blood-groove) | A lossless audio workstation that encodes and decodes FLAC and edits recordings down to individual samples. | ⏳ pending |
+| [Bonk](https://github.com/OneNoted/blood-bonk) | A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply. | ❌ fail |
+| [Cartograph](https://github.com/OneNoted/blood-cartograph) | A single-player sailing and trading game set in a deterministic island world, playable offline in the browser. | ⚠️ infra-error |
+| [Daybook](https://github.com/OneNoted/blood-daybook) | A local calendar planner that combines iCalendar schedules and finds meeting times across time zones. | ⚠️ infra-error |
+| [envbro](https://github.com/nicolasLuduena/envbro) | An encrypted local vault for development keys that you and your coding agents can look up or inject into commands. | ✅ pass |
+| [Etch](https://github.com/OneNoted/blood-etch) | A workshop for two-layer printed circuit boards, with routing, clearance checks and KiCad exchange. | ⚠️ infra-error |
+| [Farad](https://github.com/OneNoted/blood-farad) | A circuit simulator for exploring small analog designs described in text files. | ⚠️ infra-error |
+| [Folio](https://github.com/OneNoted/blood-folio) | An offline spreadsheet with a browser editor and command line that exchanges live formulas with XLSX and ODS. | ⚠️ infra-error |
+| [Galley](https://github.com/OneNoted/blood-galley) | A typesetting engine that turns manuscripts into paginated, searchable PDFs. | ⚠️ infra-error |
+| [Groove](https://github.com/OneNoted/blood-groove) | A lossless audio workstation that encodes and decodes FLAC and edits recordings down to individual samples. | ✅ pass |
 | [Gyrase](https://github.com/zaydiscold/gyrase) | Searches, aligns, translates and cleans up DNA and protein files, finding a protein's relatives among 576,073 others. | ✅ pass |
-| [Hearth](https://github.com/OneNoted/blood-hearth) | A WebAssembly workbench that traces exported values to the instructions and file offsets that produced them. | ⏳ pending |
+| [Hearth](https://github.com/OneNoted/blood-hearth) | A WebAssembly workbench that traces exported values to the instructions and file offsets that produced them. | ⚠️ infra-error |
 | [ichor](https://github.com/terror/ichor) | A JavaScript engine in pure Blood. | ⏳ pending |
-| [Kestrel](https://github.com/OneNoted/blood-kestrel) | Tools for assembling, linking and testing small RISC-V firmware images. | ⏳ pending |
-| [Lantern](https://github.com/OneNoted/blood-lantern) | A local full-text search engine for source trees, manuals and archives, with saved indexes. | ⏳ pending |
-| [Lode](https://github.com/OneNoted/blood-lode) | An offline reader for Git history and object files. | ⏳ pending |
-| [Marrow](https://github.com/MarrowMC/marrow) | A standalone Minecraft mod loader written in Blood, with fast startup, live reload and built-in headless testing. | ⏳ pending |
-| [mrkdwn](https://github.com/Mvrxel/bloody-mrkdwn) | A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example. | ⏳ pending |
+| [Kestrel](https://github.com/OneNoted/blood-kestrel) | Tools for assembling, linking and testing small RISC-V firmware images. | ⚠️ infra-error |
+| [Lantern](https://github.com/OneNoted/blood-lantern) | A local full-text search engine for source trees, manuals and archives, with saved indexes. | ⚠️ infra-error |
+| [Lode](https://github.com/OneNoted/blood-lode) | An offline reader for Git history and object files. | ⚠️ infra-error |
+| [Marrow](https://github.com/MarrowMC/marrow) | A standalone Minecraft mod loader written in Blood, with fast startup, live reload and built-in headless testing. | ❌ fail |
+| [mrkdwn](https://github.com/Mvrxel/bloody-mrkdwn) | A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example. | ✅ pass |
 | [muninn-vault-lint](https://github.com/raythurman2386/muninn-vault-lint) | Read-only Markdown vault linter in pure Blood: broken wikilinks, missing heading and block fragments, duplicate titles, JSON reports and Muninn-compatible --list-links. | ⏳ pending |
-| [Napkin](https://github.com/inxilpro/napkin) | A notepad calculator for macOS in the spirit of Soulver and Numi: type maths in plain words and see answers as you go. | ⏳ pending |
+| [Napkin](https://github.com/inxilpro/napkin) | A notepad calculator for macOS in the spirit of Soulver and Numi: type maths in plain words and see answers as you go. | ✅ pass |
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | A public transport journey planner that runs locally on GTFS timetables. | ⏳ pending |
 | [Optic](https://github.com/OneNoted/blood-optic) | A raster engine and image compositor driven by a text scene language. | ⏳ pending |
 | [PipeDown](https://github.com/saeedvaziry/pipedown) | A macOS app that mutes every microphone when you squeeze your AirPods stem, in any app. | ⏳ pending |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | A small relational database that runs SQL queries over CSV files. | ⏳ pending |
-| [Rebound](https://github.com/kkondaurov/rebound) | A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side. | ⏳ pending |
+| [Rebound](https://github.com/kkondaurov/rebound) | A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side. | ✅ pass |
 | [Ridgeline](https://github.com/OneNoted/blood-ridgeline) | A terrain workbench for elevation grids, with catchments, contours, routes and lines of sight. | ⏳ pending |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | A parametric solid modeler for parts, assemblies and technical drawings, with STL export. | ⏳ pending |
-| [senn-waybar](https://github.com/binoverfl0w/senn-waybar) | An unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup. | ⏳ pending |
-| [sennctl](https://github.com/binoverfl0w/sennctl) | An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices. | ⏳ pending |
+| [senn-waybar](https://github.com/binoverfl0w/senn-waybar) | An unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup. | ✅ pass |
+| [sennctl](https://github.com/binoverfl0w/sennctl) | An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices. | ✅ pass |
 | [Shuttle](https://github.com/OneNoted/blood-shuttle) | A grammar toolkit that generates standalone Blood parsers and helps debug LR conflicts. | ⏳ pending |
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | A text score sequencer and synthesizer that renders music to audio. | ⏳ pending |
-| [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ⏳ pending |
-| [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⏳ pending |
+| [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
+| [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
 ### Libraries (15)
 
@@ -82,17 +162,17 @@ _Code you add to a Blood project._
 
 | Project | Description | Status |
 |---|---|---|
-| [Bento for Blood](https://github.com/bentonow/bento-blood) | An experimental SDK for the Bento email API: send mail, manage subscribers and track events. | ⏳ pending |
-| [bgpu](https://github.com/Joseluk/bgpu) | An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet. | ⏳ pending |
-| [blood-kernels](https://github.com/atbender/blood-kernels) | Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API. | ⏳ pending |
-| [blood-metal](https://github.com/0xZKnw/blood-metal) | Typed Apple Metal compute bindings, with precompiled kernels and benchmarks. | ⏳ pending |
-| [Bloodgraph](https://github.com/oieduardorabelo/bloodgraph) | Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph. | ⏳ pending |
+| [Bento for Blood](https://github.com/bentonow/bento-blood) | An experimental SDK for the Bento email API: send mail, manage subscribers and track events. | ✅ pass |
+| [bgpu](https://github.com/Joseluk/bgpu) | An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet. | ✅ pass |
+| [blood-kernels](https://github.com/atbender/blood-kernels) | Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API. | ✅ pass |
+| [blood-metal](https://github.com/0xZKnw/blood-metal) | Typed Apple Metal compute bindings, with precompiled kernels and benchmarks. | ✅ pass |
+| [Bloodgraph](https://github.com/oieduardorabelo/bloodgraph) | Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph. | ⚠️ infra-error |
 | [BloodRDP](https://github.com/orkuhh/bloodrdp) | An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited. | ⏳ pending |
-| [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ⏳ pending |
+| [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
 | [PostShiba for Blood](https://github.com/postshiba/postshiba-blood) | An experimental client for the PostShiba email API, with stubs for testing sends offline. | ⏳ pending |
 | [Strata](https://github.com/OneNoted/blood-strata) | A power-cut tolerant NOR flash journal for sensor readings, with a small file store. | ⏳ pending |
-| [temporal-blood](https://github.com/jmeyers35/temporal-blood) | An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC. | ⏳ pending |
+| [temporal-blood](https://github.com/jmeyers35/temporal-blood) | An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC. | ✅ pass |
 | [type-o](https://github.com/oorestisime/type-o) | An AI SDK for Blood that aims to be compatible with every type. | ✅ pass |
 | [uap-blood](https://github.com/Siemko/uap-blood) | Browser, operating system and device detection from user agent strings, ported from uap-go. | ⏳ pending |
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ⏳ pending |
@@ -104,11 +184,11 @@ _Compilers, editors, harnesses, and infrastructure._
 
 | Project | Description | Status |
 |---|---|---|
-| [blood-flake](https://github.com/itsethandev/blood-flake) | A Nix flake for the Blood compiler and standard library on x86-64 Linux. | ⏳ pending |
-| [BloodC](https://github.com/0xZKnw/bloodc) | An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French. | ⏳ pending |
+| [blood-flake](https://github.com/itsethandev/blood-flake) | A Nix flake for the Blood compiler and standard library on x86-64 Linux. | ⏭️ skip |
+| [BloodC](https://github.com/0xZKnw/bloodc) | An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French. | ❌ fail |
 | [ERipGrep](https://github.com/RoiSoleil/eripgrep) | Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep. | ⏳ pending |
 | [Sanguine](https://github.com/slb350/sanguine) | A fast, extensible coding agent harness written natively in Blood. | ⏳ pending |
-| [Transfusion](https://github.com/AfkaraLP/transfusion) | An unofficial Blood interpreter, native linker and WebAssembly compiler written in Rust. | ⏳ pending |
+| [Transfusion](https://github.com/AfkaraLP/transfusion) | An unofficial Blood interpreter, native linker and WebAssembly compiler written in Rust. | ❌ fail |
 
 ### Examples (6)
 
@@ -116,11 +196,11 @@ _Small reference programs._
 
 | Project | Description | Status |
 |---|---|---|
-| [Firefly](https://github.com/OneNoted/blood-firefly) | A headless 16-bit computer with 4,096 words of RAM that you can step one instruction at a time. | ⏳ pending |
+| [Firefly](https://github.com/OneNoted/blood-firefly) | A headless 16-bit computer with 4,096 words of RAM that you can step one instruction at a time. | ⚠️ infra-error |
 | [First Blood](https://github.com/southpolesteve/first-blood) | A small example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo. | ⏳ pending |
-| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | A 2D rigid body physics engine and interactive mechanics workshop that runs offline in the browser. | ⏳ pending |
-| [mandelblood](https://github.com/fbehrens/mandelblood) | A deep-zoom Mandelbrot explorer with arbitrary-precision maths in a 19 KB WebAssembly module, live at mandelblood.aufb.de. | ⏳ pending |
-| [php-blood](https://github.com/artisan-build/php-blood) | An experiment in reproducing PHP 8.5's value model and shared references, able to run a small subset of PHP. | ⏳ pending |
+| [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | A 2D rigid body physics engine and interactive mechanics workshop that runs offline in the browser. | ✅ pass |
+| [mandelblood](https://github.com/fbehrens/mandelblood) | A deep-zoom Mandelbrot explorer with arbitrary-precision maths in a 19 KB WebAssembly module, live at mandelblood.aufb.de. | ✅ pass |
+| [php-blood](https://github.com/artisan-build/php-blood) | An experiment in reproducing PHP 8.5's value model and shared references, able to run a small subset of PHP. | ✅ pass |
 | [Spruce](https://github.com/OneNoted/blood-spruce) | A scripting language with a bytecode compiler, stack machine and diagnostics. | ⏳ pending |
 
 ## What the statuses mean
