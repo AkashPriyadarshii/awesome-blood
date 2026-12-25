@@ -260,6 +260,12 @@
       "description": "An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet."
     },
     {
+      "repo": "yuseferi/blood-contrib",
+      "name": "blood-contrib",
+      "category": "Libraries",
+      "description": "Community packages for Blood in one repository that takes pull requests."
+    },
+    {
       "repo": "atbender/blood-kernels",
       "name": "blood-kernels",
       "category": "Libraries",
