@@ -212,6 +212,17 @@
       "description": "A parametric solid modeler for parts, assemblies and technical drawings, with STL export."
     },
     {
+      "repo": "blood-grimoire/scent-of-blood",
+      "name": "Scent of Blood",
+      "category": "Apps",
+      "description": "A Stdio-only secret scanner written in Blood that reports secret-shaped patterns by line, column and kind without echoing the matched text.",
+      "tags": [
+        "cli",
+        "security",
+        "scanner"
+      ]
+    },
+    {
       "repo": "binoverfl0w/senn-waybar",
       "name": "senn-waybar",
       "category": "Apps",

@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**83 of 67 checked on Blood `0.0.19`** · ✅ 52 pass · ❌ 7 fail · ⏭️ 2 skip · ⚠️ 22 infra-error
+**83 of 68 checked on Blood `0.0.19`** · ✅ 52 pass · ❌ 7 fail · ⏭️ 2 skip · ⚠️ 22 infra-error
 
 Last checked 2026-12-25. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -139,11 +139,11 @@ _Projects found by discovery that are not in the curated catalog yet._
 
 </details>
 
-**Contents:** [Apps](#apps-41) (41) · [Libraries](#libraries-15) (15) · [Tooling](#tooling-5) (5) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-42) (42) · [Libraries](#libraries-15) (15) · [Tooling](#tooling-5) (5) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (41)
+### Apps (42)
 
 _Programs people run._
 
@@ -184,6 +184,7 @@ _Programs people run._
 | [Rebound](https://github.com/kkondaurov/rebound) | A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side. | ✅ pass |
 | [Ridgeline](https://github.com/OneNoted/blood-ridgeline) | A terrain workbench for elevation grids, with catchments, contours, routes and lines of sight. | ✅ pass |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | A parametric solid modeler for parts, assemblies and technical drawings, with STL export. | ✅ pass |
+| [Scent of Blood](https://github.com/blood-grimoire/scent-of-blood) | A Stdio-only secret scanner written in Blood that reports secret-shaped patterns by line, column and kind without echoing the matched text. | ⏳ pending |
 | [senn-waybar](https://github.com/binoverfl0w/senn-waybar) | An unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup. | ✅ pass |
 | [sennctl](https://github.com/binoverfl0w/sennctl) | An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices. | ✅ pass |
 | [Shuttle](https://github.com/OneNoted/blood-shuttle) | A grammar toolkit that generates standalone Blood parsers and helps debug LR conflicts. | ✅ pass |
