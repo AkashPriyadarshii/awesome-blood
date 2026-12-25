@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**83 of 67 checked on Blood `0.0.19`** · ✅ 52 pass · ❌ 7 fail · ⏭️ 2 skip · ⚠️ 22 infra-error
+**83 of 68 checked on Blood `0.0.19`** · ✅ 52 pass · ❌ 7 fail · ⏭️ 2 skip · ⚠️ 22 infra-error
 
 Last checked 2026-12-25. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -139,7 +139,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 
 </details>
 
-**Contents:** [Apps](#apps-41) (41) · [Libraries](#libraries-15) (15) · [Tooling](#tooling-5) (5) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-41) (41) · [Libraries](#libraries-15) (15) · [Tooling](#tooling-6) (6) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -213,12 +213,13 @@ _Code you add to a Blood project._
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (5)
+### Tooling (6)
 
 _Compilers, editors, harnesses, and infrastructure._
 
 | Project | Description | Status |
 |---|---|---|
+| [Blood Grimoire](https://github.com/blood-grimoire/grimoire) | An MCP server and registry book of small capability-jailed Blood programs (spells) that agents can list, inspect and run inside declared limits. | ⏳ pending |
 | [blood-flake](https://github.com/itsethandev/blood-flake) | A Nix flake for the Blood compiler and standard library on x86-64 Linux. | ⏭️ skip |
 | [BloodC](https://github.com/0xZKnw/bloodc) | An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French. | ❌ fail |
 | [ERipGrep](https://github.com/RoiSoleil/eripgrep) | Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep. | ⏭️ skip |

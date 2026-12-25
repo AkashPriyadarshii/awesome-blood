@@ -338,6 +338,17 @@
       "description": "Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests."
     },
     {
+      "repo": "blood-grimoire/grimoire",
+      "name": "Blood Grimoire",
+      "category": "Tooling",
+      "description": "An MCP server and registry book of small capability-jailed Blood programs (spells) that agents can list, inspect and run inside declared limits.",
+      "tags": [
+        "mcp",
+        "registry",
+        "agents"
+      ]
+    },
+    {
       "repo": "itsethandev/blood-flake",
       "name": "blood-flake",
       "category": "Tooling",
