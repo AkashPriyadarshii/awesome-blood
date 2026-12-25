@@ -146,6 +146,16 @@
       "description": "An offline reader for Git history and object files."
     },
     {
+      "repo": "blood-grimoire/mark-of-blood",
+      "name": "Mark of Blood",
+      "category": "Apps",
+      "description": "A Stdio-only provenance stamper written in Blood that adds an FNV-1a checksum mark naming its handler to a document and verifies it later.",
+      "tags": [
+        "cli",
+        "provenance"
+      ]
+    },
+    {
       "repo": "MarrowMC/marrow",
       "name": "Marrow",
       "category": "Apps",
