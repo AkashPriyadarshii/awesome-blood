@@ -344,6 +344,12 @@
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
     },
     {
+      "repo": "yuseferi/blood-lychee",
+      "name": "blood-lychee",
+      "category": "Tooling",
+      "description": "Finds broken links between files and headings in Markdown, without using the network."
+    },
+    {
       "repo": "0xZKnw/bloodc",
       "name": "BloodC",
       "category": "Tooling",
