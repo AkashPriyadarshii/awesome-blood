@@ -344,6 +344,12 @@
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
     },
     {
+      "repo": "yuseferi/blood-load",
+      "name": "blood-load",
+      "category": "Tooling",
+      "description": "Load-tests an HTTP server and reports requests per second, latency percentiles and errors."
+    },
+    {
       "repo": "0xZKnw/bloodc",
       "name": "BloodC",
       "category": "Tooling",
