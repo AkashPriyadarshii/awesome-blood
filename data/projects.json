@@ -344,6 +344,12 @@
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
     },
     {
+      "repo": "yuseferi/blood-hadolint",
+      "name": "blood-hadolint",
+      "category": "Tooling",
+      "description": "Finds common mistakes in Dockerfiles, using hadolint's rule codes."
+    },
+    {
       "repo": "0xZKnw/bloodc",
       "name": "BloodC",
       "category": "Tooling",
