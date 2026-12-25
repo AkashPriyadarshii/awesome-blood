@@ -344,6 +344,12 @@
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
     },
     {
+      "repo": "yuseferi/blood-actionlint",
+      "name": "blood-actionlint",
+      "category": "Tooling",
+      "description": "Checks GitHub Actions workflow files, with actionlint's messages."
+    },
+    {
       "repo": "0xZKnw/bloodc",
       "name": "BloodC",
       "category": "Tooling",
