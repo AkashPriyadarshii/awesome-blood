@@ -344,6 +344,12 @@
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
     },
     {
+      "repo": "yuseferi/blood-repocheck",
+      "name": "blood-repocheck",
+      "category": "Tooling",
+      "description": "Checks workflows, Dockerfiles and Markdown links of a repository in one run."
+    },
+    {
       "repo": "0xZKnw/bloodc",
       "name": "BloodC",
       "category": "Tooling",
