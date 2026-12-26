@@ -22,11 +22,11 @@ Thanks for helping keep Blood projects honest. This repository is a community pr
 2. Run the local gates:
 
    ```sh
-   node scripts/aggregate.mjs
-   node scripts/verify.mjs
+   node scripts/verify.mjs --skip-readme-parity
    node --test tests/*.test.mjs
-   node scripts/aggregate.mjs --check
    ```
+
+   Do **not** edit `README.md` in your PR — it is regenerated automatically after merge on `main` (which prevents merge conflicts across concurrent PRs).
 
 3. Open a PR with one project per PR. The next scheduled matrix run will report `pass`, `fail`, or `skip` for it.
 

@@ -56,6 +56,10 @@ export function chooseManifest(repoDir, hint = '') {
     return { subdir: subdir === '.' ? '' : subdir, reason: 'manifest from discovery hint' };
   }
   if (manifests.includes('package.blood')) return { subdir: '', reason: 'package.blood at repository root' };
+  if (workspaces.length > 0) {
+    const subdir = path.posix.dirname(workspaces[0]);
+    return { subdir: subdir === '.' ? '' : subdir, reason: 'nested workspace.blood' };
+  }
   if (manifests.length === 0) return { skip: 'no package.blood manifest found' };
   const first = manifests[0];
   const subdir = path.posix.dirname(first);

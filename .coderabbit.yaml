@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: quiet
+  high_level_summary: false
+  collapse_walkthrough: true
+  poem: false
+  sequence_diagrams: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    drafts: false
+  finishing_touches:
+    unit_tests:
+      enabled: false
+  path_filters:
+    - '!README.md'
+    - '!data/compat.json'
+    - '!data/history/**'
+    - '!data/discovered.json'
+  path_instructions:
+    - path: 'data/projects.json'
+      instructions: >-
+        Verify one project per PR, alphabetical placement by name inside its category
+        (Apps, Libraries, Tooling, Examples), valid owner/name GitHub coordinate, and a
+        factual 10-200 character description ending with a period and free of marketing filler.
+    - path: 'scripts/**'
+      instructions: >-
+        Enforce Node 24 ESM with zero npm dependencies. Never expose secrets or write tokens
+        to probe jobs, and never allow infra-error to overwrite a previous real verdict.
+    - path: '.github/workflows/**'
+      instructions: >-
+        Enforce SHA-pinned actions, least-privilege permissions, and zero secrets or write tokens
+        in untrusted probe jobs.

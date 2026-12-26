@@ -1,0 +1,71 @@
+name: Sync README
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/projects.json'
+      - 'data/ignored.json'
+      - 'data/blood-release.json'
+      - 'README.template.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: main-push
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Setup Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Regenerate README from data and template
+        run: |
+          node scripts/aggregate.mjs
+          node scripts/verify.mjs
+
+      - name: Commit README if changed
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if [ -z "$(git diff --cached --name-only)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "README.md is already current."
+            exit 0
+          fi
+          git commit -m "chore(readme): regenerate catalog [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "${attempt}" -eq 3 ]; then
+              echo "Failed to push README.md after 3 attempts" >&2
+              exit 1
+            fi
+            git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger Pages rebuild
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

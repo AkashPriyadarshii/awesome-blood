@@ -212,13 +212,18 @@ function scanSecrets() {
   if (hits.length === 0) pass('secret scan');
 }
 
+const SKIP_README_PARITY = process.argv.includes('--skip-readme-parity');
 const projects = checkProjects();
 checkIgnored();
 checkDiscovered();
 const release = checkRelease();
 const compat = checkCompat();
 checkHistory();
-checkReadme({ projects, compat, release });
+if (SKIP_README_PARITY) {
+  pass('README parity (skipped)');
+} else {
+  checkReadme({ projects, compat, release });
+}
 scanSecrets();
 
 if (errors.length > 0) {

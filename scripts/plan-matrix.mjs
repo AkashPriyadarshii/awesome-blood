@@ -32,25 +32,27 @@ function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEn
   const curated = new Map(projects.map((project) => [project.repo.toLowerCase(), project]));
   if (spikeRepos.length > 0) {
     const seenSlugs = new Set();
-    return spikeRepos.map((repo) => {
+    return spikeRepos.slice(0, maxEntries).map((repo) => {
       if (!isSafeRepo(repo)) throw new Error(`invalid repo in spike list: ${repo}`);
       const project = curated.get(repo.toLowerCase());
       return { repo: project?.repo ?? repo, name: project?.name ?? repo.split('/')[1], slug: uniqueSlug(repo, seenSlugs), manifest_hint: hints.get(repo.toLowerCase()) ?? '' };
     });
   }
 
+  const lastRealCheck = (key) => compat.results[key]?.checked_at ?? '';
+
   const candidates = [];
   for (const project of projects) {
     const key = project.repo.toLowerCase();
     if (ignored.has(key)) continue;
-    candidates.push({ repo: project.repo, name: project.name, curated: 1, stars: 0, hint: hints.get(key) ?? '', last: compat.results[key]?.checked_at ?? '' });
+    candidates.push({ repo: project.repo, name: project.name, curated: 1, stars: 0, hint: hints.get(key) ?? '', last: lastRealCheck(key) });
   }
   for (const item of discovered.projects ?? []) {
     const key = item.repo.toLowerCase();
     if (ignored.has(key) || curated.has(key)) continue;
     const hint = shortestManifest(item.manifest_paths);
     if (!hint) continue;
-    candidates.push({ repo: item.repo, name: item.name || item.repo.split('/')[1], curated: 0, stars: item.stars ?? 0, hint, last: compat.results[key]?.checked_at ?? '' });
+    candidates.push({ repo: item.repo, name: item.name || item.repo.split('/')[1], curated: 0, stars: item.stars ?? 0, hint, last: lastRealCheck(key) });
   }
   candidates.sort(
     (a, b) =>

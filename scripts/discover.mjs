@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Nightly discovery: GitHub search for Blood projects + latest official release metadata.
-import { fromRoot, isSafeRepo, isoNow, readJson, writeJson } from './lib/common.mjs';
-import { githubGet } from './lib/github.mjs';
+import { fromRoot, isSafeRepo, isoNow, readJson, safeSubdir, sanitizeOutput, writeJson } from './lib/common.mjs';
+import { githubGet, githubRequest, parseNextLink } from './lib/github.mjs';
 
 const REPO_QUERIES = [
   'topic:blood-lang',
@@ -17,14 +17,21 @@ function envNumber(name, fallback, min, max) {
   return Math.max(min, Math.min(max, Math.floor(value)));
 }
 
+const REPO_MAX_PAGES = envNumber('DISCOVER_REPO_PAGES', 5, 1, 10);
 const CODE_PAGES = envNumber('DISCOVER_CODE_PAGES', 2, 1, 5);
-const CODE_DELAY_MS = envNumber('DISCOVER_CODE_DELAY_MS', 6500, 0, 60000);
+const CODE_COOLDOWN_MS = envNumber('DISCOVER_CODE_COOLDOWN_MS', 12000, 0, 60000);
+const CODE_DELAY_MS = envNumber('DISCOVER_CODE_DELAY_MS', 8500, 0, 60000);
 const REPO_DELAY_MS = envNumber('DISCOVER_REPO_DELAY_MS', 2200, 0, 60000);
 const ENRICH_MAX = envNumber('DISCOVER_ENRICH_MAX', 40, 0, 100);
 
 function safeAdd(map, key, value, field) {
   const record = map.get(key);
   if (!record[field].includes(value)) record[field].push(value);
+}
+
+function cleanText(value, max = 240) {
+  const collapsed = String(value ?? '').replace(/\r?\n/g, ' ');
+  return sanitizeOutput(collapsed, { maxLines: 1, maxChars: max, maxLineLen: max });
 }
 
 function ensureRecord(map, repo, name) {
@@ -56,29 +63,36 @@ function skipRepo(repo, item = {}) {
 
 async function searchRepositories(map, errors) {
   for (const query of REPO_QUERIES) {
-    try {
-      const endpoint = `search/repositories?q=${encodeURIComponent(query)}&per_page=100&page=1`;
-      const data = await githubGet(endpoint);
-      for (const item of data.items ?? []) {
-        if (skipRepo(item.full_name, item)) continue;
-        const record = ensureRecord(map, item.full_name, item.name);
-        record.description = item.description || record.description;
-        record.homepage = item.homepage || record.homepage;
-        record.stars = item.stargazers_count ?? record.stars;
-        record.forks = item.forks_count ?? record.forks;
-        record.topics = Array.isArray(item.topics) ? item.topics : record.topics;
-        record.pushed_at = item.pushed_at || record.pushed_at;
-        record.created_at = item.created_at || record.created_at;
-        safeAdd(map, record.repo.toLowerCase(), `repo:${query}`, 'signals');
+    let endpoint = `search/repositories?q=${encodeURIComponent(query)}&per_page=100&page=1`;
+    let page = 1;
+    while (endpoint && page <= REPO_MAX_PAGES) {
+      try {
+        const { data, link } = await githubRequest(endpoint);
+        for (const item of data.items ?? []) {
+          if (skipRepo(item.full_name, item)) continue;
+          const record = ensureRecord(map, item.full_name, item.name);
+          record.description = cleanText(item.description || record.description);
+          record.homepage = item.homepage || record.homepage;
+          record.stars = item.stargazers_count ?? record.stars;
+          record.forks = item.forks_count ?? record.forks;
+          record.topics = Array.isArray(item.topics) ? item.topics : record.topics;
+          record.pushed_at = item.pushed_at || record.pushed_at;
+          record.created_at = item.created_at || record.created_at;
+          safeAdd(map, record.repo.toLowerCase(), `repo:${query}`, 'signals');
+        }
+        endpoint = (data.items?.length ?? 0) === 100 ? parseNextLink(link) : null;
+        page += 1;
+      } catch (error) {
+        errors.push({ source: `repos:${query}`, message: String(error.message).slice(0, 240) });
+        break;
       }
-    } catch (error) {
-      errors.push({ source: `repos:${query}`, message: String(error.message).slice(0, 240) });
+      await sleep(REPO_DELAY_MS);
     }
-    await sleep(REPO_DELAY_MS);
   }
 }
 
 async function searchCode(map, errors) {
+  if (CODE_COOLDOWN_MS > 0) await sleep(CODE_COOLDOWN_MS);
   for (let page = 1; page <= CODE_PAGES; page += 1) {
     try {
       const endpoint = `search/code?q=${encodeURIComponent(CODE_QUERY)}&per_page=100&page=${page}`;
@@ -88,7 +102,7 @@ async function searchCode(map, errors) {
         const repo = item.repository?.full_name;
         if (!repo || skipRepo(repo, item.repository ?? {})) continue;
         const record = ensureRecord(map, repo, item.repository?.name);
-        if (typeof item.path === 'string' && item.path.endsWith('package.blood')) {
+        if (typeof item.path === 'string' && safeSubdir(item.path) && (item.path === 'package.blood' || item.path.endsWith('/package.blood'))) {
           safeAdd(map, record.repo.toLowerCase(), item.path, 'manifest_paths');
           safeAdd(map, record.repo.toLowerCase(), 'manifest:package.blood', 'signals');
         }
@@ -102,7 +116,28 @@ async function searchCode(map, errors) {
   }
 }
 
-// Code search only returns repository names; fill in stars, description, and push date for the newest candidates.
+// Seed records with previous metadata so code-search-only repos keep their stars/push date across runs.
+function seedPrevious(map, previousDiscovered) {
+  for (const prev of previousDiscovered?.projects ?? []) {
+    if (!isSafeRepo(prev.repo)) continue;
+    const record = ensureRecord(map, prev.repo, prev.name);
+    if (!record.description && prev.description) record.description = cleanText(prev.description);
+    if (!record.homepage && prev.homepage) record.homepage = prev.homepage;
+    if (!record.stars && prev.stars) record.stars = prev.stars;
+    if (!record.forks && prev.forks) record.forks = prev.forks;
+    if ((!record.topics || record.topics.length === 0) && Array.isArray(prev.topics)) record.topics = prev.topics;
+    if (!record.pushed_at && prev.pushed_at) record.pushed_at = prev.pushed_at;
+    if (!record.created_at && prev.created_at) record.created_at = prev.created_at;
+    for (const s of prev.signals ?? []) safeAdd(map, record.repo.toLowerCase(), s, 'signals');
+    for (const p of prev.manifest_paths ?? []) {
+      if (typeof p === 'string' && safeSubdir(p) && (p === 'package.blood' || p.endsWith('/package.blood'))) {
+        safeAdd(map, record.repo.toLowerCase(), p, 'manifest_paths');
+      }
+    }
+  }
+}
+
+// Code search only returns repository names; fill in stars, description, and push date for unenriched candidates.
 async function enrichRecords(map, errors) {
   const targets = [...map.values()]
     .filter((record) => !record.pushed_at)
@@ -111,7 +146,7 @@ async function enrichRecords(map, errors) {
   for (const record of targets) {
     try {
       const item = await githubGet(`repos/${record.repo}`);
-      record.description = item.description || record.description;
+      record.description = cleanText(item.description || record.description);
       record.homepage = item.homepage || record.homepage;
       record.stars = item.stargazers_count ?? record.stars;
       record.forks = item.forks_count ?? record.forks;
@@ -122,7 +157,7 @@ async function enrichRecords(map, errors) {
     } catch (error) {
       errors.push({ source: `repo:${record.repo}`, message: String(error.message).slice(0, 240) });
     }
-    await sleep(120);
+    await sleep(150);
   }
 }
 
@@ -148,7 +183,7 @@ async function fetchRelease() {
   const archive = assets.find((asset) => asset.name === archiveName);
   const checksums = assets.find((asset) => asset.name === 'SHA256SUMS.txt');
   if (!archive || !checksums) throw new Error(`release ${tag} has no linux-x86_64 archive or SHA256SUMS.txt`);
-  const release = {
+  return {
     schema_version: 1,
     tag,
     version,
@@ -160,15 +195,22 @@ async function fetchRelease() {
     },
     fetched_at: isoNow(),
   };
-  return release;
 }
 
 async function main() {
+  const discoveredFile = fromRoot('data', 'discovered.json');
+  const previousDiscovered = readJson(discoveredFile, null);
   const errors = [];
   const records = new Map();
   await searchRepositories(records, errors);
   await searchCode(records, errors);
-  await enrichRecords(records, errors);
+  const hadSearchErrors = errors.some((e) => e.source.startsWith('repos:') || e.source.startsWith('code:'));
+  // Preserve previously discovered entries and skip enrichment when any search query failed so transient errors never wipe or waste quota.
+  if (!hadSearchErrors) {
+    await enrichRecords(records, errors);
+  } else if (previousDiscovered) {
+    seedPrevious(records, previousDiscovered);
+  }
   let release = null;
   try {
     release = await fetchRelease();
@@ -188,22 +230,18 @@ async function main() {
       .sort((a, b) => a.repo.toLowerCase().localeCompare(b.repo.toLowerCase())),
     errors,
   };
-  // Keep the snapshot stable when only timestamps differ, so the workflow does not commit daily churn.
-  const discoveredFile = fromRoot('data', 'discovered.json');
-  const previousDiscovered = readJson(discoveredFile, null);
   const snapshot = (doc) => JSON.stringify({ queries: doc?.queries ?? null, projects: doc?.projects ?? null });
-  const discoveredChanged = !previousDiscovered || snapshot(previousDiscovered) !== snapshot(discovered);
+  const discoveredChanged = !hadSearchErrors && (!previousDiscovered || snapshot(previousDiscovered) !== snapshot(discovered));
   if (discoveredChanged) writeJson(discoveredFile, discovered);
   const releaseFile = fromRoot('data', 'blood-release.json');
   const previousRelease = readJson(releaseFile, null);
-  // Only rewrite the release file when the release itself changes, so the workflow can detect new releases reliably.
-  if (release && !sameRelease(previousRelease, release)) writeJson(releaseFile, release);
-  const currentRelease = release && !sameRelease(previousRelease, release) ? release : previousRelease ?? release;
+  const releaseChanged = Boolean(release && !sameRelease(previousRelease, release));
+  if (releaseChanged) writeJson(releaseFile, release);
+  const currentRelease = releaseChanged ? release : previousRelease ?? release;
   if (!currentRelease) {
     console.error('discover: no release metadata available and none on disk');
     process.exit(1);
   }
-  const releaseChanged = Boolean(release && !sameRelease(previousRelease, release));
   console.log(`discover: ${discovered.projects.length} candidate repos, ${discovered.projects.filter((p) => p.manifest_paths.length > 0).length} with package.blood, release ${currentRelease.tag}${releaseChanged ? ' (new)' : ''}${discoveredChanged ? '' : ' (snapshot unchanged)'}, ${errors.length} errors`);
   for (const error of errors) console.log(`  warn ${error.source}: ${error.message}`);
 }

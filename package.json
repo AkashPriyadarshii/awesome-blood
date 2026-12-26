@@ -1,6 +1,6 @@
 {
   "name": "awesome-blood-verified",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Community compatibility matrix for the Blood programming language: compile-tests projects with the latest official release.",

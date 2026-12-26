@@ -28,8 +28,8 @@ function parseArgs(argv) {
 }
 
 function cleanEnv(version, extra = {}) {
-  const allow = ['PATH', 'HOME', 'USER', 'LOGNAME', 'LANG', 'LC_ALL', 'TMPDIR', 'TMP', 'TEMP', 'TERM', 'CC', 'CXX', 'BLOOD_STD_STORE'];
-  const env = { CI: 'true', NO_COLOR: '1', BLOOD_TOOLCHAIN: version, BLOOD_TOOLCHAIN_AUTO: '0' };
+  const allow = ['PATH', 'USER', 'LOGNAME', 'LANG', 'LC_ALL', 'TMPDIR', 'TMP', 'TEMP', 'TERM', 'CC', 'CXX', 'BLOOD_STD_STORE'];
+  const env = { CI: 'true', NO_COLOR: '1', BLOOD_TOOLCHAIN: version, BLOOD_TOOLCHAIN_AUTO: '0', BLOOD_CPU: 'generic' };
   for (const key of allow) if (typeof process.env[key] === 'string') env[key] = process.env[key];
   return { ...env, ...extra };
 }
@@ -64,12 +64,25 @@ function main() {
   const args = parseArgs(process.argv.slice(2));
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'blood-probe-'));
   const repoDir = path.join(tmpRoot, 'repo');
+  const probeHome = path.join(tmpRoot, 'home');
+  const bloodCache = path.join(tmpRoot, 'blood-cache');
+  fs.mkdirSync(probeHome, { recursive: true });
+  fs.mkdirSync(bloodCache, { recursive: true });
+  const gitIsolation = {
+    HOME: probeHome,
+    BLOOD_CACHE_DIR: bloodCache,
+    GIT_TERMINAL_PROMPT: '0',
+    GIT_ALLOW_PROTOCOL: 'https',
+    GIT_LFS_SKIP_SMUDGE: '1',
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_CONFIG_GLOBAL: os.devNull,
+  };
   let result;
   try {
     const versionCheck = spawnSync(args.bloodBin, ['--version'], {
       encoding: 'utf8',
       timeout: 15000,
-      env: cleanEnv(args.version),
+      env: cleanEnv(args.version, { HOME: probeHome, BLOOD_CACHE_DIR: bloodCache }),
       maxBuffer: 1024 * 1024,
     });
     const versionText = sanitizeOutput(`${versionCheck.stdout || ''} ${versionCheck.stderr || ''}`, { maxLines: 2, maxChars: 160, maxLineLen: 160 });
@@ -80,20 +93,26 @@ function main() {
     } else {
       const clone = spawnSync(
         'git',
-        ['clone', '--depth', '1', '--no-tags', '--single-branch', `https://github.com/${args.repo}.git`, repoDir],
+        ['clone', '--depth', '1', '--no-tags', '--single-branch', '--recurse-submodules', '--shallow-submodules', `https://github.com/${args.repo}.git`, repoDir],
         {
           encoding: 'utf8',
           timeout: 180000,
-          env: cleanEnv(args.version, { GIT_TERMINAL_PROMPT: '0', GIT_LFS_SKIP_SMUDGE: '1', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: os.devNull }),
+          env: cleanEnv(args.version, gitIsolation),
           maxBuffer: 8 * 1024 * 1024,
         },
       );
       if (clone.error || clone.status !== 0) {
         const timedOut = clone.error?.code === 'ETIMEDOUT';
-        const summary = timedOut ? 'git clone timed out' : `git clone failed (exit ${clone.status ?? 'none'})`;
-        result = baseResult(args, 'infra-error', { summary, error_head: `${clone.stderr || ''}\n${clone.stdout || ''}` || String(clone.error?.message || '') });
+        const cloneOut = `${clone.stderr || ''}\n${clone.stdout || ''}`;
+        const inaccessible = /could not read Username|Repository not found|authentication failed/i.test(cloneOut);
+        const summary = timedOut
+          ? 'git clone timed out'
+          : inaccessible
+            ? 'repository inaccessible (private, deleted, or renamed)'
+            : `git clone failed (exit ${clone.status ?? 'none'})`;
+        result = baseResult(args, 'infra-error', { summary, error_head: cloneOut || String(clone.error?.message || '') });
       } else {
-        const head = spawnSync('git', ['-C', repoDir, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000, env: cleanEnv(args.version) });
+        const head = spawnSync('git', ['-C', repoDir, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 15000, env: cleanEnv(args.version, gitIsolation) });
         const headSha = head.status === 0 ? String(head.stdout).trim().toLowerCase() : '';
         const manifest = chooseManifest(repoDir, args.hint);
         if (manifest.skip) {
@@ -103,19 +122,48 @@ function main() {
           const lockfile = findLockfile(repoDir, packageDir);
           let fetchIssue = null;
           if (lockfile) {
-            const fetch = spawnSync(args.bloodBin, ['pkg', 'fetch'], {
+            const fetchTimeout = Math.min(args.timeoutMs, 120000);
+            let fetch = spawnSync(args.bloodBin, ['pkg', 'fetch'], {
               cwd: packageDir,
               encoding: 'utf8',
-              timeout: Math.min(args.timeoutMs, 120000),
+              timeout: fetchTimeout,
               killSignal: 'SIGKILL',
-              env: cleanEnv(args.version),
+              env: cleanEnv(args.version, gitIsolation),
               maxBuffer: 4 * 1024 * 1024,
             });
+            let fetchOut = `${fetch.stderr || ''}\n${fetch.stdout || ''}`;
+            let fetchCmd = 'blood pkg fetch';
+            // When package.lock pins an older Blood release than the target toolchain, retry once with `blood pkg update` in the ephemeral clone.
+            if (!fetch.error && fetch.status !== 0 && /exceeds its package\.blood edge|run\s+blood\s+pkg\s+update/i.test(fetchOut)) {
+              const update = spawnSync(args.bloodBin, ['pkg', 'update'], {
+                cwd: packageDir,
+                encoding: 'utf8',
+                timeout: fetchTimeout,
+                killSignal: 'SIGKILL',
+                env: cleanEnv(args.version, gitIsolation),
+                maxBuffer: 4 * 1024 * 1024,
+              });
+              if (!update.error && update.status === 0) {
+                fetch = spawnSync(args.bloodBin, ['pkg', 'fetch'], {
+                  cwd: packageDir,
+                  encoding: 'utf8',
+                  timeout: fetchTimeout,
+                  killSignal: 'SIGKILL',
+                  env: cleanEnv(args.version, gitIsolation),
+                  maxBuffer: 4 * 1024 * 1024,
+                });
+                fetchOut = `${fetch.stderr || ''}\n${fetch.stdout || ''}`;
+              } else {
+                fetchCmd = 'blood pkg update';
+                fetch = update;
+                fetchOut = `${update.stderr || ''}\n${update.stdout || ''}`;
+              }
+            }
             const fetchTimedOut = fetch.error?.code === 'ETIMEDOUT';
             if (fetch.error || fetch.status !== 0) {
               fetchIssue = {
-                summary: fetchTimedOut ? 'blood pkg fetch timed out' : `blood pkg fetch failed (exit ${fetch.status ?? 'none'})`,
-                error_head: sanitizeOutput(`${fetch.stderr || ''}\n${fetch.stdout || ''}` || String(fetch.error?.message || '')),
+                summary: fetchTimedOut ? `${fetchCmd} timed out` : `${fetchCmd} failed (exit ${fetch.status ?? 'none'})`,
+                error_head: sanitizeOutput(fetchOut || String(fetch.error?.message || '')),
               };
             }
           }
@@ -133,7 +181,7 @@ function main() {
               encoding: 'utf8',
               timeout: args.timeoutMs,
               killSignal: 'SIGKILL',
-              env: cleanEnv(args.version),
+              env: cleanEnv(args.version, gitIsolation),
               maxBuffer: 4 * 1024 * 1024,
             });
             const timedOut = check.error?.code === 'ETIMEDOUT';

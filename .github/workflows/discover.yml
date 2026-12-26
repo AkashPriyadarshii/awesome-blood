@@ -11,7 +11,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: discover
+  group: main-push
   cancel-in-progress: false
 
 jobs:
@@ -20,13 +20,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout main
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: true
 
       - name: Setup Node 24
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
@@ -34,6 +34,9 @@ jobs:
         run: node scripts/discover.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Regenerate README when release metadata changes
+        run: node scripts/aggregate.mjs
 
       - name: Validate data
         run: node scripts/verify.mjs
@@ -49,7 +52,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/discovered.json data/blood-release.json
+          git add data/discovered.json data/blood-release.json README.md
           changed="$(git diff --cached --name-only)"
           if [ -z "${changed}" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -63,7 +66,16 @@ jobs:
             echo "release_changed=false" >> "$GITHUB_OUTPUT"
           fi
           git commit -m "chore(data): refresh discovery snapshot"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "${attempt}" -eq 3 ]; then
+              echo "Failed to push discovery snapshot after 3 attempts" >&2
+              exit 1
+            fi
+            git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+          done
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Trigger the matrix when a new Blood release appears
@@ -71,3 +83,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run compat-probe.yml --ref main
+
+      - name: Trigger Pages rebuild when discovery data changes
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

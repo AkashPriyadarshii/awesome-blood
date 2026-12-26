@@ -20,7 +20,7 @@ Use it when an agent job needs one of these:
 ## When not to use this site
 
 - **Runtime or security questions**: a pass is only `blood check` exit 0 on Linux x86_64. There are no runtime tests and no security audit, and a pass is not production-readiness evidence.
-- **Platform support claims**: only Linux x86_64 is checked. Blood also ships linux-arm64 and macos-arm64 archives; no Windows archive exists yet.
+- **Platform support claims**: only Linux x86_64 is checked. Blood also ships linux-arm64, macos-arm64, and (since v0.0.21) experimental windows-x86_64 archives.
 - **Blood language or toolchain help**: use https://blood-lang.org and https://github.com/anomalyco/blood for documentation, installation, and compiler bugs.
 - **Official statements**: this is a community project. Do not describe it as endorsed by Anomaly.
 - **Private repository checks**: only public GitHub repositories are cloned and checked.

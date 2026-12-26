@@ -1,7 +1,10 @@
-// Pages Functions middleware: Markdown content negotiation for the home page
-// and Markdown error bodies for 404s. Static assets are served by next().
+// Pages Functions middleware: Markdown content negotiation for the home page,
+// RFC 8288 Link / Content-Signal discovery headers, and Markdown 404 bodies.
 
 const MARKDOWN_TYPE = 'text/markdown';
+const HOME_LINK_HEADER =
+  '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="service-doc", </.well-known/api-catalog>; rel="api-catalog"';
+const CONTENT_SIGNAL_HEADER = 'ai-train=yes, search=yes, ai-input=yes';
 
 function explicitQuality(accept, type) {
   let quality = -1;
@@ -22,6 +25,18 @@ export function prefersMarkdown(accept) {
   if (markdown <= 0) return false;
   const html = explicitQuality(accept, 'text/html');
   return html < 0 || markdown >= html;
+}
+
+function appendVary(headers, value) {
+  const existing = headers.get('Vary');
+  if (!existing) {
+    headers.set('Vary', value);
+    return;
+  }
+  const parts = existing.split(',').map((part) => part.trim().toLowerCase());
+  if (!parts.includes(value.toLowerCase())) {
+    headers.set('Vary', `${existing}, ${value}`);
+  }
 }
 
 async function assetText(env, url, pathname) {
@@ -50,28 +65,41 @@ export async function onRequest(context) {
   if (isHome && markdown) {
     const body = await assetText(env, url, '/index.md');
     if (body !== null) {
-      return new Response(request.method === 'HEAD' ? null : body, {
-        status: 200,
-        headers: { 'Content-Type': 'text/markdown; charset=utf-8', Vary: 'Accept' },
+      const headers = new Headers({
+        'Content-Type': 'text/markdown; charset=utf-8',
+        Vary: 'Accept',
+        Link: HOME_LINK_HEADER,
+        'Content-Signal': CONTENT_SIGNAL_HEADER,
       });
+      return new Response(request.method === 'HEAD' ? null : body, { status: 200, headers });
     }
   }
 
   const response = await next();
-  const headers = new Headers(response.headers);
 
   if (response.status === 404) {
-    headers.set('Vary', 'Accept');
     if (markdown) {
+      if (response.body) await response.body.cancel().catch(() => {});
       const body = (await assetText(env, url, '/404.md')) ?? FALLBACK_404;
-      headers.set('Content-Type', 'text/markdown; charset=utf-8');
+      const headers = new Headers({
+        'Content-Type': 'text/markdown; charset=utf-8',
+        Vary: 'Accept',
+        'Content-Signal': CONTENT_SIGNAL_HEADER,
+      });
       return new Response(request.method === 'HEAD' ? null : body, { status: 404, headers });
     }
+    const headers = new Headers(response.headers);
+    appendVary(headers, 'Accept');
+    if (request.method === 'HEAD' && response.body) await response.body.cancel().catch(() => {});
     return new Response(request.method === 'HEAD' ? null : response.body, { status: 404, headers });
   }
 
   if (isHome) {
-    headers.set('Vary', 'Accept');
+    const headers = new Headers(response.headers);
+    appendVary(headers, 'Accept');
+    headers.set('Link', HOME_LINK_HEADER);
+    headers.set('Content-Signal', CONTENT_SIGNAL_HEADER);
+    if (request.method === 'HEAD' && response.body) await response.body.cancel().catch(() => {});
     return new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers });
   }
 

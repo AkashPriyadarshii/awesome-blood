@@ -83,7 +83,42 @@ function main() {
   const indexPath = path.join(outDir, 'index.html');
   writeText(indexPath, prerenderHtml(fs.readFileSync(indexPath, 'utf8'), { projects, compat, release }));
   const lastmod = String(compat.updated_at ?? release.published_at ?? '').slice(0, 10) || new Date().toISOString().slice(0, 10);
-  writeText(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  const robotsTxt = [
+    'User-agent: *',
+    'Allow: /',
+    'Content-Signal: ai-train=yes, search=yes, ai-input=yes',
+    '',
+    'User-agent: OAI-SearchBot',
+    'User-agent: ChatGPT-User',
+    'User-agent: PerplexityBot',
+    'User-agent: Claude-SearchBot',
+    'User-agent: Claude-User',
+    'User-agent: Googlebot',
+    'Allow: /',
+    '',
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    '',
+  ].join('\n');
+  writeText(path.join(outDir, 'robots.txt'), robotsTxt);
+  const apiCatalog = {
+    linkset: [
+      {
+        anchor: `${SITE_URL}/data/compat.json`,
+        'service-doc': [{ href: `${SITE_URL}/llms.txt`, type: 'text/plain' }],
+        'service-desc': [{ href: 'https://raw.githubusercontent.com/AkashPriyadarshii/awesome-blood/main/schemas/compat.schema.json', type: 'application/schema+json' }],
+      },
+      {
+        anchor: `${SITE_URL}/data/projects.json`,
+        'service-doc': [{ href: `${SITE_URL}/llms.txt`, type: 'text/plain' }],
+        'service-desc': [{ href: 'https://raw.githubusercontent.com/AkashPriyadarshii/awesome-blood/main/schemas/projects.schema.json', type: 'application/schema+json' }],
+      },
+      {
+        anchor: `${SITE_URL}/data/blood-release.json`,
+        'service-doc': [{ href: `${SITE_URL}/llms.txt`, type: 'text/plain' }],
+      },
+    ],
+  };
+  writeJson(path.join(outDir, '.well-known', 'api-catalog'), apiCatalog);
   writeText(path.join(outDir, 'sitemap.xml'), renderSitemap(lastmod));
   if (process.env.SITE_NOINDEX === '1') applyNoindex(outDir);
   console.log(`build-site: ${outDir} (${projects.length} projects, ${Object.keys(compat.results).length} results, ${badgeCount} badges)`);

@@ -152,7 +152,11 @@ export function sanitizeOutput(text, { maxLines = 20, maxChars = 2000, maxLineLe
   let value = String(text ?? '').replace(/\r\n?/g, '\n');
   value = value.replace(ANSI_RE, '').replace(CONTROL_RE, '');
   value = value.replace(/\b(gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}/g, '[redacted-token]');
+  value = value.replace(/\bsk-[A-Za-z0-9_-]{20,}/g, '[redacted-key]');
+  value = value.replace(/\b([A-Z0-9_]*_KEY=)[A-Za-z0-9_\-]{12,}/g, '$1[redacted]');
+  value = value.replace(/[A-Za-z]:[\\/]Users[\\/][^\\/\s"'`]+/g, '[redacted-home]');
   value = value.replace(/((?:token|password|passwd|secret|authorization)\s*[:=]\s*)\S+/gi, '$1[redacted]');
+  value = value.replace(/^(<{7}|>{7}) /gm, '$1_');
   const lines = value
     .split('\n')
     .map((line) => line.replace(/[ \t]+$/g, '').slice(0, maxLineLen));
