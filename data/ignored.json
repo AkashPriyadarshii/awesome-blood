@@ -12,6 +12,10 @@
     {
       "repo": "kokizzu/kokizzu-benchmark",
       "reason": "Multi-language benchmark collection; the manifest is a benchmark sample rather than a Blood project."
+    },
+    {
+      "repo": "luxus/bargain_poe2",
+      "reason": "Repository became inaccessible (private, deleted, or renamed) after discovery; clone fails with exit 128."
     }
   ]
 }
