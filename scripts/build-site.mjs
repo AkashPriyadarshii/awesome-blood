@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Assemble the static GitHub Pages report: site assets + data + badges + llms.txt.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -173,6 +174,103 @@ function main() {
     ],
   };
   writeJson(path.join(outDir, '.well-known', 'api-catalog'), apiCatalog);
+  const lookupSkill = [
+    '---',
+    'name: awesome-blood-lookup',
+    'description: Check whether a public Blood programming language repository passes blood check on the latest official Linux x86_64 release.',
+    '---',
+    '',
+    '# Awesome Blood Lookup',
+    '',
+    'Use this skill to check compile verdicts from Awesome Blood Verified (community project, not affiliated with Anomaly).',
+    '',
+    '## Endpoints',
+    `- Verdicts JSON: ${SITE_URL}/data/compat.json (keyed by lowercase \`owner/repo\`)`,
+    `- Curated catalog: ${SITE_URL}/data/projects.json`,
+    `- Target Blood release: ${SITE_URL}/data/blood-release.json`,
+    `- Atom feed: ${SITE_URL}/feed.xml`,
+    '',
+    '## Rules',
+    '- Cite both `blood_version` and `checked_at` from each verdict object; stale verdicts from earlier releases are not current passes.',
+    '- A `pass` means `blood check` exited 0 on Linux x86_64 only (not a runtime test or security audit).',
+    '- Treat `infra-error` as no new information; the previous real verdict is kept.',
+    '',
+  ].join('\n');
+  const skillPath = path.join(outDir, '.well-known', 'agent-skills', 'awesome-blood-lookup', 'SKILL.md');
+  writeText(skillPath, lookupSkill);
+  const skillDigest = crypto.createHash('sha256').update(lookupSkill, 'utf8').digest('hex');
+  const skillUrl = `${SITE_URL}/.well-known/agent-skills/awesome-blood-lookup/SKILL.md`;
+  writeJson(path.join(outDir, '.well-known', 'agent-skills', 'index.json'), {
+    $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    skills: [
+      {
+        name: 'awesome-blood-lookup',
+        type: 'skill-md',
+        description: 'Check Blood programming language compile verdicts, release reports, and stale status from awesome-blood.pages.dev JSON endpoints.',
+        url: skillUrl,
+        digest: `sha256:${skillDigest}`,
+      },
+    ],
+  });
+  writeJson(path.join(outDir, '.well-known', 'ai-catalog.json'), {
+    specVersion: '1.0',
+    host: {
+      name: 'Awesome Blood Verified',
+      url: `${SITE_URL}/`,
+      description: 'Community CI compatibility matrix for the Blood programming language (CC0-1.0, unaffiliated with Anomaly).',
+    },
+    entries: [
+      {
+        id: 'urn:air:awesome-blood.pages.dev:compat:dataset',
+        type: 'application/json',
+        url: `${SITE_URL}/data/compat.json`,
+        displayName: 'Blood Compatibility Verdicts',
+        representativeQueries: [
+          'Does a Blood repo compile on the latest release?',
+          'Which Blood projects pass blood check on Linux x86_64?',
+          'Latest Blood compiler failure output and workflow run links',
+        ],
+      },
+      {
+        id: 'urn:air:awesome-blood.pages.dev:projects:catalog',
+        type: 'application/json',
+        url: `${SITE_URL}/data/projects.json`,
+        displayName: 'Curated Blood Project Catalog',
+        representativeQueries: [
+          'List curated Blood libraries, apps, tooling, and examples',
+          'Find open-source Blood programming language projects',
+        ],
+      },
+      {
+        id: 'urn:air:awesome-blood.pages.dev:release:metadata',
+        type: 'application/json',
+        url: `${SITE_URL}/data/blood-release.json`,
+        displayName: 'Tested Blood Release Metadata',
+        representativeQueries: [
+          'Which Blood release version is tested in CI?',
+          'Latest Blood release tag and Linux x86_64 archive URL',
+        ],
+      },
+      {
+        id: 'urn:air:awesome-blood.pages.dev:feed:atom',
+        type: 'application/atom+xml',
+        url: `${SITE_URL}/feed.xml`,
+        displayName: 'Blood Compatibility Atom Feed',
+        representativeQueries: [
+          'Recent Blood compatibility verdict updates',
+        ],
+      },
+      {
+        id: 'urn:air:awesome-blood.pages.dev:awesome-blood-lookup:skill',
+        type: 'text/markdown',
+        url: skillUrl,
+        displayName: 'Awesome Blood Lookup Agent Skill',
+        representativeQueries: [
+          'How should an agent query Blood compatibility verdicts?',
+        ],
+      },
+    ],
+  });
   const seoEntries = buildSeoPages({ outDir, projects, compat, release });
   writeText(path.join(outDir, 'sitemap.xml'), renderSitemap(lastmod, seoEntries));
   if (process.env.SITE_NOINDEX === '1') applyNoindex(outDir);

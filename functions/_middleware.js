@@ -3,7 +3,7 @@
 
 const MARKDOWN_TYPE = 'text/markdown';
 const HOME_LINK_HEADER =
-  '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="service-doc", </.well-known/api-catalog>; rel="api-catalog"';
+  '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="service-doc", </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog"';
 const CONTENT_SIGNAL_HEADER = 'ai-train=yes, search=yes, ai-input=yes';
 
 function explicitQuality(accept, type) {

@@ -715,6 +715,81 @@
     renderResults();
     renderPending();
     focusFromHash();
+    registerWebMcpTools();
+  }
+
+  function registerWebMcpTools() {
+    const tools = [
+      {
+        name: 'search_projects',
+        title: 'Search Blood compatibility register',
+        description: 'Filter checked Blood repositories by keyword, verdict status, or category.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            query: { type: 'string', description: 'Optional keyword to match repo, name, or description.' },
+            status: { type: 'string', enum: ['pass', 'fail', 'skip', 'infra-error'], description: 'Optional verdict filter.' },
+          },
+        },
+        annotations: { readOnlyHint: true },
+        execute: async (input = {}) => {
+          const q = String(input.query || '').trim().toLowerCase();
+          const st = String(input.status || '').trim();
+          const byRepo = projectIndex();
+          const matches = sortedResults()
+            .filter((r) => (!st || r.status === st))
+            .filter((r) => {
+              if (!q) return true;
+              const p = byRepo.get(r.repo.toLowerCase());
+              return `${r.repo} ${p?.name || ''} ${p?.description || ''} ${p?.category || ''}`.toLowerCase().includes(q);
+            })
+            .slice(0, 25)
+            .map((r) => ({ repo: r.repo, status: r.status, blood_version: r.blood_version, checked_at: r.checked_at, subdir: r.subdir || '' }));
+          return { count: matches.length, target_version: currentVersion(), results: matches };
+        },
+      },
+      {
+        name: 'get_project_verdict',
+        title: 'Get Blood verdict for a repository',
+        description: 'Return the stamped blood check verdict, commit SHA, summary, and run URL for one owner/repo.',
+        inputSchema: {
+          type: 'object',
+          properties: { repo: { type: 'string', description: 'GitHub coordinate in owner/repo format.' } },
+          required: ['repo'],
+        },
+        annotations: { readOnlyHint: true },
+        execute: async (input = {}) => {
+          const key = String(input.repo || '').trim().toLowerCase();
+          const result = state.compat.results?.[key];
+          if (!result) return { found: false, repo: input.repo || '' };
+          return { found: true, target_version: currentVersion(), result };
+        },
+      },
+    ];
+    try {
+      if (typeof window.toolManager?.registerTool === 'function') {
+        for (const t of tools) {
+          Promise.resolve(
+            window.toolManager.registerTool({
+              name: t.name,
+              naturalLanguageProperties: {
+                title: t.title,
+                description: t.description,
+                inputSchema: t.inputSchema,
+                annotations: t.annotations,
+              },
+              execute: t.execute,
+            }),
+          ).catch(() => {});
+        }
+      } else if (typeof document.modelContext?.registerTool === 'function') {
+        for (const t of tools) {
+          Promise.resolve(document.modelContext.registerTool(t)).catch(() => {});
+        }
+      }
+    } catch {
+      // Progressive enhancement only; ignore unsupported WebMCP runtimes.
+    }
   }
 
   function boot() {
