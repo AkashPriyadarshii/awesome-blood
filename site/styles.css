@@ -2173,3 +2173,58 @@ svg.stamp {
     padding: 0 6px;
   }
 }
+
+/* Phase 1 SEO/AEO/GEO styles */
+.hero__hubs {
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.legend dt,
+.legend dd {
+  margin: 0;
+}
+
+.seo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.seo-table th,
+.seo-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.seo-table th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.seo-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 18px;
+  margin: var(--s6) 0;
+  padding: var(--s4);
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.seo-dl dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+.seo-dl dd {
+  margin: 0;
+}

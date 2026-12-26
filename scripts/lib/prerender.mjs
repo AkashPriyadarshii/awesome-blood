@@ -174,8 +174,20 @@ export function prerenderHtml(html, { projects = [], compat = {}, release = {} }
         ? `last checked ${shortDate(compat.updated_at)}`
         : 'awaiting first run';
 
+  const jsonStringEscape = (value) => JSON.stringify(String(value ?? '')).slice(1, -1).replace(/</g, '\\u003c');
+  const passRate = current.length > 0 ? ((tally.pass / current.length) * 100).toFixed(1) : '0.0';
+  const infraNote = tally['infra-error'] > 0 ? `, and ${tally['infra-error']} hit infra-error` : '';
+  const answerSummary = current.length > 0
+    ? `Awesome Blood Verified runs <code>blood check</code> daily in isolated CI against Blood <code>v${escapeHtml(version)}</code> (Linux x86_64). On <code>v${escapeHtml(version)}</code>, <strong>${tally.pass} of ${current.length}</strong> checked repositories pass (<strong>${passRate}%</strong>), ${tally.fail} fail with captured diagnostics, ${tally.skip} skip${infraNote}. Typecheck signal only — not a runtime or security audit.`
+    : `Awesome Blood Verified runs <code>blood check</code> daily in isolated CI against Blood <code>v${escapeHtml(version)}</code> (Linux x86_64), filing exact compiler output when checks fail. Typecheck signal only — not a runtime or security audit.`;
+
   const values = {
-    RELEASE_TAG: `v${version}`,
+    RELEASE_TAG: `v${escapeHtml(version)}`,
+    DATASET_VERSION: jsonStringEscape(version),
+    DATASET_PUBLISHED: jsonStringEscape(release.published_at || compat.updated_at || '2026-12-23T00:00:00Z'),
+    DATASET_MODIFIED: jsonStringEscape(compat.updated_at || release.published_at || '2026-12-23T00:00:00Z'),
+    ARTICLE_MODIFIED: escapeHtml(compat.updated_at || release.published_at || '2026-12-23T00:00:00Z'),
+    ANSWER_SUMMARY: answerSummary,
     STAT_TOTAL: String(current.length),
     STAT_PASS: String(tally.pass),
     STAT_FAIL: String(tally.fail),

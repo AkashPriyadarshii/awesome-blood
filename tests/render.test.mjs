@@ -106,7 +106,7 @@ test('renderLlmsTxt points agents at data and lists verdicts', () => {
   assert.ok(full.includes('## Method'));
   assert.ok(full.includes('## Statuses'));
   assert.ok(full.includes('## Limits'));
-  assert.ok(full.includes('no Windows archive exists yet'));
+  assert.ok(full.includes('experimental windows-x86_64'));
 });
 
 test('verdicts from an earlier release are reported separately from the current release', () => {
@@ -150,7 +150,8 @@ test('llms.txt and the Markdown twin carry when-to-use guidance and pages.dev li
   assert.ok(md.includes('## When to use this'));
   assert.ok(md.includes('## When not to use this'));
   assert.ok(md.includes('https://awesome-blood.pages.dev/'));
-  assert.ok(md.includes('PASS acme/widget'));
+  assert.ok(md.includes('PASS [acme/widget](https://awesome-blood.pages.dev/projects/acme/widget)'));
+  assert.ok(md.includes('[pass · 0.0.19]'));
   assert.ok(md.includes('### Apps'));
   assert.ok(md.includes('Trust anchors'));
   assert.ok(!md.includes('github.io'));

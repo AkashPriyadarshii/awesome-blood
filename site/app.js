@@ -78,13 +78,13 @@
     const [owner, name] = repo.split('/');
     const svg = `${SITE}/badges/${encodeURIComponent(owner)}/${encodeURIComponent(name)}.svg`;
     const alt = status === 'pass' ? `Verified on Blood ${version}` : `Blood ${version}: ${status}`;
-    return `[![${alt}](${svg})](${SITE}/#${repo})`;
+    return `[![${alt}](${svg})](${SITE}/projects/${encodeURIComponent(owner)}/${encodeURIComponent(name)})`;
   }
 
   function setSnippet(repo, version, status = 'pass') {
     const code = $('badge-snippet');
     if (!code) return;
-    code.textContent = repo ? badgeMarkdown(repo, version, status) : `[![Verified on Blood](${SITE}/badges/OWNER/REPO.svg)](${SITE}/#OWNER/REPO)`;
+    code.textContent = repo ? badgeMarkdown(repo, version, status) : `[![Verified on Blood](${SITE}/badges/OWNER/REPO.svg)](${SITE}/projects/OWNER/REPO)`;
   }
 
   function flashCopy(button) {
@@ -423,6 +423,10 @@
     inner.appendChild(badge);
 
     const actions = el('p', 'annotation__actions');
+    const detailLink = el('a', '', 'Full details ↗');
+    detailLink.href = `projects/${encodeURIComponent(badgeOwner)}/${encodeURIComponent(badgeName)}`;
+    actions.appendChild(detailLink);
+    actions.appendChild(document.createTextNode(' · '));
     const issueParams = new URLSearchParams({
       template: 'dispute-or-recheck.yml',
       title: `Re-check or dispute: ${result.repo}`,

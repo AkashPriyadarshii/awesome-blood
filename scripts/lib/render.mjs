@@ -294,10 +294,17 @@ export function renderLlmsTxt({ projects, compat, release }) {
     lines.push('', `### ${category}`);
     for (const project of items) {
       const result = compat?.results?.[project.repo.toLowerCase()];
-      lines.push(`- ${project.name} (${project.repo}) — ${project.description} [${result ? result.status : 'pending'}]`);
+      const statusTag = result ? `${result.status} · ${result.blood_version}` : 'pending';
+      lines.push(`- ${project.name} (${project.repo}) — ${project.description} [${statusTag}]`);
     }
   }
   lines.push('', '## Badges', `Embed: ${SITE_URL}/badges/OWNER/REPO.svg`);
+  const availableVersions = [...new Set(resultsArray(compat).map((r) => r.blood_version).filter(Boolean))].sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+  if (availableVersions.includes(release.version)) {
+    lines.push(`Release report: ${SITE_URL}/releases/${release.tag}`);
+  } else if (availableVersions.length > 0) {
+    lines.push(`Latest checked release report: ${SITE_URL}/releases/v${availableVersions[0]}`);
+  }
   return lines.join('\n') + '\n';
 }
 
@@ -325,7 +332,7 @@ export function renderLlmsFullTxt({ projects, compat, release }) {
     '',
     '## Limits',
     '',
-    '- Only Linux x86_64 is checked. Blood also ships linux-arm64 and macos-arm64 archives; no Windows archive exists yet.',
+    '- Only Linux x86_64 is checked. Blood also ships linux-arm64, macos-arm64, and (since v0.0.21) experimental windows-x86_64 archives.',
     '- Blood is pre-alpha and promises no backward compatibility before 1.0, so every verdict is stamped with the tested release.',
     `- Badges: ${SITE_URL}/badges/OWNER/REPO.svg. To dispute a verdict or opt out, open an issue or edit data/ignored.json.`,
     '',
@@ -376,16 +383,29 @@ export function renderSiteMarkdown({ projects, compat, release }) {
     lines.push('', `### ${category}`, '');
     for (const project of items) {
       const result = compat?.results?.[project.repo.toLowerCase()];
-      lines.push(`- [${project.name}](https://github.com/${project.repo}) — ${project.description} [${result ? result.status : 'pending'}]`);
+      const statusTag = result ? `${result.status} · ${result.blood_version}` : 'pending';
+      lines.push(`- [${project.name}](https://github.com/${project.repo}) — ${project.description} [${statusTag}]`);
     }
   }
+  const allResults = resultsArray(compat);
+  const passRate = current.length > 0 ? ((counts.pass / current.length) * 100).toFixed(1) : '0.0';
   lines.push(
     '',
-    '## Verified results',
+    `## Verified on Blood ${version} (${counts.pass}/${current.length} pass, ${passRate}%)`,
     '',
-    ...(resultsArray(compat).length > 0
-      ? resultsArray(compat).map((result) => `- ${result.status.toUpperCase()} ${result.repo} on Blood ${result.blood_version}, checked ${shortDate(result.checked_at)}.${result.run_url ? ` Run: ${result.run_url}` : ''}`)
+    ...(current.length > 0
+      ? current.map((result) => `- ${result.status.toUpperCase()} [${result.repo}](${SITE_URL}/projects/${result.repo}) on Blood ${result.blood_version}${result.subdir ? ` (\`${result.subdir}\`)` : ''}, checked ${shortDate(result.checked_at)}.${result.run_url ? ` Run: ${result.run_url}` : ''}`)
       : ['- Pending: first verification run has not completed yet.']),
+    ...(stale > 0
+      ? [
+          '',
+          `## Older release verdicts (${stale} awaiting re-check)`,
+          '',
+          ...allResults
+            .filter((r) => r.blood_version !== version)
+            .map((result) => `- ${result.status.toUpperCase()} [${result.repo}](${SITE_URL}/projects/${result.repo}) on Blood ${result.blood_version}, checked ${shortDate(result.checked_at)}.${result.run_url ? ` Run: ${result.run_url}` : ''}`),
+        ]
+      : []),
     '',
   );
   return lines.join('\n') + '\n';

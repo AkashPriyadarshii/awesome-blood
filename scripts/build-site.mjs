@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_URL, fromRoot, readJson, writeJson, writeText } from './lib/common.mjs';
-import { renderBadge, renderLlmsFullTxt, renderLlmsTxt, renderSiteMarkdown } from './lib/render.mjs';
+import { renderBadge, renderLlmsFullTxt, renderLlmsTxt, renderSiteMarkdown, escapeXml } from './lib/render.mjs';
 import { prerenderHtml, withNoindex } from './lib/prerender.mjs';
+import { buildSeoPages } from './lib/seo-pages.mjs';
 
 export const SITE_PAGES = [
   { path: '/', priority: '1.0' },
@@ -14,15 +15,19 @@ export const SITE_PAGES = [
   { path: '/privacy', priority: '0.4' },
 ];
 
-export function renderSitemap(lastmod) {
+export function renderSitemap(lastmod, extraEntries = []) {
+  const entries = [
+    ...SITE_PAGES.map((p) => ({ ...p, lastmod })),
+    ...extraEntries,
+  ];
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...SITE_PAGES.flatMap(({ path: pagePath, priority }) => [
+    ...entries.flatMap(({ path: pagePath, lastmod: entryMod, priority }) => [
       '  <url>',
-      `    <loc>${SITE_URL}${pagePath}</loc>`,
-      `    <lastmod>${lastmod}</lastmod>`,
-      `    <priority>${priority}</priority>`,
+      `    <loc>${escapeXml(`${SITE_URL}${pagePath}`)}</loc>`,
+      `    <lastmod>${escapeXml(entryMod || lastmod)}</lastmod>`,
+      `    <priority>${escapeXml(priority)}</priority>`,
       '  </url>',
     ]),
     '</urlset>',
@@ -117,7 +122,7 @@ function main() {
       '  <entry>',
       `    <id>${SITE_URL}/#${xmlEsc(r.repo)}@${xmlEsc(r.blood_version)}@${xmlEsc(r.checked_at)}</id>`,
       `    <title>${xmlEsc(`${r.repo}: ${r.status} on Blood ${r.blood_version}`)}</title>`,
-      `    <link href="${SITE_URL}/#${xmlEsc(r.repo)}"/>`,
+      `    <link href="${SITE_URL}/projects/${xmlEsc(r.repo)}"/>`,
       `    <updated>${xmlEsc(r.checked_at || feedUpdated)}</updated>`,
       `    <summary>${xmlEsc(r.summary || r.status)}</summary>`,
       '  </entry>',
@@ -168,9 +173,10 @@ function main() {
     ],
   };
   writeJson(path.join(outDir, '.well-known', 'api-catalog'), apiCatalog);
-  writeText(path.join(outDir, 'sitemap.xml'), renderSitemap(lastmod));
+  const seoEntries = buildSeoPages({ outDir, projects, compat, release });
+  writeText(path.join(outDir, 'sitemap.xml'), renderSitemap(lastmod, seoEntries));
   if (process.env.SITE_NOINDEX === '1') applyNoindex(outDir);
-  console.log(`build-site: ${outDir} (${projects.length} projects, ${Object.keys(compat.results).length} results, ${badgeCount} badges)`);
+  console.log(`build-site: ${outDir} (${projects.length} projects, ${Object.keys(compat.results).length} results, ${badgeCount} badges, ${seoEntries.length} seo pages)`);
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

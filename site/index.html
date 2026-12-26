@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f1e8">
-  <title>Awesome Blood Verified: do Blood projects still compile?</title>
-  <meta name="description" content="Blood projects compile-tested in CI against the latest release: pass/fail matrix, exact compiler errors, embeddable badges.">
+  <title>Awesome Blood: Blood Programming Language Compatibility Matrix ({{RELEASE_TAG}}, 2026)</title>
+  <meta name="description" content="Community Blood programming language compatibility matrix: {{STAT_TOTAL}} projects compile-tested with blood check on Blood {{RELEASE_TAG}}, exact compiler errors, and embeddable badges.">
+  <meta property="article:modified_time" content="{{ARTICLE_MODIFIED}}">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://awesome-blood.pages.dev/">
   <link rel="alternate" type="text/markdown" href="/index.md">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Awesome Blood verdicts">
   <link rel="describedby" href="/llms.txt">
-  <meta name="keywords" content="Awesome Blood, Blood programming language, Blood compatibility matrix, awesome-blood, blood check, Anomaly Blood">
-  <meta property="og:title" content="Awesome Blood · Verified">
+  <meta name="keywords" content="Awesome Blood, Blood programming language, Blood compatibility matrix, awesome-blood, blood check, Anomaly Blood, Blood packages, Blood libraries">
+  <meta property="og:title" content="Awesome Blood: Blood Programming Language Compatibility Matrix">
   <meta property="og:description" content="Community Blood projects, compile-tested against the latest release. Pass/fail matrix with exact compiler errors.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://awesome-blood.pages.dev/">
@@ -60,6 +61,12 @@
           "@type": "Dataset",
           "@id": "https://awesome-blood.pages.dev/#dataset",
           "name": "Blood compatibility matrix",
+          "url": "https://awesome-blood.pages.dev/",
+          "version": "{{DATASET_VERSION}}",
+          "datePublished": "{{DATASET_PUBLISHED}}",
+          "dateModified": "{{DATASET_MODIFIED}}",
+          "temporalCoverage": "2026-12-23/..",
+          "variableMeasured": ["blood check exit status", "Blood release version", "compiler diagnostic excerpt"],
           "description": "Pass, fail, skip and infra-error verdicts from blood check for community Blood projects, stamped with the tested release.",
           "license": "https://creativecommons.org/publicdomain/zero/1.0/",
           "isAccessibleForFree": true,
@@ -145,7 +152,7 @@
 
       <div class="hero__body">
         <div class="hero__copy">
-          <h1 id="hero-title">Does it still compile on <em>Blood</em>?</h1>
+          <h1 id="hero-title">Awesome Blood: <em>does it still compile</em>?</h1>
 
           <p class="verdict-line">
             <span class="verdict-line__scope">Blood <span class="verdict-line__tag" data-release-tag>{{RELEASE_TAG}}</span> <span aria-hidden="true">·</span> Linux x86_64</span>
@@ -154,7 +161,8 @@
             <span id="stat-updated" class="verdict-line__updated">{{STAT_UPDATED}}</span>
           </p>
 
-          <p class="lede">Blood is pre-alpha: releases can break compatibility. This register runs <code>blood check</code> on community projects against the newest official release, and files the exact compiler output when a check fails.</p>
+          <p class="lede">{{ANSWER_SUMMARY}}</p>
+          <p class="hero__hubs"><a href="releases/{{RELEASE_TAG}}">Release report ({{RELEASE_TAG}})</a> · <a href="libraries">Libraries</a> · <a href="apps">Apps</a> · <a href="tooling">Tooling</a> · <a href="examples">Examples</a></p>
 
           <p class="hero__notes">
             <span class="note">Not affiliated with Anomaly</span>
@@ -176,7 +184,7 @@
 
     <section id="results" class="results-section" aria-labelledby="results-title" tabindex="-1">
       <div class="section-head">
-        <h2 id="results-title">The <em>register</em></h2>
+        <h2 id="results-title">Blood Compatibility <em>Register</em></h2>
         <p class="section-sub" id="release-line">{{RELEASE_LINE}}</p>
       </div>
 
@@ -242,7 +250,7 @@
 
     <section id="method" class="method" aria-labelledby="method-title">
       <div class="section-head">
-        <h2 id="method-title">How a verdict is <em>made</em></h2>
+        <h2 id="method-title">How does <em>blood check</em> CI verification work?</h2>
         <p class="section-sub">Every result links to the workflow run that produced it.</p>
       </div>
       <ol class="steps">
@@ -263,12 +271,12 @@
         </li>
       </ol>
 
-      <div class="legend" role="group" aria-label="Status legend">
-        <div class="legend__item"><span class="pill pill--pass">pass</span><span><code>blood check</code> exited 0 on the stamped release.</span></div>
-        <div class="legend__item"><span class="pill pill--fail">fail</span><span>Compiler diagnostics were reported; exact output is attached to the entry.</span></div>
-        <div class="legend__item"><span class="pill pill--skip">skip</span><span>No <code>package.blood</code> manifest found in the repository.</span></div>
-        <div class="legend__item"><span class="pill pill--infra">infra</span><span>Clone, network, toolchain, or timeout problem on the runner. The previous verdict is kept.</span></div>
-      </div>
+      <dl class="legend" aria-label="Status legend">
+        <div class="legend__item"><dt><span class="pill pill--pass">pass</span></dt><dd><code>blood check</code> exited 0 on the stamped release.</dd></div>
+        <div class="legend__item"><dt><span class="pill pill--fail">fail</span></dt><dd>Compiler diagnostics were reported; exact output is attached to the entry.</dd></div>
+        <div class="legend__item"><dt><span class="pill pill--skip">skip</span></dt><dd>No <code>package.blood</code> manifest found in the repository.</dd></div>
+        <div class="legend__item"><dt><span class="pill pill--infra">infra</span></dt><dd>Clone, network, toolchain, or timeout problem on the runner. The previous verdict is kept.</dd></div>
+      </dl>
 
       <div class="cta-grid">
         <div class="cta">
@@ -280,7 +288,7 @@
           <h3>Passing? Say so.</h3>
           <p>Embed a live badge in your README. It links back to your entry here and updates when the daily matrix re-runs.</p>
           <div class="snippet">
-            <code id="badge-snippet">[![Verified on Blood](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/#OWNER/REPO)</code>
+            <code id="badge-snippet">[![Verified on Blood](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)</code>
             <button type="button" class="copy js-only" id="copy-badge" aria-label="Copy badge markdown">Copy</button>
           </div>
           <p class="sr-only" id="copy-status" aria-live="polite"></p>
@@ -290,7 +298,7 @@
 
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <div class="section-head">
-        <h2 id="faq-title">Questions <em>people ask</em></h2>
+        <h2 id="faq-title">Blood Ecosystem &amp; Compatibility <em>FAQ</em></h2>
         <p class="section-sub">Short answers, each one checkable against the data.</p>
       </div>
       <div class="faq-list">
