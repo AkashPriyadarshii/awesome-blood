@@ -19,9 +19,9 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**83 of 83 checked on Blood `0.0.19`** · ✅ 52 pass · ❌ 7 fail · ⏭️ 2 skip · ⚠️ 22 infra-error
+**40 of 83 checked on Blood `0.0.23`** · ✅ 17 pass · ❌ 17 fail · ⏭️ 1 skip · ⚠️ 5 infra-error · 83 older verdicts awaiting re-check
 
-Last checked 2026-12-25. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
+Last checked 2026-12-26. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
 
 ## Also checked
@@ -31,28 +31,95 @@ _Projects found by discovery that are not in the curated catalog yet._
 | Repository | Status | Blood | Checked |
 |---|---|---|---|
 | [0xCydral/blood-anything](https://github.com/0xCydral/blood-anything)<br><sub>`examples/closest`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
+| [0xZKnw/blood-mcp](https://github.com/0xZKnw/blood-mcp) | ✅ pass | `0.0.23` | 2026-12-26 |
+| [8bury/remux.blood](https://github.com/8bury/remux.blood) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [acoyfellow/spore](https://github.com/acoyfellow/spore)<br><sub>`examples/blood-warden-wasm`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
+| [agilajah/vein](https://github.com/agilajah/vein) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [aperturerobotics/starpc](https://github.com/aperturerobotics/starpc)<br><sub>`blood`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [arjaythedev/twelve-dollar-server-challenge](https://github.com/arjaythedev/twelve-dollar-server-challenge)<br><sub>`submissions/blood-iouring-oh-meh`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
+| [AZGDO/PROJECTNORTH](https://github.com/AZGDO/PROJECTNORTH)<br><sub>`blood/north_mm`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
+| [bbarker/concur-blood](https://github.com/bbarker/concur-blood) | ✅ pass | `0.0.23` | 2026-12-26 |
+| [beichenmc/beichenmc](https://github.com/beichenmc/beichenmc) | ✅ pass | `0.0.23` | 2026-12-26 |
+| [bigwhite/experiments](https://github.com/bigwhite/experiments)<br><sub>`blood-vs-rust/blood-demo`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
 | [cameronapak/bible-sdk](https://github.com/cameronapak/bible-sdk)<br><sub>`experiments/concordance`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
+| [codecrafters-io/build-your-own-redis](https://github.com/codecrafters-io/build-your-own-redis)<br><sub>`compiled_starters/blood`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
+| [cyriltovena/leech](https://github.com/cyriltovena/leech) | ✅ pass | `0.0.23` | 2026-12-26 |
+| [D9theCoder/blood-dm](https://github.com/D9theCoder/blood-dm) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [danieljvdm/dracula](https://github.com/danieljvdm/dracula) | ✅ pass | `0.0.19` | 2026-12-25 |
+| [danielwh2/dormer](https://github.com/danielwh2/dormer) | ✅ pass | `0.0.23` | 2026-12-26 |
+| [devteapot/bloody](https://github.com/devteapot/bloody) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [elianiva/quorum](https://github.com/elianiva/quorum)<br><sub>`packages/qmc`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [everruns/bashkit](https://github.com/everruns/bashkit)<br><sub>`examples/blood/bashkit`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
+| [irlserver/bloodbond](https://github.com/irlserver/bloodbond) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [jamesward/easyracer](https://github.com/jamesward/easyracer)<br><sub>`blood-stdlib`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
+| [juancgarza/khartoum](https://github.com/juancgarza/khartoum)<br><sub>`vault`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
+| [lassejlv/skills](https://github.com/lassejlv/skills)<br><sub>`skills/bloodbath/examples/tui-counter`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
+| [luisfelipeluis49/blood-pdf](https://github.com/luisfelipeluis49/blood-pdf)<br><sub>`webp`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
+| [lusor-ai/lusor](https://github.com/lusor-ai/lusor)<br><sub>`experimental/lusor-blood`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
 | [nearbycoder/node-pirate](https://github.com/nearbycoder/node-pirate) | ✅ pass | `0.0.19` | 2026-12-25 |
 | [ngutman/diskpulse](https://github.com/ngutman/diskpulse)<br><sub>`BloodCore`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [obviyus/pong](https://github.com/obviyus/pong) | ✅ pass | `0.0.19` | 2026-12-25 |
 | [OpenAgentsInc/openagents](https://github.com/OpenAgentsInc/openagents)<br><sub>`apps/psionic-code-blood`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
+| [8bury/sync2gether](https://github.com/8bury/sync2gether)<br><sub>`blood/relay`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
+| [adityavardhansharma/bloodfiles](https://github.com/adityavardhansharma/bloodfiles) | ❌ fail | `0.0.23` | 2026-12-26 |
+| [cagatayldzz/bcode](https://github.com/cagatayldzz/bcode) | ❌ fail | `0.0.23` | 2026-12-26 |
+| [carterworks/wristfeel](https://github.com/carterworks/wristfeel)<br><sub>`src/decomp_desktop`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
+| [danielbuva/birdOS](https://github.com/danielbuva/birdOS)<br><sub>`tools/parts-model`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
+| [dishanagalawatta/voinc](https://github.com/dishanagalawatta/voinc)<br><sub>`site/scripts/annotate`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
+| [em4go/erex](https://github.com/em4go/erex)<br><sub>`site/scripts/annotate`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
+| [entrptaher/bloodstro](https://github.com/entrptaher/bloodstro)<br><sub>`bloodstro/loaders`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
+| [GabeHirakawa/bloodcraft](https://github.com/GabeHirakawa/bloodcraft) | ❌ fail | `0.0.23` | 2026-12-26 |
+| [grisetio/blood-nix](https://github.com/grisetio/blood-nix)<br><sub>`checks/fixtures/projects/unknown-pin`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
+| [HarjjotSinghh/bloodmpeg](https://github.com/HarjjotSinghh/bloodmpeg) | ❌ fail | `0.0.23` | 2026-12-26 |
+| [heisantosh/hex](https://github.com/heisantosh/hex)<br><sub>`site/scripts/annotate`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
+| [indexable-inc/blaze](https://github.com/indexable-inc/blaze)<br><sub>`compiler/tools/dev/bench/ansi-job`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
 | [jkindrix/blood](https://github.com/jkindrix/blood)<br><sub>`src/selfhost`</sub> | ❌ fail | `0.0.19` | 2026-12-25 |
+| [manarone/bluau-lang](https://github.com/manarone/bluau-lang) | ❌ fail | `0.0.23` | 2026-12-26 |
+| [mikketa/Crimson](https://github.com/mikketa/Crimson) | ❌ fail | `0.0.23` | 2026-12-26 |
+| [MoizIbnYousaf/marketing-cli](https://github.com/MoizIbnYousaf/marketing-cli)<br><sub>`blood/server`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
 | [mweinbach/agent-coworker](https://github.com/mweinbach/agent-coworker)<br><sub>`blood/aws_auth`</sub> | ❌ fail | `0.0.19` | 2026-12-25 |
+| [six-tech/BAdk](https://github.com/six-tech/BAdk) | ❌ fail | `0.0.23` | 2026-12-26 |
+| [createsomethingtoday/create-something-monorepo](https://github.com/createsomethingtoday/create-something-monorepo) | ⏭️ skip | `0.0.23` | 2026-12-26 |
+| [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
+| [ericjuta/omb](https://github.com/ericjuta/omb)<br><sub>`packages/ca_print`</sub> | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
+| [lassejlv/blood-blender](https://github.com/lassejlv/blood-blender)<br><sub>`pkg/mask`</sub> | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
 | [luxus/bargain_poe2](https://github.com/luxus/bargain_poe2) | ⚠️ infra-error | `0.0.19` | 2026-12-25 |
+| [ryuzcorp/blade](https://github.com/ryuzcorp/blade) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
+| [voidfab/bloodmagic](https://github.com/voidfab/bloodmagic) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
 
 <details>
-<summary>❌ 7 failing on Blood 0.0.19: compiler output</summary>
+<summary>❌ 24 failing on Blood 0.0.23: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
 <pre>error: package.blood: dependency &#39;http&#39; is not a workspace member; add it to workspace.blood or specify a source (.Blood, .Git, .Path)</pre>
+
+<b>8bury/sync2gether</b> (`blood/relay`)
+
+<pre>error: package.lock: `http` exceeds its package.blood edge: the ref pin (expected refs/tags/v0.0.23 for toolchain 0.0.23; run blood pkg update)</pre>
+
+<b>adityavardhansharma/bloodfiles</b>
+
+<pre>[check] rejected dot_call: no method `.close` on `ui.app.Runner&lt;ui.app.Main, blood_file.Msg&gt;` (blood_file.run) at apps/blood_file/main.blood:127:19 (expr 396)
+   --&gt; apps/blood_file/main.blood:127:19
+    |
+127 |             defer r.close()
+[check] rejected dot_call: no method `.close` on `ui.app.Runner&lt;ui.app.Main, face.Msg&gt;` (echoblood.beat) at apps/echoblood/heart.blood:79:19 (expr 177)
+  --&gt; apps/echoblood/heart.blood:79:19
+   |
+79 |             defer r.close()
+[check] rejected sealed_field_read: `rev` is private: read it through a public function of its package (ui.SharedDocument.mount) at kit/ui/editor.blood:43:72 (expr 33)
+  --&gt; kit/ui/editor.blood:43:72
+   |
+43 |     let fresh = ui.doc.EditorSession&lt;ui.authority.Owner&gt; { owner, rev: s.doc.rev }
+[check] rejected sealed_field_read: `rev` is private: read it through a public function of its package (ui.SharedDocument.position) at kit/ui/editor.blood:63:43 (expr 9)
+  --&gt; kit/ui/editor.blood:63:43
+   |
+63 |     if !s.pane_live(owner) || base_rev != s.doc.rev { return false }
+[check] rejected sealed_field_read: `text` is private: read it through a public function of its package (ui.declare_editor_in) at kit/ui/editor.blood:100:69 (expr 58)
+   --&gt; kit/ui/editor.blood:100:69
+    |
+100 |     declare_field_styled(mut v, key, label, w, h, font, style_slot, s.doc.text, selection, s.doc.rev,</pre>
 
 <b>AfkaraLP/transfusion</b> (`pkg/cli`)
 
@@ -77,9 +144,164 @@ _Projects found by discovery that are not in the curated catalog yet._
 24 | struct cli.Command {
 25 |     positional: bool = false,</pre>
 
+<b>cagatayldzz/bcode</b>
+
+<pre>[check] rejected unsupported_type: `Overlay` names its fields: build it as `Overlay { field: .. }` (ws.terminal.Session.spawn) at crates/terminal/session.blood:196:125 (expr 152)
+   --&gt; crates/terminal/session.blood:196:125
+    |
+196 |     let child = pty.Pty.spawn(program, arguments.view_of(), pty.SpawnOptions { cwd: options.working_directory.clone(), env: .Overlay(move overlay), size })?
+error: 1 definition(s) refused</pre>
+
+<b>carterworks/wristfeel</b> (`src/decomp_desktop`)
+
+<pre>error: package.lock: `ui` exceeds its package.blood edge: the ref pin (expected refs/tags/v0.0.23 for toolchain 0.0.23; run blood pkg update)</pre>
+
+<b>danielbuva/birdOS</b> (`tools/parts-model`)
+
+<pre>[check] rejected dot_call: no method `.try_explore` on `verify.Spec&lt;parts.Attach, parts.Seen, parts.Do, verify.Exact&lt;parts.Attach, parts.Seen&gt;&gt;` (parts.attaching) at checks.blood:38:17 (expr 4)
+  --&gt; checks.blood:38:17
+   |
+38 |     let found = sp.try_explore(.{ name: name.clone(), deadlock: false, max_states: .Some(60000000u64) })
+[check] rejected dot_call: no method `.try_explore` on `verify.Spec&lt;parts.Store, parts.Card, parts.Act, verify.Exact&lt;parts.Store, parts.Card&gt;&gt;` (parts.card) at checks.blood:55:17 (expr 4)
+  --&gt; checks.blood:55:17
+   |
+55 |     let found = sp.try_explore(.{ name: name.clone(), deadlock: false, max_states: .Some(60000000u64) })
+error: 2 definition(s) refused</pre>
+
+<b>dishanagalawatta/voinc</b> (`site/scripts/annotate`)
+
+<pre>[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (answer.blood) at answer.blood:21:9
+  --&gt; answer.blood:21:9
+   |
+21 |     let mut i: u64 = 0
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (band_feedback.blood) at band_feedback.blood:142:1
+   --&gt; band_feedback.blood:142:1
+    |
+142 | copy struct BandNib { x: f64, y: f64, scale: f64 }
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (band_harp.blood) at band_harp.blood:19:1
+  --&gt; band_harp.blood:19:1
+   |
+19 | copy struct BandWake {
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (closing_face.blood) at closing_face.blood:7:1
+ --&gt; closing_face.blood:7:1
+  |
+7 | copy struct Clock { t: f64, still: bool }
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (closing_witness.blood) at closing_witness.blood:143:1
+   --&gt; closing_witness.blood:143:1
+    |
+143 | copy struct Visitor { playing: bool, listening: bool, near: bool, focus: bool, kept: bool, still: bool }</pre>
+
+<b>em4go/erex</b> (`site/scripts/annotate`)
+
+<pre>[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (answer.blood) at answer.blood:21:9
+  --&gt; answer.blood:21:9
+   |
+21 |     let mut i: u64 = 0
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (band_feedback.blood) at band_feedback.blood:142:1
+   --&gt; band_feedback.blood:142:1
+    |
+142 | copy struct BandNib { x: f64, y: f64, scale: f64 }
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (band_harp.blood) at band_harp.blood:19:1
+  --&gt; band_harp.blood:19:1
+   |
+19 | copy struct BandWake {
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (closing_face.blood) at closing_face.blood:7:1
+ --&gt; closing_face.blood:7:1
+  |
+7 | copy struct Clock { t: f64, still: bool }
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (closing_witness.blood) at closing_witness.blood:143:1
+   --&gt; closing_witness.blood:143:1
+    |
+143 | copy struct Visitor { playing: bool, listening: bool, near: bool, focus: bool, kept: bool, still: bool }</pre>
+
+<b>entrptaher/bloodstro</b> (`bloodstro/loaders`)
+
+<pre>error: package.blood: dependency &#39;bloodstro.content&#39; at &#39;../content&#39; does not resolve to a workspace member; declare both packages in a workspace at their common ancestor</pre>
+
+<b>GabeHirakawa/bloodcraft</b>
+
+<pre>[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (bloodcraft.Game.close_dust) at apps/bloodcraft/brush
+   --&gt; apps/bloodcraft/brushes.blood:178:13
+    |
+178 |             brushing.strokes -= std.num.min(brushing.strokes, CLOSES_BY)
+[check] rejected dot_call: has (bloodcraft.Game.roll_chest) at apps/bloodcraft/chest_loot.blood:67:8 (expr 53)
+  --&gt; apps/bloodcraft/chest_loot.blood:67:8
+   |
+67 |     if game.runs.library.loot.has(&quot;loot_table&quot;, name) {
+[check] rejected dot_call: no method `.has` on `drops.Library` (bloodcraft.pack_file) at apps/bloodcraft/command_predicates.blood:12:35 (expr 20)
+  --&gt; apps/bloodcraft/command_predicates.blood:12:35
+   |
+12 |     if found is .String(file) &amp;&amp; !library.has(folder, file)
+[check] rejected dot_call: no method `.holds` on `drops.Rule` (bloodcraft.Game.predicate_holds) at apps/bloodcraft/command_predicates.blood:102:5 (expr 17)
+   --&gt; apps/bloodcraft/command_predicates.blood:102:5
+    |
+102 |     rule.holds(game.runs.library.loot, game, event, mut run)
+[check] rejected dot_call: no method `.holds` on `drops.Rule` (bloodcraft.Game.fits) at apps/bloodcraft/command_predicates.blood:111:5 (expr 27)
+   --&gt; apps/bloodcraft/command_predicates.blood:111:5
+    |
+111 |     drops.Rule.Named(name.clone()).holds(game.runs.library.loot, game, event, mut run)</pre>
+
+<b>grisetio/blood-nix</b> (`checks/fixtures/projects/unknown-pin`)
+
+<pre>error: package.blood: no .blood source files found under &#39;.&#39;</pre>
+
+<b>HarjjotSinghh/bloodmpeg</b>
+
+<pre>[check] rejected invalid_inout_argument: a `mut` argument must be a place: pass a local, a field, or `v[i]`, never a literal or a call result (avc.a batch has the pictures that decoding one by one gives) at avc/src/batch_tests.blood:70:42 (expr 22)
+  --&gt; avc/src/batch_tests.blood:70:42
+   |
+70 |             let want = batch_plainly(mut Decoder.new(k.config, 176, 144)?, k.samples)
+  hint: pass a mutable variable, field, or element directly; for `if`, `match`, or other control flow, move the call into each branch so writes are not lost on a copy (bind a fresh value to a local only when you intend to mutate that new value)
+[check] rejected invalid_inout_argument: a `mut` argument must be a place: pass a local, a field, or `v[i]`, never a literal or a call result (avc.flipped bits never trap and fail alike in a batch) at avc/src/batch_tests.blood:127:46 (expr 87)
+   --&gt; avc/src/batch_tests.blood:127:46
+    |
+127 |                 let want = batch_plainly(mut Decoder.new(k.config, 176, 144)?, samples)
+  hint: pass a mutable variable, field, or element directly; for `if`, `match`, or other control flow, move the call into each branch so writes are not lost on a copy (bind a fresh value to a local only when you intend to mutate that new value)
+[check] rejected invalid_inout_argument: a `mut` argument must be a place: pass a local, a field, or `v[i]`, never a literal or a call result (avc.pictures that come otherwise than announced are read in their turn) at avc/src/batch_tests.blood:143:42 (expr 22)
+   --&gt; avc/src/batch_tests.blood:143:42
+    |
+143 |             let want = batch_plainly(mut Decoder.new(k.config, 176, 144)?, k.samples)
+  hint: pass a mutable variable, field, or element directly; for `if`, `match`, or other control flow, move the call into each branch so writes are not lost on a copy (bind a fresh value to a local only when you intend to mutate that new value)
+[check] rejected invalid_inout_argument: a `mut` argument must be a place: pass a local, a field, o</pre>
+
+<b>heisantosh/hex</b> (`site/scripts/annotate`)
+
+<pre>[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (answer.blood) at answer.blood:21:9
+  --&gt; answer.blood:21:9
+   |
+21 |     let mut i: u64 = 0
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (band_feedback.blood) at band_feedback.blood:142:1
+   --&gt; band_feedback.blood:142:1
+    |
+142 | copy struct BandNib { x: f64, y: f64, scale: f64 }
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (band_harp.blood) at band_harp.blood:19:1
+  --&gt; band_harp.blood:19:1
+   |
+19 | copy struct BandWake {
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (closing_face.blood) at closing_face.blood:7:1
+ --&gt; closing_face.blood:7:1
+  |
+7 | copy struct Clock { t: f64, still: bool }
+[load] rejected old_syntax: `copy struct` was removed; write `@derive(Copy)` above `struct` instead (closing_witness.blood) at closing_witness.blood:143:1
+   --&gt; closing_witness.blood:143:1
+    |
+143 | copy struct Visitor { playing: bool, listening: bool, near: bool, focus: bool, kept: bool, still: bool }</pre>
+
+<b>indexable-inc/blaze</b> (`compiler/tools/dev/bench/ansi-job`)
+
+<pre>error: package.blood: dependency &#39;ansi&#39; is not a workspace member; add it to workspace.blood or specify a source (.Blood, .Git, .Path)</pre>
+
 <b>jkindrix/blood</b> (`src/selfhost`)
 
 <pre>error: /tmp/blood-probe-micZFa/repo/src/selfhost/package.blood: 316:14: expected decimal integer with optional integer suffix</pre>
+
+<b>manarone/bluau-lang</b>
+
+<pre>[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (luau.analysis.move_function) at analysis/frontend/re
+  --&gt; analysis/frontend/relocate.blood:62:54
+   |
+62 |         if d.definition_module_name is .Some(name) { d.definition_module_name = .Some(m.module_name(name)) }
+error: 1 definition(s) refused</pre>
 
 <b>MarrowMC/marrow</b>
 
@@ -103,6 +325,31 @@ _Projects found by discovery that are not in the curated catalog yet._
     --&gt; packages/runtime/world.blood:2698:35
      |
 2698 |         let b_sl1: [HostBridge] = std.Box.view_of_mut&lt;HostBridge&gt;(mut b_bx1)</pre>
+
+<b>mikketa/Crimson</b>
+
+<pre>[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (minecraft.font.Fonts.load_unihex) at port/client/gui
+   --&gt; port/client/gui/font.blood:177:15
+    |
+177 |         while list.next_elem()? is .Some(r) {
+[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (minecraft.language.list) at port/client/gui/language
+  --&gt; port/client/gui/language.blood:71:19
+   |
+71 |             while all.next_field()? is .Some(f) {
+[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (minecraft.decoration.Decorator.open) at port/levelge
+  --&gt; port/levelgen/decoration.blood:50:23
+   |
+50 |                 while list.next_elem()? is .Some(entry) {
+[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (minecraft.recipes.Recipes.read_templates) at port/le
+  --&gt; port/levelgen/template_features.blood:71:19
+   |
+71 |             while names.next_elem()? is .Some(name) { turns.push(turn_of(name.as_str()?)?) }
+[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (minecraft.recipes.Recipes.decorations) at port/level
+   --&gt; port/levelgen/tree_rec</pre>
+
+<b>MoizIbnYousaf/marketing-cli</b> (`blood/server`)
+
+<pre>error: package.lock: `http` exceeds its package.blood edge: the ref pin (expected refs/tags/v0.0.23 for toolchain 0.0.23; run blood pkg update)</pre>
 
 <b>mweinbach/agent-coworker</b> (`blood/aws_auth`)
 
@@ -134,6 +381,28 @@ _Projects found by discovery that are not in the curated catalog yet._
 <b>OxFrancesco/blotion</b>
 
 <pre>error: pkg/svg: is not a directory inside the checkout</pre>
+
+<b>six-tech/BAdk</b>
+
+<pre>[check] rejected missing_provider: layer `sql.sqlite.Memory` needs `std.sys.Clock`, which nothing provides here — add a layer for `std.sys.Clock` to the same `provide { ... }`, or write `needs { std.sys.Clock }` on the enclosing definition and provide it one level up (badk_e2e_tests.E2E StateGraph +
+   --&gt; pkg/badk/tests/e2e_durability_tests.blood:97:5
+    |
+ 97 |     provide { sql.sqlite.Memory } {
+ 98 |         badk_storage.init_sqlite_schema()?
+ 99 |         badk_storage.save_graph_checkpoint(&quot;thr-1&quot;, &quot;cp-restart&quot;, 7, badk_core.JsonValue.parse(&quot;{\&quot;step\&quot;:\&quot;resolve\&quot;}&quot;)?, 1234)?
+100 |         let restored = badk_storage.load_graph_checkpoint(&quot;thr-1&quot;, &quot;cp-restart&quot;)?
+101 |         assert restored is .Some((step, st)) &amp;&amp; step == 7 &amp;&amp; st.get_cloned(&quot;step&quot;) == .Some(badk_core.JsonValue.from_str(&quot;resolve&quot;))
+102 |     }
+  hint: layer `sql.sqlite.Memory` needs `std.sys.Clock`, which nothing provides here: add a layer for `std.sys.Clock` to the same `provide { ... }` (`provide { std.sys.Clock = MyLayer }` when one layer serves several services), or declare `needs { std.sys.Clock }` on the enclosing function and provi
+[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (badk_awp.ConsentService_for_InMemoryConsentService)
+  --&gt; pkg/badk_awp/src/consent.blood:83:13
+   |
+83 |             rec.revoked = true
+[check] rejected sealed_field_read: `slot` is private on `std.Box`: read it through a public method (badk_graph.GraphBuilder.compile) at pkg/badk_graph/src/compiled_graph.blood:180:29 (expr 10)
+   --&gt; pkg/badk_graph/src/compiled_graph.blood:180:29
+    |
+180 |                 std.buf.get(sub_box.slot, 0).validate_against(me.schema)?
+[check] rejected sealed_field_read: `slot` is private on `std.Box`: read it through a public method (badk_graph.CompiledGraph.governed_shapes) at pkg/bad</pre>
 
 <sub>A failure can come from the project or from a pre-alpha compiler regression. Owners can ask for a re-check or removal in an issue.</sub>
 
