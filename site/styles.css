@@ -2228,3 +2228,16 @@ svg.stamp {
 .seo-dl dd {
   margin: 0;
 }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: var(--s4) 0 0;
+}
+
+.micro-note {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}

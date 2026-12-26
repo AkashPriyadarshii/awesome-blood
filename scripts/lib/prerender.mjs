@@ -46,6 +46,8 @@ function rowMeta(result, project, version) {
   if (result.subdir) meta.push(`<span>subdir /${escapeHtml(result.subdir)}</span>`);
   meta.push(`<span>checked ${escapeHtml(shortDate(result.checked_at))}</span>`);
   if (result.blood_version !== version) meta.push(`<span class="result__stale">stale · Blood ${escapeHtml(result.blood_version)}</span>`);
+  const [owner, name] = result.repo.split('/');
+  meta.push(`<a href="/projects/${encodeURIComponent(owner)}/${encodeURIComponent(name)}">details ↗</a>`);
   if (typeof result.run_url === 'string' && /^https?:\/\//.test(result.run_url)) {
     meta.push(`<a href="${escapeHtml(result.run_url)}" rel="noopener" target="_blank">workflow run ↗</a>`);
   } else {

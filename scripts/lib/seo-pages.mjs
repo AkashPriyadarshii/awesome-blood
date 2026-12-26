@@ -30,7 +30,7 @@ const CATEGORY_COPY = {
   Examples: { slug: 'examples', heading: 'Blood Example Projects', blurb: 'Small reference programs demonstrating Blood syntax, stdlib, and package manifests.' },
 };
 
-function pageShell({ title, description, canonicalPath, robots = '', breadcrumbs = [], bodyHtml, extraJsonLd = [] }) {
+function pageShell({ title, description, canonicalPath, modifiedAt = '', robots = '', breadcrumbs = [], bodyHtml, extraJsonLd = [] }) {
   const canonical = `${SITE_URL}${canonicalPath}`;
   const graph = [
     {
@@ -39,6 +39,7 @@ function pageShell({ title, description, canonicalPath, robots = '', breadcrumbs
       url: canonical,
       name: title,
       description,
+      ...(modifiedAt ? { dateModified: modifiedAt } : {}),
       isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Awesome Blood Verified', url: `${SITE_URL}/` },
     },
     ...(breadcrumbs.length >= 2
@@ -56,6 +57,12 @@ function pageShell({ title, description, canonicalPath, robots = '', breadcrumbs
       : []),
     ...extraJsonLd,
   ];
+  const breadcrumbNav =
+    breadcrumbs.length >= 2
+      ? `<nav class="eyebrow" aria-label="Breadcrumb">${breadcrumbs
+          .map((b, i) => (i === breadcrumbs.length - 1 ? `<span>${escapeHtml(b.name)}</span>` : `<a href="${escapeHtml(b.path)}">${escapeHtml(b.name)}</a>`))
+          .join(' / ')}</nav>`
+      : '';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -63,15 +70,19 @@ function pageShell({ title, description, canonicalPath, robots = '', breadcrumbs
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
+  ${modifiedAt ? `<meta property="article:modified_time" content="${escapeHtml(modifiedAt)}">` : ''}
   ${robots ? `<meta name="robots" content="${escapeHtml(robots)}">` : ''}
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="${escapeHtml(canonical)}">
+  <link rel="describedby" href="/llms.txt">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="${escapeHtml(canonical)}">
   <meta property="og:site_name" content="Awesome Blood">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${SITE_URL}/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${SITE_URL}/assets/social-preview.png">
   <script type="application/ld+json">${jsonLdSafe({ '@context': 'https://schema.org', '@graph': graph })}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -87,11 +98,13 @@ function pageShell({ title, description, canonicalPath, robots = '', breadcrumbs
     <nav class="topnav" aria-label="Primary">
       <a href="/">Report</a>
       <a href="/libraries">Libraries</a>
-      <a href="/about">About</a>
+      <a href="/apps">Apps</a>
+      <a href="/compare">Compare</a>
       <a href="${escapeHtml(REPO_URL)}" rel="noopener">GitHub</a>
     </nav>
   </header>
   <main id="main" style="max-width:var(--max);margin:0 auto;padding:var(--s8) var(--pad) var(--s12);">
+${breadcrumbNav}
 ${bodyHtml}
   </main>
   <footer class="footer">
@@ -153,13 +166,13 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       const checked = r ? shortDate(r.checked_at) : 'pending';
       return `<tr><td><a href="${escapeHtml(href)}">${escapeHtml(p.name)}</a><br><small>${escapeHtml(p.repo)}</small></td><td>${escapeHtml(p.description)}</td><td>${statusHtml}</td><td>${ver}</td><td>${checked}</td></tr>`;
     });
-    const year = (latestMod || '2026').slice(0, 4);
-    const title = `Best ${meta.heading} (${year}) — Awesome Blood Verified`;
-    const description = trimWord(`${items.length} curated ${category.toLowerCase()} for the Blood programming language, compile-tested in CI with blood check (latest target Blood ${release.version}).`);
+    const checkedResults = items.map((p) => resultByRepo.get(p.repo.toLowerCase())).filter(Boolean);
+    const catCounts = tally(checkedResults);
+    const title = `${meta.heading} (${items.length}) — Awesome Blood Verified`;
+    const description = trimWord(`${items.length} curated ${category.toLowerCase()} for Blood: ${catCounts.pass} pass, ${catCounts.fail} fail checked in CI (target Blood ${release.version}).`, 158);
     const bodyHtml = [
-      '<p class="eyebrow"><a href="/">← Register</a> · Category</p>',
       `<h1>${escapeHtml(meta.heading)} <em>(${items.length})</em></h1>`,
-      `<p class="lede">${escapeHtml(meta.blurb)} Last updated ${escapeHtml(latestMod)}. Pass means <code>blood check</code> exited 0 on Linux x86_64 — not a runtime or security audit.</p>`,
+      `<p class="lede">Awesome Blood Verified tracks <strong>${items.length}</strong> curated ${escapeHtml(category.toLowerCase())} (${catCounts.pass} pass, ${catCounts.fail} fail, ${items.length - checkedResults.length} pending). ${escapeHtml(meta.blurb)} Updated ${escapeHtml(latestMod)}. Pass means <code>blood check</code> exited 0 on Linux x86_64 — not a runtime or security audit.</p>`,
       '<div style="overflow-x:auto;margin-top:var(--s6);">',
       '<table class="seo-table"><thead><tr><th>Project</th><th>Description</th><th>Verdict</th><th>Blood</th><th>Checked</th></tr></thead>',
       `<tbody>${rows.join('\n')}</tbody></table></div>`,
@@ -168,6 +181,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       title,
       description,
       canonicalPath: `/${meta.slug}`,
+      modifiedAt: latestMod,
       breadcrumbs: [
         { name: 'Awesome Blood', path: '/' },
         { name: category, path: `/${meta.slug}` },
@@ -244,7 +258,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     // Avoid indexing thin uncurated skip/infra-error stubs; keep curated and diagnostic/pass pages indexable.
     const isThinStub = !project && (r.status === 'skip' || r.status === 'infra-error');
     const title = `Does ${r.repo} compile on Blood ${r.blood_version}? (${r.status.toUpperCase()}, ${checkedDate})`;
-    const description = trimWord(`${name} (${r.repo}) scored ${r.status} on Blood ${r.blood_version} (Linux x86_64 blood check, ${checkedDate}). ${desc}`, 190);
+    const description = trimWord(`${name} (${r.repo}) scored ${r.status} on Blood ${r.blood_version} (Linux x86_64 blood check, ${checkedDate}). ${desc}`, 158);
     const bodyHtml = [
       `<p class="eyebrow"><a href="/">← Register</a> · <a href="/releases/v${escapeHtml(r.blood_version)}">Blood v${escapeHtml(r.blood_version)}</a></p>`,
       `<h1>Does <em>${escapeHtml(r.repo)}</em> compile on Blood ${escapeHtml(r.blood_version)}?</h1>`,
@@ -258,7 +272,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       runHref ? `<dt>CI Evidence</dt><dd><a href="${escapeHtml(runHref)}" rel="noopener">GitHub Actions workflow run ↗</a></dd>` : '',
       '</dl>',
       r.error_head
-        ? `<section style="margin-top:var(--s6);"><h2>${r.status === 'fail' ? 'Captured compiler output' : 'Captured runner output'}</h2><pre style="overflow-x:auto;">${escapeHtml(stripBidi(r.error_head))}</pre></section>`
+        ? `<section style="margin-top:var(--s6);"><h2>${r.status === 'fail' ? 'Captured compiler output' : 'Captured runner output'}</h2><pre style="overflow-x:auto;">${escapeHtml(stripBidi(r.error_head))}</pre>${r.status === 'fail' || r.status === 'infra-error' ? '<p>Need help fixing a compile break or stale <code>package.lock</code>? Read the <a href="/check-blood-compatibility">Blood compatibility guide</a>.</p>' : ''}</section>`
         : '',
       '<section style="margin-top:var(--s6);"><h2>Embed badge</h2>',
       `<p><img src="/badges/${escapeHtml(encodedPath)}.svg" alt="${escapeHtml(badgeAlt)}" height="20"></p>`,

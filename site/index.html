@@ -162,6 +162,10 @@
           </p>
 
           <p class="lede">{{ANSWER_SUMMARY}}</p>
+          <p class="hero__actions">
+            <a class="button" href="#results">Check a repo</a>
+            <a class="button button--ghost" href="#contribute">Add a project</a>
+          </p>
           <p class="hero__hubs"><a href="releases/{{RELEASE_TAG}}">Release report ({{RELEASE_TAG}})</a> · <a href="libraries">Libraries</a> · <a href="apps">Apps</a> · <a href="tooling">Tooling</a> · <a href="examples">Examples</a> · <a href="compare">Compare</a> · <a href="check-blood-compatibility">Guide</a></p>
 
           <p class="hero__notes">
@@ -238,8 +242,8 @@
           </ol>
 
           <div id="pending-wrap" class="pending-wrap"{{PENDING_HIDDEN}}>
-            <h3 class="pending-title" id="pending-title">Awaiting accession <span id="pending-count">{{PENDING_COUNT}}</span></h3>
-            <p class="pending-sub">Hollow rows are catalogued but not yet checked against this release. The matrix rotates through the catalog every day, so they fill in over time.</p>
+            <h3 class="pending-title" id="pending-title">Queued for next check <span id="pending-count">{{PENDING_COUNT}}</span></h3>
+            <p class="pending-sub">Catalogued repos waiting for their turn in the daily 40-repo CI rotation.</p>
             <ul class="chips" id="pending-list">
 {{PENDING_CHIPS}}
             </ul>
@@ -278,19 +282,20 @@
         <div class="legend__item"><dt><span class="pill pill--infra">infra</span></dt><dd>Clone, network, toolchain, or timeout problem on the runner. The previous verdict is kept.</dd></div>
       </dl>
 
-      <div class="cta-grid">
+      <div class="cta-grid" id="contribute">
         <div class="cta">
-          <h3>Add or fix your project</h3>
-          <p>Open a PR against <code>data/projects.json</code>, or just tag your repo with the <code>blood-lang</code> topic. Broke on the latest release? Push a fix and the next run re-checks your default branch.</p>
-          <a class="button button--ghost" href="https://github.com/AkashPriyadarshii/awesome-blood/blob/main/CONTRIBUTING.md" rel="noopener">Read contributing guide</a>
+          <h3>List your Blood repo</h3>
+          <p>Tag your repo <code>blood-lang</code> on GitHub for nightly pickup, or open a PR to <code>data/projects.json</code> for immediate curation. Broke on a new release? See the <a href="check-blood-compatibility">compatibility guide</a>.</p>
+          <a class="button button--ghost" href="https://github.com/AkashPriyadarshii/awesome-blood/blob/main/CONTRIBUTING.md" rel="noopener">Add via projects.json PR</a>
         </div>
         <div class="cta cta--badge">
-          <h3>Passing? Say so.</h3>
-          <p>Embed a live badge in your README. It links back to your entry here and updates when the daily matrix re-runs.</p>
+          <h3>Put your verdict in your README</h3>
+          <p>Live SVG badge showing your latest <code>blood check</code> status — updates automatically after each daily run.</p>
           <div class="snippet">
             <code id="badge-snippet">[![Verified on Blood](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)</code>
-            <button type="button" class="copy js-only" id="copy-badge" aria-label="Copy badge markdown">Copy</button>
+            <button type="button" class="copy js-only" id="copy-badge" aria-label="Copy badge markdown">Copy Markdown</button>
           </div>
+          <p class="micro-note">Click any repo above to prefill OWNER/REPO, or replace both before pasting.</p>
           <p class="sr-only" id="copy-status" aria-live="polite"></p>
         </div>
       </div>
@@ -341,6 +346,7 @@
     <nav class="footer__links" aria-label="Resources">
       <a href="data/compat.json">compat.json</a>
       <a href="data/projects.json">projects.json</a>
+      <a href="feed.xml">feed.xml</a>
       <a href="llms.txt">llms.txt</a>
       <a href="llms-full.txt">llms-full.txt</a>
       <a href="/about">about</a>
