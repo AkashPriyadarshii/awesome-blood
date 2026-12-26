@@ -90,6 +90,7 @@ export async function onRequest(context) {
     }
     const headers = new Headers(response.headers);
     appendVary(headers, 'Accept');
+    headers.set('Content-Signal', CONTENT_SIGNAL_HEADER);
     if (request.method === 'HEAD' && response.body) await response.body.cancel().catch(() => {});
     return new Response(request.method === 'HEAD' ? null : response.body, { status: 404, headers });
   }
@@ -101,6 +102,14 @@ export async function onRequest(context) {
     headers.set('Content-Signal', CONTENT_SIGNAL_HEADER);
     if (request.method === 'HEAD' && response.body) await response.body.cancel().catch(() => {});
     return new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers });
+  }
+
+  if ((response.headers.get('Content-Type') || '').includes('text/html')) {
+    const headers = new Headers(response.headers);
+    headers.set('Content-Signal', CONTENT_SIGNAL_HEADER);
+    const nullBody = request.method === 'HEAD' || response.status === 204 || response.status === 304;
+    if (nullBody && response.body) await response.body.cancel().catch(() => {});
+    return new Response(nullBody ? null : response.body, { status: response.status, headers });
   }
 
   return response;

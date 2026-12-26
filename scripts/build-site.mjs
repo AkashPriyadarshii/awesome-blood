@@ -71,12 +71,61 @@ function main() {
   });
 
   let badgeCount = 0;
+  const checkedKeys = new Set();
+  const shieldsColor = { pass: 'brightgreen', fail: 'red', skip: 'lightgrey', 'infra-error': 'yellow', pending: 'lightgrey' };
+  const shieldsLabel = { 'infra-error': 'infra' };
+  const writeShields = (owner, repo, status, version) => {
+    const label = shieldsLabel[status] || status;
+    writeJson(path.join(outDir, 'badges', owner, `${repo}.json`), {
+      schemaVersion: 1,
+      label: 'blood',
+      message: version ? `${version} · ${label}` : label,
+      color: shieldsColor[status] || 'lightgrey',
+    });
+  };
   for (const result of Object.values(compat.results)) {
     const [owner, repo] = result.repo.split('/');
-    const badge = renderBadge({ result, version: compat.blood_version ?? release.version });
+    checkedKeys.add(result.repo.toLowerCase());
+    const resultVersion = result.blood_version || compat.blood_version || release.version;
+    const badge = renderBadge({ result, version: resultVersion });
     writeText(path.join(outDir, 'badges', owner, `${repo}.svg`), badge);
+    writeShields(owner, repo, result.status, resultVersion);
     badgeCount += 1;
   }
+  for (const project of projects) {
+    if (!project?.repo || checkedKeys.has(project.repo.toLowerCase())) continue;
+    const [owner, repo] = project.repo.split('/');
+    const pendingResult = { repo: project.repo, status: 'pending' };
+    writeText(path.join(outDir, 'badges', owner, `${repo}.svg`), renderBadge({ result: pendingResult, version: release.version }));
+    writeShields(owner, repo, 'pending', release.version);
+    badgeCount += 1;
+  }
+  const xmlEsc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const feedItems = Object.values(compat.results)
+    .sort((a, b) => (b.checked_at ? Date.parse(b.checked_at) || 0 : 0) - (a.checked_at ? Date.parse(a.checked_at) || 0 : 0))
+    .slice(0, 50);
+  const feedUpdated = compat.updated_at || release.published_at || new Date().toISOString();
+  const atomFeed = [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom">',
+    `  <id>${SITE_URL}/feed.xml</id>`,
+    '  <title>Awesome Blood · Compatibility Verdicts</title>',
+    `  <updated>${xmlEsc(feedUpdated)}</updated>`,
+    `  <link href="${SITE_URL}/feed.xml" rel="self"/>`,
+    `  <link href="${SITE_URL}/"/>`,
+    ...feedItems.flatMap((r) => [
+      '  <entry>',
+      `    <id>${SITE_URL}/#${xmlEsc(r.repo)}@${xmlEsc(r.blood_version)}@${xmlEsc(r.checked_at)}</id>`,
+      `    <title>${xmlEsc(`${r.repo}: ${r.status} on Blood ${r.blood_version}`)}</title>`,
+      `    <link href="${SITE_URL}/#${xmlEsc(r.repo)}"/>`,
+      `    <updated>${xmlEsc(r.checked_at || feedUpdated)}</updated>`,
+      `    <summary>${xmlEsc(r.summary || r.status)}</summary>`,
+      '  </entry>',
+    ]),
+    '</feed>',
+    '',
+  ].join('\n');
+  writeText(path.join(outDir, 'feed.xml'), atomFeed);
   writeText(path.join(outDir, 'llms.txt'), renderLlmsTxt({ projects, compat, release }));
   writeText(path.join(outDir, 'llms-full.txt'), renderLlmsFullTxt({ projects, compat, release }));
   writeText(path.join(outDir, 'index.md'), renderSiteMarkdown({ projects, compat, release }));

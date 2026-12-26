@@ -1,0 +1,19 @@
+name: Exclude repository
+description: Request removal from Awesome Blood discovery, matrix checks, and the report.
+title: 'Exclude: owner/repo'
+labels: [exclusion]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository (owner/repo)
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: input
+    id: reason
+    attributes:
+      label: Short reason (one line for data/ignored.json)
+      placeholder: Not a Blood project / owner requested exclusion.
+    validations:
+      required: true

@@ -167,9 +167,7 @@ export function prerenderHtml(html, { projects = [], compat = {}, release = {} }
   if (release.tag || release.version) releaseParts.push(`Target release Blood ${release.tag || `v${release.version}`} · published ${shortDate(release.published_at)}`);
   if (compat.updated_at) releaseParts.push(`matrix updated ${shortDate(compat.updated_at)}`);
   const updated = stale > 0
-    ? projects.length
-      ? `of ${projects.length} curated · ${stale} awaiting re-check`
-      : `+${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`
+    ? `${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`
     : projects.length
       ? `of ${projects.length} curated projects`
       : compat.updated_at

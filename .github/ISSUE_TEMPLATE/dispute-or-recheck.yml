@@ -1,0 +1,24 @@
+name: Dispute or re-check verdict
+description: Report a wrong verdict, compiler regression, or request a re-check for a Blood repository.
+title: 'Re-check or dispute: owner/repo'
+labels: [triage]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository (owner/repo)
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: input
+    id: run_url
+    attributes:
+      label: Workflow run URL (from the report)
+      placeholder: https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/...
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened vs. what you expected
+      description: Mention any native dependencies missing on ubuntu-latest or compiler regression notes.
+    validations:
+      required: true

@@ -74,16 +74,17 @@
     return state.compat.blood_version || state.release?.version || '';
   }
 
-  function badgeMarkdown(repo, version) {
+  function badgeMarkdown(repo, version, status = 'pass') {
     const [owner, name] = repo.split('/');
     const svg = `${SITE}/badges/${encodeURIComponent(owner)}/${encodeURIComponent(name)}.svg`;
-    return `[![Verified on Blood ${version}](${svg})](${SITE}/#${repo})`;
+    const alt = status === 'pass' ? `Verified on Blood ${version}` : `Blood ${version}: ${status}`;
+    return `[![${alt}](${svg})](${SITE}/#${repo})`;
   }
 
-  function setSnippet(repo, version) {
+  function setSnippet(repo, version, status = 'pass') {
     const code = $('badge-snippet');
     if (!code) return;
-    code.textContent = repo ? badgeMarkdown(repo, version) : `[![Verified on Blood](${SITE}/badges/OWNER/REPO.svg)](${SITE}/#OWNER/REPO)`;
+    code.textContent = repo ? badgeMarkdown(repo, version, status) : `[![Verified on Blood](${SITE}/badges/OWNER/REPO.svg)](${SITE}/#OWNER/REPO)`;
   }
 
   function flashCopy(button) {
@@ -197,7 +198,7 @@
     set('stat-skip-sub', `no manifest ${counts.skip} · infra ${counts['infra-error']}`);
     const curated = state.projects.length;
     if (stale > 0) {
-      set('stat-updated', curated ? `of ${curated} curated · ${stale} awaiting re-check` : `+${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`);
+      set('stat-updated', `${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`);
     } else if (curated) {
       set('stat-updated', `of ${curated} curated projects`);
     } else {
@@ -367,6 +368,16 @@
     annotationField(dl, 'Subdir', result.subdir ? `/${result.subdir}` : '-');
     annotationField(dl, 'Checked', shortDate(result.checked_at));
     annotationField(dl, 'Blood', result.blood_version || '-');
+    if (result.exit_code !== null && result.exit_code !== undefined) {
+      annotationField(dl, 'Exit', String(result.exit_code));
+    }
+    if (typeof result.head_sha === 'string' && /^[0-9a-f]{7,40}$/i.test(result.head_sha)) {
+      const commitLink = el('a', '', result.head_sha.slice(0, 7));
+      commitLink.href = `https://github.com/${result.repo}/commit/${result.head_sha}`;
+      commitLink.rel = 'noopener';
+      commitLink.target = '_blank';
+      annotationField(dl, 'Commit', commitLink);
+    }
     const evidence = el('a');
     const run = typeof result.run_url === 'string' ? safeHref(result.run_url) : null;
     evidence.rel = 'noopener';
@@ -391,17 +402,39 @@
       inner.appendChild(el('p', 'annotation__note', `${summary}. Previous verdict kept if one existed.`));
     }
 
+    const badgeVersion = result.blood_version || version;
     const badge = el('div', 'annotation__badge');
     badge.appendChild(el('span', 'annotation__badge-label', 'Badge'));
+    const [badgeOwner, badgeName] = result.repo.split('/');
+    const badgeImg = document.createElement('img');
+    badgeImg.className = 'annotation__badge-preview';
+    badgeImg.src = `badges/${encodeURIComponent(badgeOwner)}/${encodeURIComponent(badgeName)}.svg`;
+    badgeImg.alt = `${result.repo} ${result.status} on Blood ${badgeVersion}`;
+    badgeImg.loading = 'lazy';
+    badge.appendChild(badgeImg);
     const copy = el('button', 'icon-btn js-only', 'Copy badge');
     copy.type = 'button';
     copy.setAttribute('aria-label', `Copy badge for ${result.repo}`);
     copy.addEventListener('click', () => {
-      setSnippet(result.repo, version);
-      copyText(badgeMarkdown(result.repo, version), copy, 'Copy badge');
+      setSnippet(result.repo, badgeVersion, result.status);
+      copyText(badgeMarkdown(result.repo, badgeVersion, result.status), copy, 'Copy badge');
     });
     badge.appendChild(copy);
     inner.appendChild(badge);
+
+    const actions = el('p', 'annotation__actions');
+    const issueParams = new URLSearchParams({
+      template: 'dispute-or-recheck.yml',
+      title: `Re-check or dispute: ${result.repo}`,
+      repo: result.repo,
+      ...(run ? { run_url: run } : {}),
+    });
+    const reportLink = el('a', '', 'Report wrong result ↗');
+    reportLink.href = `https://github.com/AkashPriyadarshii/awesome-blood/issues/new?${issueParams.toString()}`;
+    reportLink.rel = 'noopener';
+    reportLink.target = '_blank';
+    actions.appendChild(reportLink);
+    inner.appendChild(actions);
 
     panel.replaceChildren(inner);
   }
@@ -432,6 +465,8 @@
       if (button) button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     syncAnnotation({ animate });
+    const selected = sortedResults().find((item) => item.repo === repo);
+    if (selected) setSnippet(selected.repo, selected.blood_version || currentVersion(), selected.status);
     if (updateHash) {
       try {
         window.history.replaceState(null, '', `#${repo}`);
@@ -456,6 +491,7 @@
       count.textContent = '';
       state.selected = null;
       syncAnnotation({ reason: 'empty' });
+      renderPending();
       return;
     }
     empty.hidden = true;
@@ -483,6 +519,7 @@
       count.textContent = `Showing 0 of ${results.length} verdicts`;
       state.selected = null;
       syncAnnotation({ reason: 'none' });
+      renderPending();
       return;
     }
     if (!state.selected || !visible.some((item) => item.repo === state.selected)) state.selected = visible[0].repo;
@@ -498,14 +535,25 @@
     const scope = stale > 0 ? `${checked} verdicts tracked · ${current.length} on Blood ${version}` : `${checked} verdict${checked === 1 ? '' : 's'} on Blood ${version}`;
     count.textContent = visible.length === checked ? scope : `Showing ${visible.length} of ${checked} verdicts`;
     syncAnnotation();
+    renderPending();
   }
 
   function renderPending() {
     const wrap = $('pending-wrap');
     const list = $('pending-list');
     const done = new Set(Object.keys(state.compat.results || {}).map((key) => key.toLowerCase()));
+    const q = state.query.trim().toLowerCase();
     const pending = state.projects
       .filter((project) => project && typeof project.repo === 'string' && SAFE_REPO.test(project.repo) && !done.has(project.repo.toLowerCase()))
+      .filter((project) => {
+        if (state.filter !== 'all') return false;
+        if (state.category !== 'all' && project.category !== state.category) return false;
+        if (q) {
+          const hay = `${project.name || ''} ${project.repo} ${project.description || ''} ${project.category || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
       .sort((a, b) => String(a.name).localeCompare(String(b.name)));
     if (pending.length === 0) {
       wrap.hidden = true;
@@ -565,8 +613,6 @@
     selectResult(raw, { animate: true });
     const button = target.querySelector('.result__select');
     if (button) button.focus({ preventScroll: true });
-    const version = currentVersion();
-    if (SAFE_REPO.test(raw)) setSnippet(raw, version);
     target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 

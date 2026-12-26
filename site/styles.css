@@ -2134,3 +2134,42 @@ svg.stamp {
     display: none;
   }
 }
+
+/* v0.3.0 UX & live-audit polish */
+.brand__name {
+  white-space: nowrap;
+}
+
+.lede code,
+.faq-item code,
+.annotation__gloss code {
+  white-space: nowrap;
+}
+
+.annotation__badge {
+  flex-wrap: wrap;
+}
+
+.annotation__badge-preview {
+  height: 20px;
+  width: auto;
+  vertical-align: middle;
+}
+
+.annotation__actions {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+}
+
+.annotation__actions a {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+}
