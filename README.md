@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**83 of 67 checked on Blood `0.0.19`** · ✅ 52 pass · ❌ 7 fail · ⏭️ 2 skip · ⚠️ 22 infra-error
+**83 of 83 checked on Blood `0.0.19`** · ✅ 52 pass · ❌ 7 fail · ⏭️ 2 skip · ⚠️ 22 infra-error
 
 Last checked 2026-12-25. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -139,11 +139,11 @@ _Projects found by discovery that are not in the curated catalog yet._
 
 </details>
 
-**Contents:** [Apps](#apps-41) (41) · [Libraries](#libraries-15) (15) · [Tooling](#tooling-5) (5) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-44) (44) · [Libraries](#libraries-21) (21) · [Tooling](#tooling-12) (12) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (41)
+### Apps (44)
 
 _Programs people run._
 
@@ -156,6 +156,7 @@ _Programs people run._
 | [blood-jmeter](https://github.com/QAInsights/blood-jmeter-poc) | A proof-of-concept load-test runner that takes Apache JMeter .jmx plans and writes .jtl results. | ✅ pass |
 | [Bloodcraft](https://github.com/nearbycoder/bloodcraft) | A sandbox of blocks written in Blood with survival and creative modes, multiplayer, live-loaded plugins and AI companions. | ✅ pass |
 | [Bloodground](https://github.com/praveenperera/bloodground) | Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer. | ✅ pass |
+| [Bloodmark](https://github.com/Ness-alt/bloodmark) | Local-only Obsidian-style Markdown editor with wikilinks, backlinks, search and two switchable themes, built on Blood's ui and md packages. | ⏳ pending |
 | [Bloodsweeper](https://github.com/luiscleto/bloodsweeper) | Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included. | ✅ pass |
 | [Blotion](https://github.com/OxFrancesco/blotion) | An unofficial, early port of Remotion's core idea: make videos with code, with no browser or GPU. | ❌ fail |
 | [Bonk](https://github.com/OneNoted/blood-bonk) | A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply. | ❌ fail |
@@ -173,6 +174,7 @@ _Programs people run._
 | [Kestrel](https://github.com/OneNoted/blood-kestrel) | Tools for assembling, linking and testing small RISC-V firmware images. | ⚠️ infra-error |
 | [Lantern](https://github.com/OneNoted/blood-lantern) | A local full-text search engine for source trees, manuals and archives, with saved indexes. | ⚠️ infra-error |
 | [Lode](https://github.com/OneNoted/blood-lode) | An offline reader for Git history and object files. | ⚠️ infra-error |
+| [Mark of Blood](https://github.com/blood-grimoire/mark-of-blood) | A Stdio-only provenance stamper written in Blood that adds an FNV-1a checksum mark naming its handler to a document and verifies it later. | ⏳ pending |
 | [Marrow](https://github.com/MarrowMC/marrow) | A standalone Minecraft mod loader written in Blood, with fast startup, live reload and built-in headless testing. | ❌ fail |
 | [mrkdwn](https://github.com/Mvrxel/bloody-mrkdwn) | A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example. | ✅ pass |
 | [muninn-vault-lint](https://github.com/raythurman2386/muninn-vault-lint) | Read-only Markdown vault linter in pure Blood: broken wikilinks, missing heading and block fragments, duplicate titles, JSON reports and Muninn-compatible --list-links. | ✅ pass |
@@ -184,6 +186,7 @@ _Programs people run._
 | [Rebound](https://github.com/kkondaurov/rebound) | A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side. | ✅ pass |
 | [Ridgeline](https://github.com/OneNoted/blood-ridgeline) | A terrain workbench for elevation grids, with catchments, contours, routes and lines of sight. | ✅ pass |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | A parametric solid modeler for parts, assemblies and technical drawings, with STL export. | ✅ pass |
+| [Scent of Blood](https://github.com/blood-grimoire/scent-of-blood) | A Stdio-only secret scanner written in Blood that reports secret-shaped patterns by line, column and kind without echoing the matched text. | ⏳ pending |
 | [senn-waybar](https://github.com/binoverfl0w/senn-waybar) | An unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup. | ✅ pass |
 | [sennctl](https://github.com/binoverfl0w/sennctl) | An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices. | ✅ pass |
 | [Shuttle](https://github.com/OneNoted/blood-shuttle) | A grammar toolkit that generates standalone Blood parsers and helps debug LR conflicts. | ✅ pass |
@@ -191,7 +194,7 @@ _Programs people run._
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (15)
+### Libraries (21)
 
 _Code you add to a Blood project._
 
@@ -199,27 +202,40 @@ _Code you add to a Blood project._
 |---|---|---|
 | [Bento for Blood](https://github.com/bentonow/bento-blood) | An experimental SDK for the Bento email API: send mail, manage subscribers and track events. | ✅ pass |
 | [bgpu](https://github.com/Joseluk/bgpu) | An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet. | ✅ pass |
+| [blood-contrib](https://github.com/yuseferi/blood-contrib) | Community packages for Blood in one repository that takes pull requests. | ⏳ pending |
 | [blood-kernels](https://github.com/atbender/blood-kernels) | Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API. | ✅ pass |
 | [blood-metal](https://github.com/0xZKnw/blood-metal) | Typed Apple Metal compute bindings, with precompiled kernels and benchmarks. | ✅ pass |
 | [Bloodgraph](https://github.com/oieduardorabelo/bloodgraph) | Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph. | ⚠️ infra-error |
 | [BloodRDP](https://github.com/orkuhh/bloodrdp) | An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited. | ⚠️ infra-error |
+| [blu](https://github.com/cortesi/blu) | An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine. | ⏳ pending |
+| [bsoup](https://github.com/dallas-ng/bsoup) | A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken. | ⏳ pending |
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
+| [html-sanitizer.blood](https://github.com/distortriver/html-sanitizer.blood) | Cleans untrusted HTML against an allowlist to prevent XSS. | ⏳ pending |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
+| [libphonenumber.blood](https://github.com/distortriver/libphonenumber.blood) | A port of Google's libphonenumber that parses, validates and formats phone numbers of every country. | ⏳ pending |
 | [PostShiba for Blood](https://github.com/postshiba/postshiba-blood) | An experimental client for the PostShiba email API, with stubs for testing sends offline. | ✅ pass |
 | [Strata](https://github.com/OneNoted/blood-strata) | A power-cut tolerant NOR flash journal for sensor readings, with a small file store. | ⚠️ infra-error |
+| [telegram-bot.blood](https://github.com/distortriver/telegram-bot.blood) | A Telegram Bot API library with every method and type, long polling, webhooks and file uploads. | ⏳ pending |
 | [temporal-blood](https://github.com/jmeyers35/temporal-blood) | An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC. | ✅ pass |
 | [type-o](https://github.com/oorestisime/type-o) | An AI SDK for Blood that aims to be compatible with every type. | ✅ pass |
 | [uap-blood](https://github.com/Siemko/uap-blood) | Browser, operating system and device detection from user agent strings, ported from uap-go. | ✅ pass |
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (5)
+### Tooling (12)
 
 _Compilers, editors, harnesses, and infrastructure._
 
 | Project | Description | Status |
 |---|---|---|
+| [Blood Grimoire](https://github.com/blood-grimoire/grimoire) | An MCP server and registry book of small capability-jailed Blood programs (spells) that agents can list, inspect and run inside declared limits. | ⏳ pending |
+| [blood-actionlint](https://github.com/yuseferi/blood-actionlint) | Checks GitHub Actions workflow files, with actionlint's messages. | ⏳ pending |
 | [blood-flake](https://github.com/itsethandev/blood-flake) | A Nix flake for the Blood compiler and standard library on x86-64 Linux. | ⏭️ skip |
+| [blood-hadolint](https://github.com/yuseferi/blood-hadolint) | Finds common mistakes in Dockerfiles, using hadolint's rule codes. | ⏳ pending |
+| [blood-load](https://github.com/yuseferi/blood-load) | Load-tests an HTTP server and reports requests per second, latency percentiles and errors. | ⏳ pending |
+| [blood-lychee](https://github.com/yuseferi/blood-lychee) | Finds broken links between files and headings in Markdown, without using the network. | ⏳ pending |
+| [blood-repocheck](https://github.com/yuseferi/blood-repocheck) | Checks workflows, Dockerfiles and Markdown links of a repository in one run. | ⏳ pending |
+| [blood-watchexec](https://github.com/yuseferi/blood-watchexec) | Runs a command again whenever files change, and restarts servers. | ⏳ pending |
 | [BloodC](https://github.com/0xZKnw/bloodc) | An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French. | ❌ fail |
 | [ERipGrep](https://github.com/RoiSoleil/eripgrep) | Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep. | ⏭️ skip |
 | [Sanguine](https://github.com/slb350/sanguine) | A fast, extensible coding agent harness written natively in Blood. | ✅ pass |

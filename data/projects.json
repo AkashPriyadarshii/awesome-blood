@@ -44,6 +44,18 @@
       "description": "Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
     },
     {
+      "repo": "Ness-alt/bloodmark",
+      "name": "Bloodmark",
+      "category": "Apps",
+      "description": "Local-only Obsidian-style Markdown editor with wikilinks, backlinks, search and two switchable themes, built on Blood's ui and md packages.",
+      "tags": [
+        "editor",
+        "markdown",
+        "ui",
+        "macos"
+      ]
+    },
+    {
       "repo": "luiscleto/bloodsweeper",
       "name": "Bloodsweeper",
       "category": "Apps",
@@ -146,6 +158,16 @@
       "description": "An offline reader for Git history and object files."
     },
     {
+      "repo": "blood-grimoire/mark-of-blood",
+      "name": "Mark of Blood",
+      "category": "Apps",
+      "description": "A Stdio-only provenance stamper written in Blood that adds an FNV-1a checksum mark naming its handler to a document and verifies it later.",
+      "tags": [
+        "cli",
+        "provenance"
+      ]
+    },
+    {
       "repo": "MarrowMC/marrow",
       "name": "Marrow",
       "category": "Apps",
@@ -212,6 +234,17 @@
       "description": "A parametric solid modeler for parts, assemblies and technical drawings, with STL export."
     },
     {
+      "repo": "blood-grimoire/scent-of-blood",
+      "name": "Scent of Blood",
+      "category": "Apps",
+      "description": "A Stdio-only secret scanner written in Blood that reports secret-shaped patterns by line, column and kind without echoing the matched text.",
+      "tags": [
+        "cli",
+        "security",
+        "scanner"
+      ]
+    },
+    {
       "repo": "binoverfl0w/senn-waybar",
       "name": "senn-waybar",
       "category": "Apps",
@@ -260,6 +293,12 @@
       "description": "An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet."
     },
     {
+      "repo": "yuseferi/blood-contrib",
+      "name": "blood-contrib",
+      "category": "Libraries",
+      "description": "Community packages for Blood in one repository that takes pull requests."
+    },
+    {
       "repo": "atbender/blood-kernels",
       "name": "blood-kernels",
       "category": "Libraries",
@@ -284,16 +323,40 @@
       "description": "An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited."
     },
     {
+      "repo": "cortesi/blu",
+      "name": "blu",
+      "category": "Libraries",
+      "description": "An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine."
+    },
+    {
+      "repo": "dallas-ng/bsoup",
+      "name": "bsoup",
+      "category": "Libraries",
+      "description": "A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken."
+    },
+    {
       "repo": "Den1zzDev/gdblood",
       "name": "gdblood",
       "category": "Libraries",
       "description": "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
     },
     {
+      "repo": "distortriver/html-sanitizer.blood",
+      "name": "html-sanitizer.blood",
+      "category": "Libraries",
+      "description": "Cleans untrusted HTML against an allowlist to prevent XSS."
+    },
+    {
       "repo": "infinitytmbots/humanize.blood",
       "name": "humanize.blood",
       "category": "Libraries",
       "description": "Formats numbers, byte sizes, durations and times as readable text for Blood programs."
+    },
+    {
+      "repo": "distortriver/libphonenumber.blood",
+      "name": "libphonenumber.blood",
+      "category": "Libraries",
+      "description": "A port of Google's libphonenumber that parses, validates and formats phone numbers of every country."
     },
     {
       "repo": "postshiba/postshiba-blood",
@@ -306,6 +369,12 @@
       "name": "Strata",
       "category": "Libraries",
       "description": "A power-cut tolerant NOR flash journal for sensor readings, with a small file store."
+    },
+    {
+      "repo": "distortriver/telegram-bot.blood",
+      "name": "telegram-bot.blood",
+      "category": "Libraries",
+      "description": "A Telegram Bot API library with every method and type, long polling, webhooks and file uploads."
     },
     {
       "repo": "jmeyers35/temporal-blood",
@@ -338,10 +407,57 @@
       "description": "Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests."
     },
     {
+      "repo": "blood-grimoire/grimoire",
+      "name": "Blood Grimoire",
+      "category": "Tooling",
+      "description": "An MCP server and registry book of small capability-jailed Blood programs (spells) that agents can list, inspect and run inside declared limits.",
+      "tags": [
+        "mcp",
+        "registry",
+        "agents"
+      ]
+    },
+    {
+      "repo": "yuseferi/blood-actionlint",
+      "name": "blood-actionlint",
+      "category": "Tooling",
+      "description": "Checks GitHub Actions workflow files, with actionlint's messages."
+    },
+    {
       "repo": "itsethandev/blood-flake",
       "name": "blood-flake",
       "category": "Tooling",
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
+    },
+    {
+      "repo": "yuseferi/blood-hadolint",
+      "name": "blood-hadolint",
+      "category": "Tooling",
+      "description": "Finds common mistakes in Dockerfiles, using hadolint's rule codes."
+    },
+    {
+      "repo": "yuseferi/blood-load",
+      "name": "blood-load",
+      "category": "Tooling",
+      "description": "Load-tests an HTTP server and reports requests per second, latency percentiles and errors."
+    },
+    {
+      "repo": "yuseferi/blood-lychee",
+      "name": "blood-lychee",
+      "category": "Tooling",
+      "description": "Finds broken links between files and headings in Markdown, without using the network."
+    },
+    {
+      "repo": "yuseferi/blood-repocheck",
+      "name": "blood-repocheck",
+      "category": "Tooling",
+      "description": "Checks workflows, Dockerfiles and Markdown links of a repository in one run."
+    },
+    {
+      "repo": "yuseferi/blood-watchexec",
+      "name": "blood-watchexec",
+      "category": "Tooling",
+      "description": "Runs a command again whenever files change, and restarts servers."
     },
     {
       "repo": "0xZKnw/bloodc",
