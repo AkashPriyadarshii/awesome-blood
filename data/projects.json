@@ -86,6 +86,12 @@
       "description": "A single-player sailing and trading game set in a deterministic island world, playable offline in the browser."
     },
     {
+      "repo": "aoprisan/ccsync",
+      "name": "ccsync",
+      "category": "Apps",
+      "description": "Sync and back up Claude Code state across machines, with git sync, encrypted archives, profiles and a TUI."
+    },
+    {
       "repo": "OneNoted/blood-daybook",
       "name": "Daybook",
       "category": "Apps",
