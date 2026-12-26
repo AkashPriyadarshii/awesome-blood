@@ -2131,7 +2131,10 @@ svg.stamp {
   }
 
   .filter .dot {
-    display: none;
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
   }
 }
 
@@ -2227,6 +2230,69 @@ svg.stamp {
 
 .seo-dl dd {
   margin: 0;
+}
+
+/* Whole-site a11y & mobile touch-target polish */
+.topbar,
+.topnav a {
+  white-space: nowrap;
+}
+
+.filter {
+  min-height: 40px;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topnav {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .topnav a,
+  .filter,
+  .copy,
+  .icon-btn,
+  .button,
+  .hero__hubs a,
+  .annotation__actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .annotation__actions a {
+    padding: 0 4px;
+  }
+
+  .hero__hubs a {
+    padding: 0 3px;
+  }
+
+  .seo-dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .seo-dl dd {
+    margin-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 .hero__actions {

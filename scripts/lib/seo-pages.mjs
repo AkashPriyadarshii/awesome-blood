@@ -173,8 +173,8 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     const bodyHtml = [
       `<h1>${escapeHtml(meta.heading)} <em>(${items.length})</em></h1>`,
       `<p class="lede">Awesome Blood Verified tracks <strong>${items.length}</strong> curated ${escapeHtml(category.toLowerCase())} (${catCounts.pass} pass, ${catCounts.fail} fail, ${items.length - checkedResults.length} pending). ${escapeHtml(meta.blurb)} Updated ${escapeHtml(latestMod)}. Pass means <code>blood check</code> exited 0 on Linux x86_64 — not a runtime or security audit.</p>`,
-      '<div style="overflow-x:auto;margin-top:var(--s6);">',
-      '<table class="seo-table"><thead><tr><th>Project</th><th>Description</th><th>Verdict</th><th>Blood</th><th>Checked</th></tr></thead>',
+      '<div tabindex="0" role="region" aria-label="' + escapeHtml(meta.heading) + ' table" style="overflow-x:auto;margin-top:var(--s6);">',
+      '<table class="seo-table"><thead><tr><th scope="col">Project</th><th scope="col">Description</th><th scope="col">Verdict</th><th scope="col">Blood</th><th scope="col">Checked</th></tr></thead>',
       `<tbody>${rows.join('\n')}</tbody></table></div>`,
     ].join('\n');
     const html = pageShell({
@@ -210,7 +210,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       return `<tr><td><a href="${escapeHtml(link)}">${escapeHtml(r.repo)}</a>${r.subdir ? `<br><small>/${escapeHtml(r.subdir)}</small>` : ''}</td><td>${verdictPill(r.status)}</td><td>${shortDate(r.checked_at)}</td><td>${escapeHtml(r.summary || '')}</td></tr>`;
     });
     const failures = list.filter((r) => r.status === 'fail' && r.error_head).slice(0, 12);
-    const failBlocks = failures.map((r) => `<article class="faq-item"><h3>${escapeHtml(r.repo)}</h3><pre style="overflow-x:auto;">${escapeHtml(stripBidi(r.error_head))}</pre></article>`);
+    const failBlocks = failures.map((r) => `<article class="faq-item"><h3>${escapeHtml(r.repo)}</h3><pre tabindex="0" role="region" aria-label="Compiler diagnostics for ${escapeHtml(r.repo)}">${escapeHtml(stripBidi(r.error_head))}</pre></article>`);
     const title = `Blood v${ver} Compatibility Report — ${c.pass}/${c.total} Pass (${passRate}%)`;
     const description = trimWord(`CI blood check compatibility results for Blood v${ver}: ${c.pass} pass, ${c.fail} fail, ${c.skip} skip, ${c['infra-error']} infra-error across ${c.total} public repositories.`);
     const bodyHtml = [
@@ -218,8 +218,8 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       `<h1>Blood <em>v${escapeHtml(ver)}</em> compatibility report</h1>`,
       `<p class="lede">Awesome Blood Verified checked <strong>${c.total}</strong> repositories on Blood <code>v${escapeHtml(ver)}</code> (Linux x86_64): <strong>${c.pass}</strong> passed (<strong>${passRate}%</strong>), <strong>${c.fail}</strong> failed, <strong>${c.skip}</strong> skipped (no <code>package.blood</code>), and <strong>${c['infra-error']}</strong> hit infra-error. Updated ${escapeHtml(verMod)}.</p>`,
       `<p>Other releases: ${versions.map((v) => (v === ver ? `<strong>v${escapeHtml(v)}</strong>` : `<a href="/releases/v${escapeHtml(v)}">v${escapeHtml(v)}</a>`)).join(' · ')}</p>`,
-      '<div style="overflow-x:auto;margin-top:var(--s6);">',
-      '<table class="seo-table"><thead><tr><th>Repository</th><th>Verdict</th><th>Checked</th><th>Summary</th></tr></thead>',
+      '<div tabindex="0" role="region" aria-label="Release ' + escapeHtml(ver) + ' verdicts table" style="overflow-x:auto;margin-top:var(--s6);">',
+      '<table class="seo-table"><thead><tr><th scope="col">Repository</th><th scope="col">Verdict</th><th scope="col">Checked</th><th scope="col">Summary</th></tr></thead>',
       `<tbody>${rows.join('\n')}</tbody></table></div>`,
       failures.length > 0 ? `<section style="margin-top:var(--s8);"><h2>Sample compiler diagnostics (v${escapeHtml(ver)})</h2><div class="faq-list">${failBlocks.join('\n')}</div></section>` : '',
     ].join('\n');
@@ -272,7 +272,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       runHref ? `<dt>CI Evidence</dt><dd><a href="${escapeHtml(runHref)}" rel="noopener">GitHub Actions workflow run ↗</a></dd>` : '',
       '</dl>',
       r.error_head
-        ? `<section style="margin-top:var(--s6);"><h2>${r.status === 'fail' ? 'Captured compiler output' : 'Captured runner output'}</h2><pre style="overflow-x:auto;">${escapeHtml(stripBidi(r.error_head))}</pre>${r.status === 'fail' || r.status === 'infra-error' ? '<p>Need help fixing a compile break or stale <code>package.lock</code>? Read the <a href="/check-blood-compatibility">Blood compatibility guide</a>.</p>' : ''}</section>`
+        ? `<section style="margin-top:var(--s6);"><h2>${r.status === 'fail' ? 'Captured compiler output' : 'Captured runner output'}</h2><pre tabindex="0" role="region" aria-label="Captured output for ${escapeHtml(r.repo)}">${escapeHtml(stripBidi(r.error_head))}</pre>${r.status === 'fail' || r.status === 'infra-error' ? '<p>Need help fixing a compile break or stale <code>package.lock</code>? Read the <a href="/check-blood-compatibility">Blood compatibility guide</a>.</p>' : ''}</section>`
         : '',
       '<section style="margin-top:var(--s6);"><h2>Embed badge</h2>',
       `<p><img src="/badges/${escapeHtml(encodedPath)}.svg" alt="${escapeHtml(badgeAlt)}" height="20"></p>`,
@@ -324,8 +324,8 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       '<p class="eyebrow"><a href="/">← Register</a> · Comparison</p>',
       '<h1>Blood catalogs &amp; registries <em>compared</em></h1>',
       `<p class="lede">Awesome Blood Verified is a community CI verification matrix for the Blood programming language (not affiliated with Anomaly). The table below compares active Blood catalogs and registries side by side using observed public facts as of ${escapeHtml(latestMod)}.</p>`,
-      '<div style="overflow-x:auto;margin-top:var(--s6);">',
-      '<table class="seo-table"><thead><tr><th>Project</th><th>Location</th><th>Verification</th><th>Failure Output</th><th>Badges / Extras</th><th>License</th><th>Cadence</th></tr></thead>',
+      '<div tabindex="0" role="region" aria-label="Blood catalogs and registries comparison" style="overflow-x:auto;margin-top:var(--s6);">',
+      '<table class="seo-table"><thead><tr><th scope="col">Project</th><th scope="col">Location</th><th scope="col">Verification</th><th scope="col">Failure Output</th><th scope="col">Badges / Extras</th><th scope="col">License</th><th scope="col">Cadence</th></tr></thead>',
       `<tbody>${compareRows}</tbody></table></div>`,
       '<section style="margin-top:var(--s8);"><h2>When to pick each</h2>',
       '<dl class="seo-dl">',
@@ -357,7 +357,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       '<section style="margin-top:var(--s6);"><h2>2. Tell a stale lockfile from a real compile break</h2>',
       '<p>Pre-alpha Blood releases frequently bump checkout pins and lockfile formats. If CI logs report <code>exceeds its package.blood edge</code> or ask you to run <code>blood pkg update</code>, update your lockfile locally and re-run <code>blood check</code> before assuming source code is broken.</p></section>',
       '<section style="margin-top:var(--s6);"><h2>3. Reproduce the exact CI check locally</h2>',
-      '<pre style="overflow-x:auto;">BLOOD_TOOLCHAIN=' + escapeHtml(release.version) + ' BLOOD_TOOLCHAIN_AUTO=0 blood pkg fetch\nBLOOD_TOOLCHAIN=' + escapeHtml(release.version) + ' BLOOD_TOOLCHAIN_AUTO=0 blood check</pre>',
+      '<pre tabindex="0" role="region" aria-label="Local blood check commands">BLOOD_TOOLCHAIN=' + escapeHtml(release.version) + ' BLOOD_TOOLCHAIN_AUTO=0 blood pkg fetch\nBLOOD_TOOLCHAIN=' + escapeHtml(release.version) + ' BLOOD_TOOLCHAIN_AUTO=0 blood check</pre>',
       '<p>If it fails only on Linux x86_64 CI (for example, missing native dependencies), open an issue using the <a href="https://github.com/AkashPriyadarshii/awesome-blood/issues/new?template=dispute-or-recheck.yml" rel="noopener">dispute or re-check form ↗</a>.</p></section>',
       '<section style="margin-top:var(--s6);"><h2>4. Know what a pass does and does not prove</h2>',
       '<p>A <code>pass</code> means <code>blood check</code> exited 0 on Linux x86_64 for that single Blood release. It is not a runtime test, a security audit, or a guarantee on macOS arm64, Linux arm64, or experimental Windows x86_64 builds.</p></section>',
