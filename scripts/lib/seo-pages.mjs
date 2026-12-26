@@ -308,6 +308,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     ['hashgraph-online/awesome-blood', 'hol.org/blood-lang', 'Static blood-scanner (0–100)', 'Static report (no code exec)', 'Registry score', 'See repo', 'Daily'],
     ['neiii/awesome-blood', 'github.com/neiii/awesome-blood', 'No (curated catalog)', 'No', '28-day commit sparklines', 'CC0-1.0', 'Nightly discovery'],
     ['ExtraBinoss/awesome-blood', 'github.com/ExtraBinoss/awesome-blood', 'No (1,100+ index + Blood Watch)', 'No', 'No', 'See repo', 'Active'],
+    ['monikalnbo/awesome-blood', 'github.com/monikalnbo/awesome-blood', 'Version tags + consumes compat.json', 'Links awesome-blood verdicts', '2,042-entry index.yaml', 'See repo', 'Daily'],
     ['blood.supply/registry/', 'blood.supply/registry/', 'Package registry', 'No', 'Registry listing', 'See site', 'Active'],
   ]
     .map((cols) => `<tr>${cols.map((col, idx) => (idx === 0 ? `<td><strong>${escapeHtml(col)}</strong></td>` : `<td>${escapeHtml(col)}</td>`)).join('')}</tr>`)

@@ -68,6 +68,7 @@ Verified with the `linux-x86_64` Blood release `{{BLOOD_VERSION}}` (`{{BLOOD_TAG
 - [GitHub topic: blood-lang](https://github.com/topics/blood-lang)
 - [Live report](https://awesome-blood.pages.dev/) and [machine-readable data](https://awesome-blood.pages.dev/data/compat.json)
 - [llms.txt](https://awesome-blood.pages.dev/llms.txt) for coding agents
+- [`monikalnbo/awesome-blood`](https://github.com/monikalnbo/awesome-blood) — broad version-classified ecosystem index consuming `/data/compat.json`
 
 ## Credits
 
