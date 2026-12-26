@@ -73,6 +73,8 @@ Verified with the `linux-x86_64` Blood release `{{BLOOD_VERSION}}` (`{{BLOOD_TAG
 
 Seed catalog adapted from [`neiii/awesome-blood`](https://github.com/neiii/awesome-blood)'s `projects.json` (CC0-1.0). [Blood](https://github.com/anomalyco/blood) is built by [Anomaly](https://anoma.ly).
 
+Maintained by [Akash Priyadarshi](https://akashpriyadarshi.is-a.dev) · [GitHub](https://github.com/AkashPriyadarshii) · [LinkedIn](https://linkedin.com/in/akashpriyadarshii) · [X](https://x.com/AkashPdarshii)
+
 ## License
 
 [CC0-1.0](LICENSE): public domain dedication. Data and text are free to reuse.
