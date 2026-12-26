@@ -202,7 +202,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     const bodyHtml = [
       '<p class="eyebrow"><a href="/">← Register</a> · Release Report</p>',
       `<h1>Blood <em>v${escapeHtml(ver)}</em> compatibility report</h1>`,
-      `<p class="lede">Out of <strong>${c.total}</strong> repositories checked on Blood <code>v${escapeHtml(ver)}</code> (Linux x86_64), <strong>${c.pass}</strong> passed (<strong>${passRate}%</strong>), <strong>${c.fail}</strong> failed, <strong>${c.skip}</strong> skipped (no <code>package.blood</code>), and <strong>${c['infra-error']}</strong> hit infra-error. Updated ${escapeHtml(verMod)}.</p>`,
+      `<p class="lede">Awesome Blood Verified checked <strong>${c.total}</strong> repositories on Blood <code>v${escapeHtml(ver)}</code> (Linux x86_64): <strong>${c.pass}</strong> passed (<strong>${passRate}%</strong>), <strong>${c.fail}</strong> failed, <strong>${c.skip}</strong> skipped (no <code>package.blood</code>), and <strong>${c['infra-error']}</strong> hit infra-error. Updated ${escapeHtml(verMod)}.</p>`,
       `<p>Other releases: ${versions.map((v) => (v === ver ? `<strong>v${escapeHtml(v)}</strong>` : `<a href="/releases/v${escapeHtml(v)}">v${escapeHtml(v)}</a>`)).join(' · ')}</p>`,
       '<div style="overflow-x:auto;margin-top:var(--s6);">',
       '<table class="seo-table"><thead><tr><th>Repository</th><th>Verdict</th><th>Checked</th><th>Summary</th></tr></thead>',
@@ -248,7 +248,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     const bodyHtml = [
       `<p class="eyebrow"><a href="/">← Register</a> · <a href="/releases/v${escapeHtml(r.blood_version)}">Blood v${escapeHtml(r.blood_version)}</a></p>`,
       `<h1>Does <em>${escapeHtml(r.repo)}</em> compile on Blood ${escapeHtml(r.blood_version)}?</h1>`,
-      `<p class="lede">${verdictPill(r.status)} <strong>${escapeHtml(r.status.toUpperCase())}</strong> on Blood <code>v${escapeHtml(r.blood_version)}</code> (Linux x86_64, checked ${escapeHtml(checkedDate)}). ${escapeHtml(desc)}</p>`,
+      `<p class="lede">Awesome Blood Verified result: ${verdictPill(r.status)} <strong>${escapeHtml(r.status.toUpperCase())}</strong> for <code>${escapeHtml(r.repo)}</code> on Blood <code>v${escapeHtml(r.blood_version)}</code> (Linux x86_64, checked ${escapeHtml(checkedDate)}). ${escapeHtml(desc)}</p>`,
       '<dl class="seo-dl">',
       `<dt>Repository</dt><dd><a href="https://github.com/${escapeHtml(encodedPath)}" rel="noopener">${escapeHtml(r.repo)} ↗</a></dd>`,
       `<dt>Category</dt><dd>${project ? `<a href="/${escapeHtml(CATEGORY_COPY[project.category]?.slug || 'apps')}">${escapeHtml(project.category)}</a>` : 'Discovered (uncurated)'}</dd>`,
@@ -286,6 +286,71 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       });
     }
   }
+
+  // 4. Honest comparison page (/compare.html) — verified facts for every Blood catalog/registry
+  const compareRows = [
+    ['Awesome Blood Verified', 'awesome-blood.pages.dev', 'Yes (blood check CI, Linux x86_64)', 'Yes (verbatim error_head + run URL)', 'Yes (SVG + Shields JSON)', 'CC0-1.0', 'Daily'],
+    ['rbobillot/awesome-blood', 'github.com/rbobillot/awesome-blood', 'Yes (Docker fetch, test, use)', 'Check repo workflow', 'No', 'See repo', 'Twice daily'],
+    ['hashgraph-online/awesome-blood', 'hol.org/blood-lang', 'Static blood-scanner (0–100)', 'Static report (no code exec)', 'Registry score', 'See repo', 'Daily'],
+    ['neiii/awesome-blood', 'github.com/neiii/awesome-blood', 'No (curated catalog)', 'No', '28-day commit sparklines', 'CC0-1.0', 'Nightly discovery'],
+    ['ExtraBinoss/awesome-blood', 'github.com/ExtraBinoss/awesome-blood', 'No (1,100+ index + Blood Watch)', 'No', 'No', 'See repo', 'Active'],
+    ['blood.supply/registry/', 'blood.supply/registry/', 'Package registry', 'No', 'Registry listing', 'See site', 'Active'],
+  ]
+    .map((cols) => `<tr>${cols.map((col, idx) => (idx === 0 ? `<td><strong>${escapeHtml(col)}</strong></td>` : `<td>${escapeHtml(col)}</td>`)).join('')}</tr>`)
+    .join('\n');
+  const compareHtml = pageShell({
+    title: 'Blood Catalogs & Registries Compared (2026) — Awesome Blood Verified',
+    description: 'Factual comparison of Blood programming language catalogs, registries, and CI verification matrices: Awesome Blood Verified, rbobillot, hashgraph-online, neiii, ExtraBinoss, and blood.supply.',
+    canonicalPath: '/compare',
+    breadcrumbs: [
+      { name: 'Awesome Blood', path: '/' },
+      { name: 'Compare', path: '/compare' },
+    ],
+    bodyHtml: [
+      '<p class="eyebrow"><a href="/">← Register</a> · Comparison</p>',
+      '<h1>Blood catalogs &amp; registries <em>compared</em></h1>',
+      `<p class="lede">Awesome Blood Verified is a community CI verification matrix for the Blood programming language (not affiliated with Anomaly). The table below compares active Blood catalogs and registries side by side using observed public facts as of ${escapeHtml(latestMod)}.</p>`,
+      '<div style="overflow-x:auto;margin-top:var(--s6);">',
+      '<table class="seo-table"><thead><tr><th>Project</th><th>Location</th><th>Verification</th><th>Failure Output</th><th>Badges / Extras</th><th>License</th><th>Cadence</th></tr></thead>',
+      `<tbody>${compareRows}</tbody></table></div>`,
+      '<section style="margin-top:var(--s8);"><h2>When to pick each</h2>',
+      '<dl class="seo-dl">',
+      '<dt>Awesome Blood Verified</dt><dd>Quick daily <code>blood check</code> signal across curated and discovered repos, verbatim compiler diagnostics, embeddable SVG/Shields badges, JSON/Atom/Markdown endpoints.</dd>',
+      '<dt>rbobillot/awesome-blood</dt><dd>Docker-isolated fetch/test/use checks that go beyond typechecking.</dd>',
+      '<dt>hashgraph-online/awesome-blood</dt><dd>Static security and conformance scoring without executing untrusted repo code.</dd>',
+      '<dt>neiii / ExtraBinoss</dt><dd>Broad curated discovery indexes and commit-activity sparklines.</dd>',
+      '</dl></section>',
+    ].join('\n'),
+  });
+  writeText(path.join(outDir, 'compare.html'), compareHtml);
+  sitemapEntries.push({ path: '/compare', lastmod: latestMod, priority: '0.7' });
+
+  // 5. Problem-words guide (/check-blood-compatibility.html) — answers developer problems without jargon
+  const compatGuideHtml = pageShell({
+    title: 'Which Blood Packages Still Compile After a Release? — Awesome Blood Verified',
+    description: 'Practical guide to checking whether a Blood project compiles on the latest pre-alpha release, triaging stale package.lock pins, and separating project bugs from compiler regressions.',
+    canonicalPath: '/check-blood-compatibility',
+    breadcrumbs: [
+      { name: 'Awesome Blood', path: '/' },
+      { name: 'Compatibility guide', path: '/check-blood-compatibility' },
+    ],
+    bodyHtml: [
+      '<p class="eyebrow"><a href="/">← Register</a> · Guide</p>',
+      '<h1>Which Blood packages still compile after a <em>release</em>?</h1>',
+      `<p class="lede">Awesome Blood Verified checks public Blood repositories every day with <code>blood check</code> on the latest official Linux x86_64 release (currently <code>v${escapeHtml(release.version)}</code>) so you can tell which packages broke before adding them as dependencies.</p>`,
+      '<section style="margin-top:var(--s6);"><h2>1. Check your repo before guessing</h2>',
+      `<p>Open the <a href="/releases/v${escapeHtml(release.version)}">Blood v${escapeHtml(release.version)} compatibility report</a> or search the <a href="/">register</a> for your repository. Each checked repository has a dedicated page with its exit status, tested commit SHA, manifest subdir, and captured compiler output.</p></section>`,
+      '<section style="margin-top:var(--s6);"><h2>2. Tell a stale lockfile from a real compile break</h2>',
+      '<p>Pre-alpha Blood releases frequently bump checkout pins and lockfile formats. If CI logs report <code>exceeds its package.blood edge</code> or ask you to run <code>blood pkg update</code>, update your lockfile locally and re-run <code>blood check</code> before assuming source code is broken.</p></section>',
+      '<section style="margin-top:var(--s6);"><h2>3. Reproduce the exact CI check locally</h2>',
+      '<pre style="overflow-x:auto;">BLOOD_TOOLCHAIN=' + escapeHtml(release.version) + ' BLOOD_TOOLCHAIN_AUTO=0 blood pkg fetch\nBLOOD_TOOLCHAIN=' + escapeHtml(release.version) + ' BLOOD_TOOLCHAIN_AUTO=0 blood check</pre>',
+      '<p>If it fails only on Linux x86_64 CI (for example, missing native dependencies), open an issue using the <a href="https://github.com/AkashPriyadarshii/awesome-blood/issues/new?template=dispute-or-recheck.yml" rel="noopener">dispute or re-check form ↗</a>.</p></section>',
+      '<section style="margin-top:var(--s6);"><h2>4. Know what a pass does and does not prove</h2>',
+      '<p>A <code>pass</code> means <code>blood check</code> exited 0 on Linux x86_64 for that single Blood release. It is not a runtime test, a security audit, or a guarantee on macOS arm64, Linux arm64, or experimental Windows x86_64 builds.</p></section>',
+    ].join('\n'),
+  });
+  writeText(path.join(outDir, 'check-blood-compatibility.html'), compatGuideHtml);
+  sitemapEntries.push({ path: '/check-blood-compatibility', lastmod: latestMod, priority: '0.8' });
 
   // Keep escapeXml import referenced only if needed by callers via build-site.mjs
   void escapeXml;

@@ -5,14 +5,20 @@ import os from 'node:os';
 import path from 'node:path';
 import { buildSeoPages } from '../scripts/lib/seo-pages.mjs';
 import { renderSitemap } from '../scripts/build-site.mjs';
+import { renderLlmsFullTxt, renderLlmsTxt, renderSiteMarkdown } from '../scripts/lib/render.mjs';
+import { SITE_URL } from '../scripts/lib/common.mjs';
 import { fixtureCompat, projects, release } from './fixtures.mjs';
 
-test('buildSeoPages emits flat .html release, category, and checked project pages only', () => {
+test('buildSeoPages emits flat .html release, category, comparison, guide, and checked project pages only', () => {
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'awesome-blood-seo-'));
   try {
     const entries = buildSeoPages({ outDir, projects, compat: fixtureCompat, release });
-    // 4 categories (Apps, Libraries, Tooling, Examples) + 1 release (0.0.19) + 3 checked curated repos = 8
-    assert.equal(entries.length, 8);
+    // 4 categories + 1 release (0.0.19) + 3 checked curated repos + /compare + /check-blood-compatibility = 10
+    assert.equal(entries.length, 10);
+    assert.ok(entries.some((e) => e.path === '/compare'));
+    assert.ok(entries.some((e) => e.path === '/check-blood-compatibility'));
+    assert.ok(fs.existsSync(path.join(outDir, 'compare.html')));
+    assert.ok(fs.existsSync(path.join(outDir, 'check-blood-compatibility.html')));
     assert.ok(entries.some((e) => e.path === '/releases/v0.0.19'));
     assert.ok(entries.some((e) => e.path === '/libraries'));
     assert.ok(entries.some((e) => e.path === '/projects/acme/widget'));
@@ -23,6 +29,7 @@ test('buildSeoPages emits flat .html release, category, and checked project page
     assert.ok(fs.existsSync(path.join(outDir, 'releases', 'v0.0.19.html')));
     const projHtml = fs.readFileSync(path.join(outDir, 'projects', 'acme', 'pipe.html'), 'utf8');
     assert.ok(projHtml.includes('Does acme/pipe compile on Blood 0.0.19?'));
+    assert.ok(projHtml.includes('Awesome Blood Verified result:'));
     assert.ok(projHtml.includes('&lt;script&gt;'));
     assert.ok(projHtml.includes('href="/styles.css"'));
     assert.ok(!projHtml.includes('<script>alert'));
@@ -34,12 +41,39 @@ test('buildSeoPages emits flat .html release, category, and checked project page
     assert.doesNotThrow(() => JSON.parse(ldMatch[1]));
 
     const relHtml = fs.readFileSync(path.join(outDir, 'releases', 'v0.0.19.html'), 'utf8');
+    assert.ok(relHtml.includes('Awesome Blood Verified checked'));
     assert.ok(relHtml.includes('1/3 Pass (33.3%)'));
     assert.ok(relHtml.includes('acme/pipe'));
 
     const sitemap = renderSitemap('2026-12-26', entries);
     assert.ok(sitemap.includes('<loc>https://awesome-blood.pages.dev/releases/v0.0.19</loc>'));
     assert.ok(sitemap.includes('<loc>https://awesome-blood.pages.dev/projects/acme/widget</loc>'));
+    assert.ok(sitemap.includes('<loc>https://awesome-blood.pages.dev/compare</loc>'));
+  } finally {
+    fs.rmSync(outDir, { recursive: true, force: true });
+  }
+});
+
+test('internal URLs emitted in llms.txt, llms-full.txt, and index.md resolve to generated pages', () => {
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'awesome-blood-links-'));
+  try {
+    buildSeoPages({ outDir, projects, compat: fixtureCompat, release });
+    const docs = [
+      renderLlmsTxt({ projects, compat: fixtureCompat, release }),
+      renderLlmsFullTxt({ projects, compat: fixtureCompat, release }),
+      renderSiteMarkdown({ projects, compat: fixtureCompat, release }),
+    ].join('\n');
+    const urlRe = new RegExp(`${SITE_URL.replace(/\./g, '\\.')}/([A-Za-z0-9_./-]*)`, 'g');
+    const staticRoots = new Set(['', 'about', 'contact', 'privacy', 'agents.md', 'index.md', 'llms.txt', 'llms-full.txt', 'sitemap.xml', 'robots.txt', 'feed.xml']);
+    const checked = new Set();
+    for (const match of docs.matchAll(urlRe)) {
+      const rel = match[1].replace(/[).,;]+$/, '');
+      if (rel.startsWith('data/') || rel.startsWith('badges/') || staticRoots.has(rel)) continue;
+      checked.add(rel);
+      const htmlPath = path.join(outDir, `${rel}.html`);
+      assert.ok(fs.existsSync(htmlPath), `dead internal link in agent docs: /${rel}`);
+    }
+    assert.ok(checked.size >= 4, 'expected generated release and project links to be verified');
   } finally {
     fs.rmSync(outDir, { recursive: true, force: true });
   }
