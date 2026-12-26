@@ -14,6 +14,12 @@
       "description": "Builds, inspects and checks FAT disk images in regular files."
     },
     {
+      "repo": "beichenmc/beichenmc",
+      "name": "beichenmc",
+      "category": "Apps",
+      "description": "Minecraft Java Edition server rewritten in Blood with 27 native plugins."
+    },
+    {
       "repo": "hyein-cbio/bless",
       "name": "bless",
       "category": "Apps",
@@ -150,6 +156,12 @@
       "name": "Lantern",
       "category": "Apps",
       "description": "A local full-text search engine for source trees, manuals and archives, with saved indexes."
+    },
+    {
+      "repo": "cyriltovena/leech",
+      "name": "Leech",
+      "category": "Apps",
+      "description": "Native macOS disk explorer built with Blood and Metal for finding large files, reviewing worktrees, and clearing build caches."
     },
     {
       "repo": "OneNoted/blood-lode",
@@ -305,10 +317,22 @@
       "description": "Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API."
     },
     {
+      "repo": "0xZKnw/blood-mcp",
+      "name": "blood-mcp",
+      "category": "Libraries",
+      "description": "Native Model Context Protocol (MCP) stdio SDK for Blood with JSON-RPC parsing and response builders."
+    },
+    {
       "repo": "0xZKnw/blood-metal",
       "name": "blood-metal",
       "category": "Libraries",
       "description": "Typed Apple Metal compute bindings, with precompiled kernels and benchmarks."
+    },
+    {
+      "repo": "luisfelipeluis49/blood-pdf",
+      "name": "blood-pdf",
+      "category": "Libraries",
+      "description": "HTML and CSS to PDF converter in Blood compiled to WebAssembly without a browser."
     },
     {
       "repo": "oieduardorabelo/bloodgraph",
@@ -321,6 +345,12 @@
       "name": "BloodRDP",
       "category": "Libraries",
       "description": "An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited."
+    },
+    {
+      "repo": "devteapot/bloody",
+      "name": "bloody",
+      "category": "Libraries",
+      "description": "Game engine written in Blood with pluggable ECS, Vulkan/WebGPU rendering, and WebAssembly support."
     },
     {
       "repo": "cortesi/blu",
