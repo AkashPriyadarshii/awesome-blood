@@ -971,6 +971,8 @@ Seed catalog adapted from [`neiii/awesome-blood`](https://github.com/neiii/aweso
 
 Maintained by [Akash Priyadarshi](https://akashpriyadarshi.is-a.dev) · [GitHub](https://github.com/AkashPriyadarshii) · [LinkedIn](https://linkedin.com/in/akashpriyadarshii) · [X](https://x.com/AkashPdarshii)
 
+Support: [GitHub Sponsors](https://github.com/sponsors/AkashPriyadarshii) · [Buy Me a Coffee](https://buymeacoffee.com/AkashPriyadarshi)
+
 ## License
 
 [CC0-1.0](LICENSE): public domain dedication. Data and text are free to reuse.
