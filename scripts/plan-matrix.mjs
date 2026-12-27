@@ -23,7 +23,7 @@ function shortestManifest(paths) {
   return [...paths].sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b))[0];
 }
 
-function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEntries }) {
+function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEntries, targetVersion = '' }) {
   const hints = new Map();
   for (const item of discovered.projects ?? []) {
     const hint = shortestManifest(item.manifest_paths);
@@ -40,23 +40,29 @@ function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEn
   }
 
   const lastRealCheck = (key) => compat.results[key]?.checked_at ?? '';
+  const isStaleVersion = (key) => {
+    if (!targetVersion) return false;
+    const ver = compat.results[key]?.blood_version;
+    return Boolean(ver && ver !== targetVersion);
+  };
 
   const candidates = [];
   for (const project of projects) {
     const key = project.repo.toLowerCase();
     if (ignored.has(key)) continue;
-    candidates.push({ repo: project.repo, name: project.name, curated: 1, stars: 0, hint: hints.get(key) ?? '', last: lastRealCheck(key) });
+    candidates.push({ repo: project.repo, name: project.name, curated: 1, stars: 0, hint: hints.get(key) ?? '', last: lastRealCheck(key), stale: isStaleVersion(key) });
   }
   for (const item of discovered.projects ?? []) {
     const key = item.repo.toLowerCase();
     if (ignored.has(key) || curated.has(key)) continue;
     const hint = shortestManifest(item.manifest_paths);
     if (!hint) continue;
-    candidates.push({ repo: item.repo, name: item.name || item.repo.split('/')[1], curated: 0, stars: item.stars ?? 0, hint, last: lastRealCheck(key) });
+    candidates.push({ repo: item.repo, name: item.name || item.repo.split('/')[1], curated: 0, stars: item.stars ?? 0, hint, last: lastRealCheck(key), stale: isStaleVersion(key) });
   }
   candidates.sort(
     (a, b) =>
       Number(Boolean(a.last)) - Number(Boolean(b.last)) ||
+      Number(b.stale) - Number(a.stale) ||
       a.last.localeCompare(b.last) ||
       b.curated - a.curated ||
       b.stars - a.stars ||
@@ -97,6 +103,7 @@ function main() {
     compat: compat.results ? compat : { results: {} },
     ignored,
     maxEntries,
+    targetVersion: release.version || '',
   });
   const matrix = { include: entries };
   const outputs = {

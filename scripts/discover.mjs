@@ -198,6 +198,16 @@ async function fetchRelease() {
 }
 
 async function main() {
+  const releaseOnly = process.argv.includes('--release-only');
+  if (releaseOnly) {
+    const release = await fetchRelease();
+    const releaseFile = fromRoot('data', 'blood-release.json');
+    const previousRelease = readJson(releaseFile, null);
+    const releaseChanged = !sameRelease(previousRelease, release);
+    if (releaseChanged) writeJson(releaseFile, release);
+    console.log(`discover --release-only: ${release.tag}${releaseChanged ? ' (new)' : ' (unchanged)'}`);
+    return;
+  }
   const discoveredFile = fromRoot('data', 'discovered.json');
   const previousDiscovered = readJson(discoveredFile, null);
   const errors = [];
