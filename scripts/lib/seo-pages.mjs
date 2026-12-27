@@ -3,8 +3,9 @@
 //   - /releases/vX.Y.Z.html        -> served at /releases/vX.Y.Z
 //   - /apps.html, /libraries.html, /tooling.html, /examples.html -> served at /<slug>
 //   - /projects/<owner>/<repo>.html -> served at /projects/<owner>/<repo> (checked compat.json repos only)
+import fs from 'node:fs';
 import path from 'node:path';
-import { CATEGORIES, REPO_URL, SITE_URL, isSafeRepo, writeText } from './common.mjs';
+import { CATEGORIES, REPO_URL, SITE_URL, fromRoot, isSafeRepo, readJson, writeText } from './common.mjs';
 import { escapeHtml, escapeXml } from './render.mjs';
 
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
@@ -22,6 +23,28 @@ const trimWord = (text, max = 190) => {
   const lastSpace = sliced.lastIndexOf(' ');
   return (lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:—-]+$/, '') + '…';
 };
+
+const trimTitle = (text, max = 60) => {
+  const value = String(text ?? '').trim();
+  if (value.length <= max) return value;
+  const sliced = value.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > 24 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:—-]+$/, '') + '…';
+};
+
+function loadHistorySnapshots(historyDir) {
+  if (!historyDir || !fs.existsSync(historyDir)) return [];
+  const snapshots = [];
+  for (const name of fs.readdirSync(historyDir).filter((f) => f.endsWith('.json')).sort()) {
+    try {
+      const snap = readJson(path.join(historyDir, name));
+      if (snap && Array.isArray(snap.results)) snapshots.push(snap);
+    } catch {
+      // Ignore malformed historical snapshot files
+    }
+  }
+  return snapshots;
+}
 
 const CATEGORY_COPY = {
   Apps: { slug: 'apps', heading: 'Blood CLI & Desktop Apps', blurb: 'Programs and applications written in Blood, compile-tested in CI with blood check.' },
@@ -142,7 +165,7 @@ function tally(list) {
   return out;
 }
 
-export function buildSeoPages({ outDir, projects = [], compat = {}, release = {} }) {
+export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}, historyDir = null }) {
   const sitemapEntries = [];
   const results = Object.values(compat?.results ?? {}).filter(
     (r) => r && isSafeRepo(String(r.repo || '')) && SEMVER_RE.test(String(r.blood_version || '')),
@@ -150,6 +173,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
   const byRepo = new Map(projects.filter((p) => p?.repo && isSafeRepo(p.repo)).map((p) => [p.repo.toLowerCase(), p]));
   const resultByRepo = new Map(results.map((r) => [r.repo.toLowerCase(), r]));
   const latestMod = shortDate(compat?.updated_at ?? release?.published_at);
+  const historySnapshots = loadHistorySnapshots(historyDir);
 
   // 1. Category hub pages (/apps, /libraries, /tooling, /examples)
   for (const category of CATEGORIES) {
@@ -168,7 +192,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     });
     const checkedResults = items.map((p) => resultByRepo.get(p.repo.toLowerCase())).filter(Boolean);
     const catCounts = tally(checkedResults);
-    const title = `${meta.heading} (${items.length}) — Awesome Blood Verified`;
+    const title = trimTitle(`${meta.heading} (${items.length}) · Awesome Blood`);
     const description = trimWord(`${items.length} curated ${category.toLowerCase()} for Blood: ${catCounts.pass} pass, ${catCounts.fail} fail checked in CI (target Blood ${release.version}).`, 158);
     const bodyHtml = [
       `<h1>${escapeHtml(meta.heading)} <em>(${items.length})</em></h1>`,
@@ -192,14 +216,71 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     sitemapEntries.push({ path: `/${meta.slug}`, lastmod: latestMod, priority: '0.8' });
   }
 
-  // 2. Release compatibility report pages (/releases/vX.Y.Z)
-  const byVersion = new Map();
-  for (const r of results) {
+  // 2. Release compatibility report pages (/releases/vX.Y.Z) — backed by history snapshots + current compat.json
+  const byVersionMap = new Map();
+  const addVersionResult = (r) => {
+    if (!r || !isSafeRepo(String(r.repo || '')) || !SEMVER_RE.test(String(r.blood_version || ''))) return;
     const ver = r.blood_version;
-    if (!byVersion.has(ver)) byVersion.set(ver, []);
-    byVersion.get(ver).push(r);
+    if (!byVersionMap.has(ver)) byVersionMap.set(ver, new Map());
+    const key = r.repo.toLowerCase();
+    const prev = byVersionMap.get(ver).get(key);
+    if (!prev || String(r.checked_at || '') >= String(prev.checked_at || '')) {
+      byVersionMap.get(ver).set(key, r);
+    }
+  };
+  for (const snap of historySnapshots) {
+    for (const r of snap.results) addVersionResult(r);
   }
+  for (const r of results) addVersionResult(r);
+  const byVersion = new Map([...byVersionMap.entries()].map(([ver, map]) => [ver, [...map.values()]]));
   const versions = [...byVersion.keys()].sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+  const diffLinks = [];
+  for (let i = 0; i < versions.length - 1; i += 1) {
+    const newer = versions[i];
+    const older = versions[i + 1];
+    const oldMap = byVersionMap.get(older);
+    const newMap = byVersionMap.get(newer);
+    const broken = [];
+    const fixed = [];
+    let unchanged = 0;
+    for (const [key, rNew] of newMap.entries()) {
+      const rOld = oldMap.get(key);
+      if (!rOld) continue;
+      if (rOld.status === 'pass' && rNew.status === 'fail') broken.push({ repo: rNew.repo, error_head: rNew.error_head || '' });
+      else if (rOld.status === 'fail' && rNew.status === 'pass') fixed.push({ repo: rNew.repo });
+      else if (rOld.status === rNew.status) unchanged += 1;
+    }
+    if (broken.length === 0 && fixed.length === 0 && unchanged === 0) continue;
+    const diffPath = `/releases/diff/v${older}-to-v${newer}`;
+    const diffMod = [...newMap.values()].reduce((max, r) => (shortDate(r.checked_at) > max ? shortDate(r.checked_at) : max), latestMod);
+    const brokenRows = broken
+      .sort((a, b) => a.repo.localeCompare(b.repo))
+      .map((b) => `<tr><td><a href="/projects/${escapeHtml(encodeRepoPath(b.repo))}">${escapeHtml(b.repo)}</a></td><td>${verdictPill('pass')} → ${verdictPill('fail')}</td></tr>`);
+    const fixedRows = fixed
+      .sort((a, b) => a.repo.localeCompare(b.repo))
+      .map((f) => `<tr><td><a href="/projects/${escapeHtml(encodeRepoPath(f.repo))}">${escapeHtml(f.repo)}</a></td><td>${verdictPill('fail')} → ${verdictPill('pass')}</td></tr>`);
+    const diffHtml = pageShell({
+      title: trimTitle(`Blood v${older} → v${newer} Diff · ${broken.length} broken, ${fixed.length} fixed`),
+      description: trimWord(`Compatibility diff between Blood v${older} and v${newer}: ${broken.length} newly failing, ${fixed.length} newly passing, ${unchanged} unchanged across shared repos.`, 158),
+      canonicalPath: diffPath,
+      modifiedAt: diffMod,
+      breadcrumbs: [
+        { name: 'Awesome Blood', path: '/' },
+        { name: `Blood v${newer}`, path: `/releases/v${newer}` },
+        { name: `v${older} → v${newer}`, path: diffPath },
+      ],
+      bodyHtml: [
+        `<p class="eyebrow"><a href="/releases/v${escapeHtml(newer)}">← Blood v${escapeHtml(newer)}</a> · Release Diff</p>`,
+        `<h1>Blood v${escapeHtml(older)} → v${escapeHtml(newer)} <em>diff</em></h1>`,
+        `<p class="lede">Across repositories checked on both Blood <code>v${escapeHtml(older)}</code> and <code>v${escapeHtml(newer)}</code> (Linux x86_64): <strong>${broken.length}</strong> newly failing, <strong>${fixed.length}</strong> newly passing, and <strong>${unchanged}</strong> unchanged. Updated ${escapeHtml(diffMod)}.</p>`,
+        brokenRows.length > 0 ? `<section style="margin-top:var(--s6);"><h2>Newly failing (${broken.length})</h2><table class="seo-table"><thead><tr><th scope="col">Repository</th><th scope="col">Change</th></tr></thead><tbody>${brokenRows.join('\n')}</tbody></table></section>` : '',
+        fixedRows.length > 0 ? `<section style="margin-top:var(--s6);"><h2>Newly passing (${fixed.length})</h2><table class="seo-table"><thead><tr><th scope="col">Repository</th><th scope="col">Change</th></tr></thead><tbody>${fixedRows.join('\n')}</tbody></table></section>` : '',
+      ].join('\n'),
+    });
+    writeText(path.join(outDir, 'releases', 'diff', `v${older}-to-v${newer}.html`), diffHtml);
+    sitemapEntries.push({ path: diffPath, lastmod: diffMod, priority: '0.8' });
+    diffLinks.push({ older, newer, path: diffPath });
+  }
   for (const ver of versions) {
     const list = byVersion.get(ver).sort((a, b) => a.repo.toLowerCase().localeCompare(b.repo.toLowerCase()));
     const c = tally(list);
@@ -211,13 +292,14 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     });
     const failures = list.filter((r) => r.status === 'fail' && r.error_head).slice(0, 12);
     const failBlocks = failures.map((r) => `<article class="faq-item"><h3>${escapeHtml(r.repo)}</h3><pre tabindex="0" role="region" aria-label="Compiler diagnostics for ${escapeHtml(r.repo)}">${escapeHtml(stripBidi(r.error_head))}</pre></article>`);
-    const title = `Blood v${ver} Compatibility Report — ${c.pass}/${c.total} Pass (${passRate}%)`;
-    const description = trimWord(`CI blood check compatibility results for Blood v${ver}: ${c.pass} pass, ${c.fail} fail, ${c.skip} skip, ${c['infra-error']} infra-error across ${c.total} public repositories.`);
+    const title = trimTitle(`Blood v${ver} Report · ${c.pass}/${c.total} Pass (${passRate}%)`);
+    const description = trimWord(`CI blood check compatibility results for Blood v${ver}: ${c.pass} pass, ${c.fail} fail, ${c.skip} skip, ${c['infra-error']} infra-error across ${c.total} public repositories.`, 158);
+    const relDiffs = diffLinks.filter((d) => d.newer === ver || d.older === ver);
     const bodyHtml = [
       '<p class="eyebrow"><a href="/">← Register</a> · Release Report</p>',
       `<h1>Blood <em>v${escapeHtml(ver)}</em> compatibility report</h1>`,
       `<p class="lede">Awesome Blood Verified checked <strong>${c.total}</strong> repositories on Blood <code>v${escapeHtml(ver)}</code> (Linux x86_64): <strong>${c.pass}</strong> passed (<strong>${passRate}%</strong>), <strong>${c.fail}</strong> failed, <strong>${c.skip}</strong> skipped (no <code>package.blood</code>), and <strong>${c['infra-error']}</strong> hit infra-error. Updated ${escapeHtml(verMod)}.</p>`,
-      `<p>Other releases: ${versions.map((v) => (v === ver ? `<strong>v${escapeHtml(v)}</strong>` : `<a href="/releases/v${escapeHtml(v)}">v${escapeHtml(v)}</a>`)).join(' · ')}</p>`,
+      `<p>Other releases: ${versions.map((v) => (v === ver ? `<strong>v${escapeHtml(v)}</strong>` : `<a href="/releases/v${escapeHtml(v)}">v${escapeHtml(v)}</a>`)).join(' · ')}${relDiffs.length > 0 ? ` · Diff: ${relDiffs.map((d) => `<a href="${escapeHtml(d.path)}">v${escapeHtml(d.older)}→v${escapeHtml(d.newer)}</a>`).join(', ')}` : ''}</p>`,
       '<div tabindex="0" role="region" aria-label="Release ' + escapeHtml(ver) + ' verdicts table" style="overflow-x:auto;margin-top:var(--s6);">',
       '<table class="seo-table"><thead><tr><th scope="col">Repository</th><th scope="col">Verdict</th><th scope="col">Checked</th><th scope="col">Summary</th></tr></thead>',
       `<tbody>${rows.join('\n')}</tbody></table></div>`,
@@ -227,6 +309,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       title,
       description,
       canonicalPath: `/releases/v${ver}`,
+      modifiedAt: verMod,
       breadcrumbs: [
         { name: 'Awesome Blood', path: '/' },
         { name: `Blood v${ver}`, path: `/releases/v${ver}` },
@@ -255,9 +338,9 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       repo: r.repo,
       ...(runHref ? { run_url: runHref } : {}),
     });
-    // Avoid indexing thin uncurated skip/infra-error stubs; keep curated and diagnostic/pass pages indexable.
-    const isThinStub = !project && (r.status === 'skip' || r.status === 'infra-error');
-    const title = `Does ${r.repo} compile on Blood ${r.blood_version}? (${r.status.toUpperCase()}, ${checkedDate})`;
+    // Avoid indexing thin skip/infra-error stubs (no compiler verdict); keep pass/fail pages indexable.
+    const isThinStub = r.status === 'skip' || r.status === 'infra-error';
+    const title = trimTitle(`${r.repo} · Blood ${r.blood_version} (${r.status.toUpperCase()})`);
     const description = trimWord(`${name} (${r.repo}) scored ${r.status} on Blood ${r.blood_version} (Linux x86_64 blood check, ${checkedDate}). ${desc}`, 158);
     const bodyHtml = [
       `<p class="eyebrow"><a href="/">← Register</a> · <a href="/releases/v${escapeHtml(r.blood_version)}">Blood v${escapeHtml(r.blood_version)}</a></p>`,
@@ -283,6 +366,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       title,
       description,
       canonicalPath: `/projects/${owner}/${repo}`,
+      modifiedAt: checkedDate !== 'pending' ? checkedDate : latestMod,
       robots: isThinStub ? 'noindex, follow' : '',
       breadcrumbs: [
         { name: 'Awesome Blood', path: '/' },
@@ -314,9 +398,10 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     .map((cols) => `<tr>${cols.map((col, idx) => (idx === 0 ? `<td><strong>${escapeHtml(col)}</strong></td>` : `<td>${escapeHtml(col)}</td>`)).join('')}</tr>`)
     .join('\n');
   const compareHtml = pageShell({
-    title: 'Blood Catalogs & Registries Compared (2026) — Awesome Blood Verified',
-    description: 'Factual comparison of Blood programming language catalogs, registries, and CI verification matrices: Awesome Blood Verified, rbobillot, hashgraph-online, neiii, ExtraBinoss, and blood.supply.',
+    title: trimTitle('Blood Catalogs & Registries Compared (2026)'),
+    description: trimWord('Factual comparison of Blood programming language catalogs, registries, and CI verification matrices: Awesome Blood Verified, rbobillot, hashgraph-online, neiii, ExtraBinoss, and blood.supply.', 158),
     canonicalPath: '/compare',
+    modifiedAt: latestMod,
     breadcrumbs: [
       { name: 'Awesome Blood', path: '/' },
       { name: 'Compare', path: '/compare' },
@@ -342,9 +427,10 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
 
   // 5. Problem-words guide (/check-blood-compatibility.html) — answers developer problems without jargon
   const compatGuideHtml = pageShell({
-    title: 'Which Blood Packages Still Compile After a Release? — Awesome Blood Verified',
-    description: 'Practical guide to checking whether a Blood project compiles on the latest pre-alpha release, triaging stale package.lock pins, and separating project bugs from compiler regressions.',
+    title: trimTitle('Which Blood Packages Compile After a Release?'),
+    description: trimWord('Practical guide to checking whether a Blood project compiles on the latest pre-alpha release, triaging stale package.lock pins, and separating project bugs from compiler regressions.', 158),
     canonicalPath: '/check-blood-compatibility',
+    modifiedAt: latestMod,
     breadcrumbs: [
       { name: 'Awesome Blood', path: '/' },
       { name: 'Compatibility guide', path: '/check-blood-compatibility' },

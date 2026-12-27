@@ -13,8 +13,8 @@ test('buildSeoPages emits flat .html release, category, comparison, guide, and c
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'awesome-blood-seo-'));
   try {
     const entries = buildSeoPages({ outDir, projects, compat: fixtureCompat, release });
-    // 4 categories + 1 release (0.0.19) + 3 checked curated repos + /compare + /check-blood-compatibility = 10
-    assert.equal(entries.length, 10);
+    // 4 categories + 1 release (0.0.19) + 2 pass/fail curated repos (thin skip/infra-error stub excluded) + /compare + /check-blood-compatibility = 9
+    assert.equal(entries.length, 9);
     assert.ok(entries.some((e) => e.path === '/compare'));
     assert.ok(entries.some((e) => e.path === '/check-blood-compatibility'));
     assert.ok(fs.existsSync(path.join(outDir, 'compare.html')));
@@ -28,7 +28,7 @@ test('buildSeoPages emits flat .html release, category, comparison, guide, and c
     assert.ok(fs.existsSync(path.join(outDir, 'apps.html')));
     assert.ok(fs.existsSync(path.join(outDir, 'releases', 'v0.0.19.html')));
     const projHtml = fs.readFileSync(path.join(outDir, 'projects', 'acme', 'pipe.html'), 'utf8');
-    assert.ok(projHtml.includes('Does acme/pipe compile on Blood 0.0.19?'));
+    assert.ok(projHtml.includes('acme/pipe · Blood 0.0.19 (FAIL)'));
     assert.ok(projHtml.includes('Awesome Blood Verified result:'));
     assert.ok(projHtml.includes('&lt;script&gt;'));
     assert.ok(projHtml.includes('href="/styles.css"'));

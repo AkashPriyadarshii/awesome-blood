@@ -271,7 +271,7 @@ function main() {
       },
     ],
   });
-  const seoEntries = buildSeoPages({ outDir, projects, compat, release });
+  const seoEntries = buildSeoPages({ outDir, projects, compat, release, historyDir: fromRoot('data', 'history', 'compat') });
   writeText(path.join(outDir, 'sitemap.xml'), renderSitemap(lastmod, seoEntries));
   if (process.env.SITE_NOINDEX === '1') applyNoindex(outDir);
   console.log(`build-site: ${outDir} (${projects.length} projects, ${Object.keys(compat.results).length} results, ${badgeCount} badges, ${seoEntries.length} seo pages)`);
