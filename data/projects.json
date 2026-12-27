@@ -490,6 +490,12 @@
       "description": "Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests."
     },
     {
+      "repo": "nazeeh111/blood-anything",
+      "name": "Blood Anything",
+      "category": "Tooling",
+      "description": "A CLI that profiles workloads, checks Blood ports against the original program, and benchmarks both."
+    },
+    {
       "repo": "blood-grimoire/grimoire",
       "name": "Blood Grimoire",
       "category": "Tooling",
