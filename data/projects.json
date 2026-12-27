@@ -294,6 +294,13 @@
       "description": "A text score sequencer and synthesizer that renders music to audio."
     },
     {
+      "repo": "PranshuBasak/Traylit",
+      "name": "Traylit",
+      "category": "Apps",
+      "description": "A Windows tray app with sixty small image, video, audio, text and file tools, rewritten from QUANT.",
+      "homepage": "https://traylit.pranshubasak.site"
+    },
+    {
       "repo": "nearbycoder/vampi",
       "name": "Vampi",
       "category": "Apps",
