@@ -361,6 +361,21 @@
       "description": "Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph."
     },
     {
+      "repo": "snkh0111/BloodModel",
+      "name": "BloodModel",
+      "category": "Libraries",
+      "description": "Native Blood library for multi-criteria decision making, with min-max normalization, entropy weighting, TOPSIS, and numerical validation.",
+      "homepage": "https://snkh0111.github.io/BloodModel/",
+      "tags": [
+        "mcdm",
+        "topsis",
+        "mathematical-modeling",
+        "scientific-computing",
+        "numerical-analysis",
+        "decision-making"
+      ]
+    },
+    {
       "repo": "orkuhh/bloodrdp",
       "name": "BloodRDP",
       "category": "Libraries",
