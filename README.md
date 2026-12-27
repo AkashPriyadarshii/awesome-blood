@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**80 of 88 checked on Blood `0.0.23`** · ✅ 47 pass · ❌ 25 fail · ⏭️ 1 skip · ⚠️ 7 infra-error · 83 older verdicts awaiting re-check
+**80 of 89 checked on Blood `0.0.23`** · ✅ 47 pass · ❌ 25 fail · ⏭️ 1 skip · ⚠️ 7 infra-error · 83 older verdicts awaiting re-check
 
 Last checked 2026-12-26. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -565,11 +565,11 @@ error: 1 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-46) (46) · [Libraries](#libraries-24) (24) · [Tooling](#tooling-12) (12) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-47) (47) · [Libraries](#libraries-24) (24) · [Tooling](#tooling-12) (12) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (46)
+### Apps (47)
 
 _Programs people run._
 
@@ -614,6 +614,7 @@ _Programs people run._
 | [Rebound](https://github.com/kkondaurov/rebound) | A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side. | ✅ pass |
 | [Ridgeline](https://github.com/OneNoted/blood-ridgeline) | A terrain workbench for elevation grids, with catchments, contours, routes and lines of sight. | ✅ pass |
 | [Rivet](https://github.com/OneNoted/blood-rivet) | A parametric solid modeler for parts, assemblies and technical drawings, with STL export. | ✅ pass |
+| [runut](https://github.com/satyakwok/runut) | Finds failed requests in JSON and logfmt logs and groups them by the first problem seen. | ⏳ pending |
 | [Scent of Blood](https://github.com/blood-grimoire/scent-of-blood) | A Stdio-only secret scanner written in Blood that reports secret-shaped patterns by line, column and kind without echoing the matched text. | ✅ pass |
 | [senn-waybar](https://github.com/binoverfl0w/senn-waybar) | An unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup. | ✅ pass |
 | [sennctl](https://github.com/binoverfl0w/sennctl) | An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices. | ✅ pass |
