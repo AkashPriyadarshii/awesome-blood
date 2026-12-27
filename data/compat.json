@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T12:01:17.192Z",
+  "updated_at": "2026-12-27T16:17:53.931Z",
   "blood_version": "0.0.25",
   "results": {
     "0xcydral/blood-anything": {
@@ -50,14 +50,28 @@
       "repo": "0xZKnw/bloodc",
       "head_sha": "8d243a03420f62513ece072a543bfd4ada2068ab",
       "subdir": "assembly",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
       "summary": "blood check reported diagnostics (exit 1) [subdir: assembly]",
       "error_head": "error: package.blood: dependency 'http' is not a workspace member; add it to workspace.blood or specify a source (.Blood, .Git, .Path)",
-      "checked_at": "2026-12-24T16:31:01.285Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:07.680Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "4dwaffle/bloody-teams": {
+      "schema_version": 1,
+      "repo": "4dwaffle/bloody-teams",
+      "head_sha": "a90f4796a5c521cc9908536dade4fe7264d4ee86",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[check] rejected non_exhaustive_match: no arm matches `NotPermitted`; add an arm for each, or a `_ =>` arm (teams.agents.io_reason) at teams/agents/invocation.blood:119:5 (expr 0)\n   --> teams/agents/invocation.blood:119:5\n    |\n119 |     match error.kind {\n120 |         .NotFound => \"it does not exist\",\n    ...\n131 |         .Other(code) => \"error $code\",\n132 |     }\n[check] rejected non_exhaustive_match: no arm matches `NotPermitted`; add an arm for each, or a `_ =>` arm (teams.browser.io_reason) at teams/browser/host.blood:59:5 (expr 0)\n  --> teams/browser/host.blood:59:5\n   |\n59 |     match kind {\n60 |         .NotFound => \"$path: not found\",\n   ...\n71 |         .Other(code) => \"error $code\",\n72 |     }\n[check] rejected non_exhaustive_match: no arm matches `NotPermitted`; add an arm for each, or a `_ =>` arm (teams.mcp.install.io_error) at teams/mcp/install/error.blood:21:18 (expr 1)\n  --> teams/mcp/install/error.blood:21:18\n   |\n21 |     let source = match error.kind {",
+      "checked_at": "2026-12-27T16:14:51.206Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "8bury/remux.blood": {
       "schema_version": 1,
@@ -156,6 +170,20 @@
       "error_head": "",
       "checked_at": "2026-12-26T06:53:06.226Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
+    },
+    "ananjaemin/bloodpack": {
+      "schema_version": 1,
+      "repo": "ananjaemin/bloodpack",
+      "head_sha": "41e4682a98e1d7d4d09339d62a531b3c1da16fc7",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:12:22.601Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "angroys/iso8601-blood": {
       "schema_version": 1,
@@ -297,6 +325,20 @@
       "checked_at": "2026-12-26T06:51:35.097Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
     },
+    "baney75/power-in-the-blood": {
+      "schema_version": 1,
+      "repo": "baney75/power-in-the-blood",
+      "head_sha": "ae138ba05a2a1142b98d4bd5f440b78592b3538e",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:12:57.741Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "bbarker/concur-blood": {
       "schema_version": 1,
       "repo": "bbarker/concur-blood",
@@ -398,16 +440,30 @@
     "binoverfl0w/sennctl": {
       "schema_version": 1,
       "repo": "binoverfl0w/sennctl",
-      "head_sha": "62bc25e86d997c86e039fb437213ae41ee0a2a94",
+      "head_sha": "79fbff24091af4099d9402fa5fcda4be7c28e1cc",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:08.672Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:18.975Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "blockgameentity/bloody": {
+      "schema_version": 1,
+      "repo": "blockgameentity/Bloody",
+      "head_sha": "9abe14fa95900f6c79b6c8bfa97e0467a6756515",
+      "subdir": "blood/fork/pkg/snappy",
+      "blood_version": "0.0.25",
+      "status": "infra-error",
+      "command": "blood check",
+      "exit_code": null,
+      "summary": "blood check timed out after 180s [subdir: blood/fork/pkg/snappy]",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:15:38.111Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "blood-grimoire/grimoire": {
       "schema_version": 1,
@@ -507,6 +563,20 @@
       "checked_at": "2026-12-26T06:53:07.095Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
     },
+    "charled1/marrow": {
+      "schema_version": 1,
+      "repo": "Charled1/marrow",
+      "head_sha": "fc89e56825edf5b5856720ee59624512d3fe1fc6",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:12:43.161Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "codecrafters-io/build-your-own-redis": {
       "schema_version": 1,
       "repo": "codecrafters-io/build-your-own-redis",
@@ -562,6 +632,20 @@
       "error_head": "",
       "checked_at": "2026-12-26T06:52:00.439Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
+    },
+    "ctrlspice/otel-desktop-viewer": {
+      "schema_version": 1,
+      "repo": "CtrlSpice/otel-desktop-viewer",
+      "head_sha": "14f13e927e3345bf41a89cd2819d4d030a67473c",
+      "subdir": "blood/app/otel_blood_ingest",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1) [subdir: blood/app/otel_blood_ingest]",
+      "error_head": "error: package.lock: `http` exceeds its package.blood edge: the ref pin (expected refs/tags/v0.0.25 for toolchain 0.0.25; run blood pkg update)",
+      "checked_at": "2026-12-27T16:11:34.036Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "cyriltovena/leech": {
       "schema_version": 1,
@@ -646,6 +730,20 @@
       "error_head": "",
       "checked_at": "2026-12-26T06:50:13.914Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
+    },
+    "davidecarvalho/artery": {
+      "schema_version": 1,
+      "repo": "DavideCarvalho/artery",
+      "head_sha": "41013c492ede926efca4ec9e3cfaf83ea2f66a60",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:12:59.354Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "den1zzdev/gdblood": {
       "schema_version": 1,
@@ -745,6 +843,34 @@
       "checked_at": "2026-12-26T15:43:26.928Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51969879768"
     },
+    "dzmitrys-dev/kardio": {
+      "schema_version": 1,
+      "repo": "dzmitrys-dev/kardio",
+      "head_sha": "0ad902dd400502fd245fa0e79a578ec9fdec200e",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:11:52.844Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "dzmitrys-dev/linq-blood-lang": {
+      "schema_version": 1,
+      "repo": "dzmitrys-dev/linq-blood-lang",
+      "head_sha": "926822affc7c17e79757aa88db5d91f0d0d959be",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:11:56.294Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "elianiva/quorum": {
       "schema_version": 1,
       "repo": "elianiva/quorum",
@@ -758,6 +884,20 @@
       "error_head": "",
       "checked_at": "2026-12-25T16:37:58.090Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+    },
+    "elie222/rakazo": {
+      "schema_version": 1,
+      "repo": "elie222/rakazo",
+      "head_sha": "0d66a0c78b80f1986d3efb8c6126105970a87810",
+      "subdir": "apps/blood-bot",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0) [subdir: apps/blood-bot]",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:11:55.080Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "em4go/erex": {
       "schema_version": 1,
@@ -800,6 +940,20 @@
       "error_head": "",
       "checked_at": "2026-12-26T06:54:05.332Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
+    },
+    "erwinpawliczek/bts": {
+      "schema_version": 1,
+      "repo": "ErwinPawliczek/bts",
+      "head_sha": "c97ecc6e6fced8ffd4862be815b5f3e24a9351a9",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[check] rejected non_exhaustive_match: no arm matches `NotPermitted`; add an arm for each, or a `_ =>` arm (bts.io_error) at src/error.blood:42:20 (expr 1)\n  --> src/error.blood:42:20\n   |\n42 |     let why: str = match e.kind {\n43 |         .NotFound => \"no such file or directory\",\n   ...\n54 |         .WouldBlock => \"operation would block\",\n55 |     }\nerror: 1 definition(s) refused",
+      "checked_at": "2026-12-27T16:12:57.577Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "everruns/bashkit": {
       "schema_version": 1,
@@ -871,6 +1025,20 @@
       "checked_at": "2026-12-26T06:50:33.184Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
     },
+    "haalp/paint2blood": {
+      "schema_version": 1,
+      "repo": "haalp/paint2blood",
+      "head_sha": "53610ec97027acbfa2d3acb0ada54db26c928f1d",
+      "subdir": "examples/rust/port",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0) [subdir: examples/rust/port]",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:11:52.717Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "harjjotsinghh/bloodmpeg": {
       "schema_version": 1,
       "repo": "HarjjotSinghh/bloodmpeg",
@@ -904,14 +1072,14 @@
       "repo": "hyein-cbio/bless",
       "head_sha": "1884502e69376feb1d3fdde3f5f82bb7adcb81b6",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:20.665Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:31.802Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "indexable-inc/blaze": {
       "schema_version": 1,
@@ -946,14 +1114,14 @@
       "repo": "inxilpro/napkin",
       "head_sha": "0adefe99519b0817491c4048defc6585e77ccb7c",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:18.585Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:32.310Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "irlserver/bloodbond": {
       "schema_version": 1,
@@ -974,14 +1142,28 @@
       "repo": "itsethandev/blood-flake",
       "head_sha": "b8dec0b156475c29e8618276f6f6edb381272b2e",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "skip",
       "command": "blood check",
       "exit_code": null,
       "summary": "no package.blood manifest found",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:16.326Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:35.339Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "jackshort/venom": {
+      "schema_version": 1,
+      "repo": "JackShort/venom",
+      "head_sha": "fb59358ba702fbd8eaabf4a17c72b79d8711d02b",
+      "subdir": "pkg/http",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1) [subdir: pkg/http]",
+      "error_head": "[load] rejected unbound_name: Vec3 is not bound; did you mean math.Vec3 or std.math.Vec3? (std/cow_arena_tests.blood) at std/cow_arena_tests.blood:9:10\n --> std/cow_arena_tests.blood:9:10\n  |\n9 |     pos: Vec3\n[load] rejected unbound_name: Vec3 is not bound; did you mean math.Vec3 or std.math.Vec3? (std/cow_arena_tests.blood) at std/cow_arena_tests.blood:18:14\n  --> std/cow_arena_tests.blood:18:14\n   |\n18 |         pos: Vec3.new(f, f * 0.5f32, -f * 0.25f32),\n[load] rejected not_built_yet: construct: malformed (std/cow_arena_tests.blood) at std/cow_arena_tests.blood:24:1\n  --> std/cow_arena_tests.blood:24:1\n   |\n24 | @deterministic\n[load] rejected not_built_yet: construct: malformed (std/math/vec.blood) at std/math/vec.blood:24:9\n  --> std/math/vec.blood:24:9\n   |\n24 | @inline @deterministic\n[load] rejected not_built_yet: construct: malformed (std/math/vec.blood) at std/math/vec.blood:28:9\n  --> std/math/vec.blood:28:9\n   |\n28 | @inline @deterministic",
+      "checked_at": "2026-12-27T16:13:30.400Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "jah2488/blood-cov": {
       "schema_version": 1,
@@ -1025,19 +1207,33 @@
       "checked_at": "2026-12-25T16:37:40.527Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
     },
+    "jlucaso1/whatsvein": {
+      "schema_version": 1,
+      "repo": "jlucaso1/whatsvein",
+      "head_sha": "6d521b1b6ad86705007476b85fc8eba2ca678dfe",
+      "subdir": "parcels/parcel9-appstate",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0) [subdir: parcels/parcel9-appstate]",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:12:41.281Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "jmeyers35/temporal-blood": {
       "schema_version": 1,
       "repo": "jmeyers35/temporal-blood",
-      "head_sha": "c58e49f389a92dc9de313d4cf7288df40415f3fc",
+      "head_sha": "b93fcdf84abba0bc5c9058a898f7ec6d29a1c4fb",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:28.962Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:52.071Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "johnafarmer/blood-bun-wilds": {
       "schema_version": 1,
@@ -1052,6 +1248,20 @@
       "error_head": "",
       "checked_at": "2026-12-26T15:44:46.488Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51969879768"
+    },
+    "jonathanperis/fletch": {
+      "schema_version": 1,
+      "repo": "jonathanperis/fletch",
+      "head_sha": "030d61bb1cdab75c940fe4417335b82bf816cd48",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[access] rejected view_escapes: borrowed view (borrowed at expr 134) (fletch:fletch.load_glb_bytes) at pkg/fletch/model.blood:1517:24 (expr 171)\n    --> pkg/fletch/model.blood:1517:24\n     |\n1517 |             mesh: move p.mesh,\n at pkg/fletch/model.blood:1506:17 (expr 134): `p` borrows `parsed` here\n    --> pkg/fletch/model.blood:1506:17\n     |\n1506 |         let p = parsed.parts[i]\n  hint: `p` holds a view of local `parsed` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `parsed` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns\n[access] rejected view_escapes: borrowed view (borrowed at expr 134) (fletch:fletch.load_glb_bytes) at pkg/fletch/model.blood:1522:33 (expr 174)\n    --> pkg/fletch/model.blood:1522:33\n     |\n1522 |             morph_targets: move p.morph_targets,\n at pkg/fletch/model.blood:1506:17 (expr 134): `p` borrows `parsed` here\n    --> pkg/fletch/model.blood:1506:17\n     |\n1506 |         let p = parsed.parts[i]\n  hint: `p` holds a view of local `parsed` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `parsed` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns\n[access] rejected view_escapes: borrowed view (borrowed at expr 134) (fletch:fletch.load_glb_bytes) at pkg/fletch/model.blood:1523:33 (expr 177)\n    --> pkg/fletch/model.blood:1523:33",
+      "checked_at": "2026-12-27T16:12:47.169Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "jonstuebe/bloodtorch": {
       "schema_version": 1,
@@ -1084,16 +1294,16 @@
     "joseluk/bgpu": {
       "schema_version": 1,
       "repo": "Joseluk/bgpu",
-      "head_sha": "7bcc2f3e5b127e0bac513595fb6d5782a4a56893",
+      "head_sha": "16028550cb8e5ed4425b1d29570e17dea7eccece",
       "subdir": "",
-      "blood_version": "0.0.19",
-      "status": "pass",
+      "blood_version": "0.0.25",
+      "status": "fail",
       "command": "blood check",
-      "exit_code": 0,
-      "summary": "blood check passed (exit 0)",
-      "error_head": "",
-      "checked_at": "2026-12-24T16:32:28.339Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[access] rejected view_escapes: borrowed view (borrowed at expr 64) (bgpu_window:bgpu_window.describe_shell) at pkg/bgpu-window/wayland.blood:138:22 (expr 137)\n   --> pkg/bgpu-window/wayland.blood:138:22\n    |\n138 |         for list in [i.requests, i.events] {\n at pkg/bgpu-window/wayland.blood:132:17 (expr 64): `i` borrows `all` here\n   --> pkg/bgpu-window/wayland.blood:132:17\n    |\n132 |         let i = all[k]\n  hint: `i` holds a view of local `all` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `all` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns\n[access] rejected view_escapes: borrowed view (borrowed at expr 64) (bgpu_window:bgpu_window.describe_shell) at pkg/bgpu-window/wayland.blood:138:34 (expr 139)\n   --> pkg/bgpu-window/wayland.blood:138:34\n    |\n138 |         for list in [i.requests, i.events] {\n at pkg/bgpu-window/wayland.blood:132:17 (expr 64): `i` borrows `all` here\n   --> pkg/bgpu-window/wayland.blood:132:17\n    |\n132 |         let i = all[k]\n  hint: `i` holds a view of local `all` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `all` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns\nerror: 1 definition(s) refused",
+      "checked_at": "2026-12-27T16:17:53.931Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "jrcichra/blood-os": {
       "schema_version": 1,
@@ -1151,6 +1361,20 @@
       "checked_at": "2026-12-26T15:45:19.794Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51969879768"
     },
+    "just-be-dev/game-engine": {
+      "schema_version": 1,
+      "repo": "just-be-dev/game-engine",
+      "head_sha": "e70bba2934eff415c144835bc17382930403cb8b",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[access] rejected use_after_move: use of moved value `w`: its field `folder` was moved (moved at expr 58) — `.clone()` the field before moving it (play:play.main) at play/main.blood:25:13 (expr 62)\n  --> play/main.blood:25:13\n   |\n25 |             let (x, y) = now.keys.steer()\n26 |             steer(mut g, x, y, now.keys.go())\n   ...\n32 |             w.seconds == 0 || g.ticks < w.seconds * 60\n33 |         } } catch { window.NoWindow { why } => {\n at play/main.blood:24:99 (expr 58): field `folder` of `w` moved here\n  --> play/main.blood:24:99\n   |\n24 |         window.play(mut g, path, move files, window.Look { title: std.path.file_name(w.folder) ?? w.folder, world: WORLD, picture: w.picture.clone(), numbers: w.numbers }) { mut g, now => {\n[check] rejected service_wiring: cannot provide `std.Unsafe` outside `std` and the compiler without holding `needs { std.Unsafe }` (telos.bench.main) at telos/blood/cli/bench.blood:112:24 (expr 32)\n   --> telos/blood/cli/bench.blood:112:24\n    |\n112 |     let report = try { provide { std.Unsafe } { provide { Clock, rt.Pages, rt.Machinecode, rt.Code.Real } { measure(bytes, plan, collect, native)? } } } catch { Unfit { message } => {\n  hint: in a package with `ffi`, only the program's `main`, a test, or an `@export` or `@c_fn` function without `needs` can open `std.Unsafe` on its own; a helper or a layer asks for it with `needs { std.Unsafe }`\n[check] rejected service_wiring: cannot provide `std.Unsafe` outside `std` and the compiler without holding `needs { std.Unsafe }` (telos.conformance.main) at telos/blood/cli/conformance.blood:97:13 (expr 1)\n  --> telos/blood/cli/conformance.blood:97:13\n   |",
+      "checked_at": "2026-12-27T16:13:48.247Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "kevin-mok/bssh": {
       "schema_version": 1,
       "repo": "Kevin-Mok/bssh",
@@ -1170,14 +1394,28 @@
       "repo": "kkondaurov/rebound",
       "head_sha": "dda98ede495e9864e20ffb2e3a3846547a121692",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:25.558Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:33.272Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "komplexkonjugat/blood-oath": {
+      "schema_version": 1,
+      "repo": "komplexkonjugat/blood-oath",
+      "head_sha": "695f1aa7809ba0813f5f7a6b470861c27dbfd0df",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "error: std: is not a directory inside the checkout",
+      "checked_at": "2026-12-27T16:12:07.356Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "kyza/blood-i18n": {
       "schema_version": 1,
@@ -1221,6 +1459,20 @@
       "checked_at": "2026-12-26T06:50:36.463Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
     },
+    "lednhatkhanh/vein": {
+      "schema_version": 1,
+      "repo": "lednhatkhanh/vein",
+      "head_sha": "311be811bf2a4a529ad2a205fb57094cda3d51d3",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[load] rejected unbound_name: otel.TraceId is not bound; renamed to std.log.TraceId in 0.0.24 (run `blood rewrite --to 0.0.24`); std.log.TraceId is always non-zero with private fields; use .hi() and .lo() (pkg/vein/auth/auth_tests.blood) at pkg/vein/auth/auth_tests.blood:415:24\n   --> pkg/vein/auth/auth_tests.blood:415:24\n    |\n415 |         let trace_id = otel.TraceId.from_hex(test_trace_id_hex())?\n[load] rejected unbound_name: otel.SpanContext is not bound; renamed to otel.TraceContext in 0.0.24 (run `blood rewrite --to 0.0.24`); trace_id, span_id, trace_flags, and is_remote moved into span: std.log.SpanContext; use Option<otel.TraceContext> for absence (pkg/vein/auth/password.blood) at pkg/v\n   --> pkg/vein/auth/password.blood:234:81\n    |\n234 |     let span = vein.trace.Tracer.start_span(\"vein.auth.argon2_hash\", .Internal, otel.SpanContext.invalid())\n[load] rejected unbound_name: otel.SpanContext is not bound; renamed to otel.TraceContext in 0.0.24 (run `blood rewrite --to 0.0.24`); trace_id, span_id, trace_flags, and is_remote moved into span: std.log.SpanContext; use Option<otel.TraceContext> for absence (pkg/vein/auth/password.blood) at pkg/v\n   --> pkg/vein/auth/password.blood:305:18\n    |\n305 |         .None => otel.SpanContext.invalid(),\n[load] rejected unbound_name: otel.SpanContext is not bound; renamed to otel.TraceContext in 0.0.24 (run `blood rewrite --to 0.0.24`); trace_id, span_id, trace_flags, and is_remote moved into span: std.log.SpanContext; use Option<otel.TraceContext> for absence (pkg/vein/http/runtime.blood) at pkg/ve\n   --> pkg/vein/http/runtime.blood:455:59\n    |\n455 |     fn start_span(name: str, kind: otel.SpanKind, parent: otel.SpanContext) -> otel.Span {\n[load] rejected unbound_name: otel.SpanContext is not bound; renamed to otel.TraceContext in 0.0.24 (run `blood rewrite --to 0.0.24`); trace_id, span_id, trace_flags, and is_remote moved into span: std.log.SpanContext; use Option<otel.TraceContext> for absence (pkg/vein/test/harness.bl",
+      "checked_at": "2026-12-27T16:13:20.634Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "legacycodehq/vscode-blood": {
       "schema_version": 1,
       "repo": "LegacyCodeHQ/vscode-blood",
@@ -1238,16 +1490,16 @@
     "luiscleto/bloodsweeper": {
       "schema_version": 1,
       "repo": "luiscleto/bloodsweeper",
-      "head_sha": "2b39b280634b41f085bad284ca348aa7055d32b0",
+      "head_sha": "b537bfec90c878eb32379e59a67eb58051fdcab2",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:41.692Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:16:01.222Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "luisfelipeluis49/blood-pdf": {
       "schema_version": 1,
@@ -1262,6 +1514,20 @@
       "error_head": "",
       "checked_at": "2026-12-26T06:50:49.484Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
+    },
+    "luizsdev/bloodkit": {
+      "schema_version": 1,
+      "repo": "luizsdev/BloodKit",
+      "head_sha": "03eee9139dd9b14357ef4d14163bedb2090110ba",
+      "subdir": "packages/ByteFind",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0) [subdir: packages/ByteFind]",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:12:09.041Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "lusor-ai/lusor": {
       "schema_version": 1,
@@ -1308,16 +1574,30 @@
     "marrowmc/marrow": {
       "schema_version": 1,
       "repo": "MarrowMC/marrow",
-      "head_sha": "df001cf787b1bb78a6a3ba8503be4ab054e3c65e",
+      "head_sha": "1fdb7d4fc70bb7cda69595038d7ac6f0a6931bfc",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:17:18.057Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "maximilianpw/rex-blood": {
+      "schema_version": 1,
+      "repo": "maximilianpw/rex-blood",
+      "head_sha": "c0453cbd8af1ebf9941ecc6812a1fd1a07ffe4d0",
+      "subdir": "",
+      "blood_version": "0.0.25",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
       "summary": "blood check reported diagnostics (exit 1)",
-      "error_head": "[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box<runtime.HostBridge>` (runtime.RuntimeData) at packages/runtime/world.blood:5583:36 (expr 8)\n    --> packages/runtime/world.blood:5583:36\n     |\n5583 |         let b_sl84: [HostBridge] = std.Box.view_of_mut<HostBridge>(mut b_bx84)\n[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box<runtime.HostBridge>` (runtime.RuntimeGpu) at packages/runtime/layers.blood:708:36 (expr 756)\n   --> packages/runtime/layers.blood:708:36\n    |\n708 |         let b_sl32: [HostBridge] = std.Box.view_of_mut<HostBridge>(mut b_bx32)\n[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box<runtime.HostBridge>` (runtime.RuntimeHost) at packages/runtime/layers.blood:378:35 (expr 444)\n   --> packages/runtime/layers.blood:378:35\n    |\n378 |         let b_sl1: [HostBridge] = std.Box.view_of_mut<HostBridge>(mut b_bx1)\n[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box<runtime.HostBridge>` (runtime.RuntimeSave) at packages/runtime/world.blood:5530:36 (expr 143)\n    --> packages/runtime/world.blood:5530:36\n     |\n5530 |         let b_sl79: [HostBridge] = std.Box.view_of_mut<HostBridge>(mut b_bx79)\n[check] rejected trait_impl: no trait impl providing `view_of_mut` for `std.Box<runtime.HostBridge>` (runtime.RuntimeWorld) at packages/runtime/world.blood:2698:35 (expr 3029)\n    --> packages/runtime/world.blood:2698:35\n     |\n2698 |         let b_sl1: [HostBridge] = std.Box.view_of_mut<HostBridge>(mut b_bx1)",
-      "checked_at": "2026-12-24T16:32:12.029Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "error_head": "error: std: is not a directory inside the checkout",
+      "checked_at": "2026-12-27T16:13:14.061Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "mikketa/crimson": {
       "schema_version": 1,
@@ -1380,14 +1660,14 @@
       "repo": "Mvrxel/bloody-mrkdwn",
       "head_sha": "c331d9c3b86d02552e31636e983ff8c7ad5bcec2",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:36.799Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:49.994Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "mweinbach/agent-coworker": {
       "schema_version": 1,
@@ -1434,16 +1714,16 @@
     "nearbycoder/bloodcraft": {
       "schema_version": 1,
       "repo": "nearbycoder/bloodcraft",
-      "head_sha": "3f49bf8358f9570d6236570114387c270356fcb1",
+      "head_sha": "735e0beff10a8e5f8635bc85bbfbd07d5775c34b",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:32:15.246Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:16:30.078Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "nearbycoder/node-pirate": {
       "schema_version": 1,
@@ -1462,16 +1742,16 @@
     "nearbycoder/vampi": {
       "schema_version": 1,
       "repo": "nearbycoder/vampi",
-      "head_sha": "2d29d30c5865f8c534eb83bfad523c22bc8a4426",
+      "head_sha": "892d439c231a067d4d5845cd72b8daf1f7b959ec",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:32:19.150Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:16:58.889Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "neotales/blood": {
       "schema_version": 1,
@@ -1520,14 +1800,14 @@
       "repo": "nicolasLuduena/envbro",
       "head_sha": "a1c7a99fe7e7e648563fb40e5165bbe0ea14786a",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:31:54.196Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:52.044Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "normalityco/oil": {
       "schema_version": 1,
@@ -1542,6 +1822,20 @@
       "error_head": "[load] rejected reserved_copy: the language reserves `copy` and `clone` as method names, and `to_owned` in a trait or impl: give this method another name (`to_copy`, `duplicate`) (std/sys/fs/lock_tests.blood) at std/sys/fs/lock_tests.blood:62:25\n  --> std/sys/fs/lock_tests.blood:62:25\n   |\n62 | priv fn Fs.Probe.Record.clone(record: Fs.Probe.Record) -> Fs.Probe.Record {\n[load] rejected reserved_copy: the language reserves `copy` and `clone` as method names, and `to_owned` in a trait or impl: give this method another name (`to_copy`, `duplicate`) (std/sys/fs/lock_tests.blood) at std/sys/fs/lock_tests.blood:247:28\n   --> std/sys/fs/lock_tests.blood:247:28\n    |\n247 | priv fn Clock.Probe.Record.clone(record: Clock.Probe.Record) -> Clock.Probe.Record {",
       "checked_at": "2026-12-27T11:57:27.737Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52104876174"
+    },
+    "notationlabs/durable": {
+      "schema_version": 1,
+      "repo": "notationlabs/durable",
+      "head_sha": "597a7f06497e1cb4730c39073ec30fcd460aa986",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:14:03.821Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "obviyus/pong": {
       "schema_version": 1,
@@ -1574,16 +1868,16 @@
     "onenoted/blood-apogee": {
       "schema_version": 1,
       "repo": "OneNoted/blood-apogee",
-      "head_sha": "2e7a15feaace3b15a94608fed1c95b5d5b1833b6",
+      "head_sha": "e3a6375538aaa8687128504760788d64f572e14b",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:32:10.634Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:15:56.084Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "onenoted/blood-atoll": {
       "schema_version": 1,
@@ -1602,16 +1896,16 @@
     "onenoted/blood-bonk": {
       "schema_version": 1,
       "repo": "OneNoted/blood-bonk",
-      "head_sha": "fd17e56cde3755d31f0b1704960819c001bfdef2",
+      "head_sha": "b64b9b19268e92bc5db10e50e57b84aa0569dcb1",
       "subdir": "",
-      "blood_version": "0.0.19",
-      "status": "fail",
+      "blood_version": "0.0.25",
+      "status": "pass",
       "command": "blood check",
-      "exit_code": 1,
-      "summary": "blood check reported diagnostics (exit 1)",
-      "error_head": "[load] rejected syntax_error: expected literal type size (src/art/atlas.blood) at src/art/atlas.blood:7:17\n --> src/art/atlas.blood:7:17\n  |\n7 |     hats: [Tile;HATS] = [Tile {};HATS]\n[load] rejected syntax_error: expected literal type size (src/art/pets.blood) at src/art/pets.blood:9:22\n --> src/art/pets.blood:9:22\n  |\n9 |     let colors: [u32;CREATURES] = [\n[load] rejected syntax_error: expected literal type size (src/art/souvenirs.blood) at src/art/souvenirs.blood:62:22\n  --> src/art/souvenirs.blood:62:22\n   |\n62 | const LOOT: [Picture;SOUVENIRS] = trinkets()\n[load] rejected syntax_error: expected literal type size (src/art/symbols.blood) at src/art/symbols.blood:395:24\n   --> src/art/symbols.blood:395:24\n    |\n395 | const ICONS: [Picture; SYMBOLS] = compile_icons()\n[load] rejected syntax_error: expected `max_concurrency = N` (src/art/workroom.blood) at src/art/workroom.blood:385:5\n   --> src/art/workroom.blood:385:5\n    |\n385 |     scope(r, 258, 85)",
-      "checked_at": "2026-12-24T16:32:25.909Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:16:34.506Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "onenoted/blood-cartograph": {
       "schema_version": 1,
@@ -1700,16 +1994,16 @@
     "onenoted/blood-fulcrum": {
       "schema_version": 1,
       "repo": "OneNoted/blood-fulcrum",
-      "head_sha": "ca28429c8dec1f964da041db9bb7fcd8c7599061",
+      "head_sha": "304f84edf540ddd70368add9d241aa980e593cc4",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:32:43.259Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:16:18.129Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "onenoted/blood-galley": {
       "schema_version": 1,
@@ -1728,16 +2022,16 @@
     "onenoted/blood-groove": {
       "schema_version": 1,
       "repo": "OneNoted/blood-groove",
-      "head_sha": "70d35f64293e791960b1004aefd1408a3d22f555",
+      "head_sha": "028c9f62e507dbaa78f8b328c79196a9de65fd4c",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-24T16:33:01.558Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51625150906"
+      "checked_at": "2026-12-27T16:16:55.761Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "onenoted/blood-hearth": {
       "schema_version": 1,
@@ -1840,44 +2134,44 @@
     "onenoted/blood-ridgeline": {
       "schema_version": 1,
       "repo": "OneNoted/blood-ridgeline",
-      "head_sha": "4b4e8616d0aa96f3fef6a711a982fbc25d827c26",
+      "head_sha": "325918d9b4e377e4b036308cd01d329dcd3c5296",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-25T16:36:03.918Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+      "checked_at": "2026-12-27T16:16:49.550Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "onenoted/blood-rivet": {
       "schema_version": 1,
       "repo": "OneNoted/blood-rivet",
-      "head_sha": "eb803198153399d60ac1420cffe51fc1eaaf19f6",
+      "head_sha": "5e0773db072a6c9b1e068a2fb2389ce8729e8e69",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-25T16:36:04.980Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+      "checked_at": "2026-12-27T16:16:55.666Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "onenoted/blood-shuttle": {
       "schema_version": 1,
       "repo": "OneNoted/blood-shuttle",
-      "head_sha": "ba9e613e72427f799ab4059f9cc2be3761923136",
+      "head_sha": "bade83d9b6c4eca3d9d36f4123eda5297a2bb98b",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-25T16:36:07.585Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+      "checked_at": "2026-12-27T16:17:05.899Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "onenoted/blood-soundloom": {
       "schema_version": 1,
@@ -1980,16 +2274,30 @@
     "oxfrancesco/blotion": {
       "schema_version": 1,
       "repo": "OxFrancesco/blotion",
-      "head_sha": "8825f51eb9eb1f5d8d31429cf4b8676ad8a4770c",
+      "head_sha": "bd9acefd1339b376889337c851cefce06eb20438",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
       "summary": "blood check reported diagnostics (exit 1)",
       "error_head": "error: pkg/svg: is not a directory inside the checkout",
-      "checked_at": "2026-12-25T16:36:19.089Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+      "checked_at": "2026-12-27T16:17:14.164Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "oxfrancesco/scar": {
+      "schema_version": 1,
+      "repo": "OxFrancesco/scar",
+      "head_sha": "fe7076a6d0db9f55e154396354304389d03c1996",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "error: pkg/svg: is not a directory inside the checkout",
+      "checked_at": "2026-12-27T16:12:23.321Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "pauldix/blood_sql": {
       "schema_version": 1,
@@ -2052,14 +2360,14 @@
       "repo": "postshiba/postshiba-blood",
       "head_sha": "98423758afecb50203f086d0c45067fa8d963a0a",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-25T16:36:39.553Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+      "checked_at": "2026-12-27T16:17:40.074Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "pranshubasak/traylit": {
       "schema_version": 1,
@@ -2080,14 +2388,14 @@
       "repo": "praveenperera/bloodground",
       "head_sha": "b1ba41883f7ae3997e868830ff1619cc62bee987",
       "subdir": "blood-graph-audit",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0) [subdir: blood-graph-audit]",
       "error_head": "",
-      "checked_at": "2026-12-25T16:36:32.623Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+      "checked_at": "2026-12-27T16:17:15.373Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "qainsights/blood-jmeter-poc": {
       "schema_version": 1,
@@ -2117,6 +2425,34 @@
       "checked_at": "2026-12-27T11:57:53.416Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52104876174"
     },
+    "rahilbhavan/bloodbox": {
+      "schema_version": 1,
+      "repo": "RahilBhavan/bloodbox",
+      "head_sha": "bf705abec1ea824e9ba5b3399cf25a16183d3f92",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[access] rejected moved_read_param: cannot move out of `s` because it borrows read parameter `p` (borrowed at expr 9); parameter 1 is a read borrow; its value is moved into an owned result here — write `move` on that parameter, or `.clone()` it (rg:rg.Paint.start) at tools/rg/print.blood:173:27 (exp\n   --> tools/rg/print.blood:173:27\n    |\n173 |     for (code, base) in [(s.fg, 51u8), (s.bg, 52u8)] {\n at tools/rg/print.blood:166:13 (expr 9): `s` borrows `p` here\n   --> tools/rg/print.blood:166:13\n    |\n166 |     let s = p.styles[part]\n  hint: change parameter `p` to `move p: T` (and pass `move` at call sites), or pass `p.clone()` here\nerror: 1 definition(s) refused",
+      "checked_at": "2026-12-27T16:13:43.527Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "rassul-red/napkin-canvas": {
+      "schema_version": 1,
+      "repo": "rassul-red/napkin-canvas",
+      "head_sha": "7f5e106ab4b17c20db7cf545e93d69332ad5927f",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[check] rejected sealed_field_read: `image` is private: read it through a public function of its package (app.BoardView.note_photo) at pkg/app/gallery.blood:289:32 (expr 11)\n   --> pkg/app/gallery.blood:289:32\n    |\n289 |         .Some(.Texture(m)) => (m.image.w, m.image.h)\n[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (app.Shelf.set_records) at pkg/app/shelf.blood:85:17\n  --> pkg/app/shelf.blood:85:17\n   |\n85 |                 summary.record = record.clone()\n[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (css.turn_over) at pkg/css/tries.blood:183:22 (expr 9\n   --> pkg/css/tries.blood:183:22\n    |\n183 |             if hit { spans[i] = AreaSpan { from: 3 - spans[i].to, to: 3 - spans[i].from, ..spans[i] } }\n[check] rejected cannot_mutate_immutable_borrow: pattern binding in `is` holds a copy of the scrutinee, so mutating it in place does not update the tested value — bind an explicit local copy (`let x = binding`) and assign it back where it belongs (css.lay_across) at pkg/css/tries.blood:225:13 (expr\n   --> pkg/css/tries.blood:225:13\n    |\n225 |             spans[i] = p\n[access] rejected use_after_move: use of moved value `source`: its field `id` was moved (moved at expr 167) — `.clone()` the field before moving it (server:server.artboard_duplicate) at pkg/server/ops_artboard.blood:238:30 (expr 188)\n   --> pkg/server/ops_artboard.blood:238:30\n    |\n238 |     out.text(\"sourceCardId\", source.card.id)",
+      "checked_at": "2026-12-27T16:11:59.130Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "raufimusaddiq/soundloop": {
       "schema_version": 1,
       "repo": "raufimusaddiq/soundloop",
@@ -2136,28 +2472,42 @@
       "repo": "raythurman2386/blood-wikilink",
       "head_sha": "92504e06da6a3aa7bcfb4bcf1ed1bc25eca8f201",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-25T16:36:40.479Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+      "checked_at": "2026-12-27T16:17:34.975Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "raythurman2386/muninn-vault-lint": {
       "schema_version": 1,
       "repo": "raythurman2386/muninn-vault-lint",
       "head_sha": "8a28cdbfbf87060be3b808f44b8430f238f77f3c",
       "subdir": "",
-      "blood_version": "0.0.19",
+      "blood_version": "0.0.25",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-25T16:36:39.500Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+      "checked_at": "2026-12-27T16:17:24.527Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "riccardomerolla/blood-replay": {
+      "schema_version": 1,
+      "repo": "riccardomerolla/blood-replay",
+      "head_sha": "6b602272cf1df69d58f837b6c4afd0b33db1610e",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:11:50.447Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "robzilla1738/blood-transfusion": {
       "schema_version": 1,
@@ -2271,6 +2621,48 @@
       "checked_at": "2026-12-27T11:58:41.651Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52104876174"
     },
+    "sharex/sharex-blood": {
+      "schema_version": 1,
+      "repo": "ShareX/ShareX-Blood",
+      "head_sha": "c4113a69330cab9e9628dd20fb7536af9f18b88f",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[check] rejected non_exhaustive_match: no arm matches `NotPermitted`; add an arm for each, or a `_ =>` arm (http.client_fetch_tls_io_kind) at .blood/pkgs/3d797222d526f8abce5ea11f8e98f57808a157540b92df39b06b63c5da366517/client/live.blood:165:5 (expr 0)\n   --> .blood/pkgs/3d797222d526f8abce5ea11f8e98f57808a157540b92df39b06b63c5da366517/client/live.blood:165:5\n    |\n165 |     match kind {\n166 |         .UnexpectedEof => .Closed,\n    ...\n177 |             | .WouldBlock => .Handshake,\n178 |     }\n[access] rejected view_escapes: borrowed view (borrowed at expr 1) (http:http.Reader.reply) at .blood/pkgs/3d797222d526f8abce5ea11f8e98f57808a157540b92df39b06b63c5da366517/h1/fetch.blood:402:48 (expr 113)\n   --> .blood/pkgs/3d797222d526f8abce5ea11f8e98f57808a157540b92df39b06b63c5da366517/h1/fetch.blood:402:48\n    |\n402 |     http.Reply { status: head.status, headers: head.headers, body, trailers }\n at .blood/pkgs/3d797222d526f8abce5ea11f8e98f57808a157540b92df39b06b63c5da366517/h1/fetch.blood:383:32 (expr 1): borrowed here\n   --> .blood/pkgs/3d797222d526f8abce5ea11f8e98f57808a157540b92df39b06b63c5da366517/h1/fetch.blood:383:32\n    |\n383 |     let head: http.ReplyHead = r.head ?? fail http.FetchError.Reply { err: http.BadReply { at: 0 } }\n  hint: `head` is a borrowed view kept past its lender: write `.clone()` where the view is kept (a store, a return or an argument), give the owner up with `move` if the caller can, return `-> view T from { <parameter> }` to hand that parameter back, or declare `from {}` on the service or trait op wh\n[access] rejected view_escapes: borrowed view (borrowed at expr 5) (http:http.hpack_static_name_vec) at .blood/pkgs/3d797222d526f8abce5ea11f8e98f57808a157540b92df39b06b63c5da366517/h2/hpack.blood:853:5 (expr 0)\n   --> .blood/pkgs/3d797222d526f8abce5ea11f8e98f57808a157540b92df39b06b63c5da366517/h2/hpack.blood:853:5\n    |",
+      "checked_at": "2026-12-27T16:14:42.318Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "shinokamix/bloodtok": {
+      "schema_version": 1,
+      "repo": "shinokamix/bloodtok",
+      "head_sha": "c55893576444f5426ba7626933ec1479b41e5c27",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:14:11.664Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "sidpremkumar/clawban": {
+      "schema_version": 1,
+      "repo": "sidpremkumar/clawban",
+      "head_sha": "f7bcc83bc768f3dc29fbd89edcc3b938827defbc",
+      "subdir": "blood/recover/beside",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1) [subdir: blood/recover/beside]",
+      "error_head": "error: package.lock: `ui` exceeds its package.blood edge: the ref pin (expected refs/tags/v0.0.25 for toolchain 0.0.25; run blood pkg update)",
+      "checked_at": "2026-12-27T16:14:25.730Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "siemko/uap-blood": {
       "schema_version": 1,
       "repo": "Siemko/uap-blood",
@@ -2383,6 +2775,20 @@
       "checked_at": "2026-12-27T11:59:11.081Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52104876174"
     },
+    "sw1ftin/sangui": {
+      "schema_version": 1,
+      "repo": "sw1ftin/sangui",
+      "head_sha": "cefee720c6e5d1882be157e45b5f809806b97db1",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:14:17.822Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "sygix/cleanx": {
       "schema_version": 1,
       "repo": "Sygix/CleanX",
@@ -2425,6 +2831,34 @@
       "checked_at": "2026-12-25T16:37:25.231Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
     },
+    "thevilledev/blood-incantation": {
+      "schema_version": 1,
+      "repo": "thevilledev/blood-incantation",
+      "head_sha": "4be06a97b2cc9f5d2ad5ad94546dcef816066474",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:14:49.912Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
+    "thevilledev/blood-ontology": {
+      "schema_version": 1,
+      "repo": "thevilledev/blood-ontology",
+      "head_sha": "dd9b4fa945c501bf6dceac88619e1b5d46123450",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:14:55.469Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
+    },
     "third774/violet-blood": {
       "schema_version": 1,
       "repo": "third774/violet-blood",
@@ -2438,6 +2872,20 @@
       "error_head": "",
       "checked_at": "2026-12-25T16:37:17.261Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+    },
+    "tobiasfoerg/blood-kit": {
+      "schema_version": 1,
+      "repo": "tobiasfoerg/blood-kit",
+      "head_sha": "a2f8071a95277f6ac1980466dde940b630911c05",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-27T16:15:14.032Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "uhvesta/bloodcode": {
       "schema_version": 1,
@@ -2508,6 +2956,20 @@
       "error_head": "",
       "checked_at": "2026-12-27T12:01:17.192Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52104876174"
+    },
+    "wcygan/bloodhound": {
+      "schema_version": 1,
+      "repo": "wcygan/bloodhound",
+      "head_sha": "7c81bba306a2623f00f946efa74e04d62940cc0c",
+      "subdir": "",
+      "blood_version": "0.0.25",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[access] rejected view_escapes: borrowed view (borrowed at expr 242) (bloodhound:bloodhound.spatial_eval.select_key_ticks) at lib/spatial_eval.blood:203:81 (expr 268)\n   --> lib/spatial_eval.blood:203:81\n    |\n203 |         out.push(KeyTick { tick: item.tick, round_num: item.round_num, trigger: item.trigger })\n at lib/spatial_eval.blood:200:20 (expr 242): `item` borrows `raw` here\n   --> lib/spatial_eval.blood:200:20\n    |\n200 |         let item = raw[i]\n  hint: `item` holds a view of local `raw` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `raw` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns\nerror: 1 definition(s) refused",
+      "checked_at": "2026-12-27T16:15:04.706Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52135530595"
     },
     "wmclendon/btraceroute": {
       "schema_version": 1,
