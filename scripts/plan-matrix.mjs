@@ -40,6 +40,7 @@ function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEn
   }
 
   const lastRealCheck = (key) => compat.results[key]?.checked_at ?? '';
+  const isInfraError = (key) => compat.results[key]?.status === 'infra-error';
   const isStaleVersion = (key) => {
     if (!targetVersion) return false;
     const ver = compat.results[key]?.blood_version;
@@ -50,18 +51,19 @@ function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEn
   for (const project of projects) {
     const key = project.repo.toLowerCase();
     if (ignored.has(key)) continue;
-    candidates.push({ repo: project.repo, name: project.name, curated: 1, stars: 0, hint: hints.get(key) ?? '', last: lastRealCheck(key), stale: isStaleVersion(key) });
+    candidates.push({ repo: project.repo, name: project.name, curated: 1, stars: 0, hint: hints.get(key) ?? '', last: lastRealCheck(key), stale: isStaleVersion(key), infra: isInfraError(key) });
   }
   for (const item of discovered.projects ?? []) {
     const key = item.repo.toLowerCase();
     if (ignored.has(key) || curated.has(key)) continue;
     const hint = shortestManifest(item.manifest_paths);
     if (!hint) continue;
-    candidates.push({ repo: item.repo, name: item.name || item.repo.split('/')[1], curated: 0, stars: item.stars ?? 0, hint, last: lastRealCheck(key), stale: isStaleVersion(key) });
+    candidates.push({ repo: item.repo, name: item.name || item.repo.split('/')[1], curated: 0, stars: item.stars ?? 0, hint, last: lastRealCheck(key), stale: isStaleVersion(key), infra: isInfraError(key) });
   }
   candidates.sort(
     (a, b) =>
       Number(Boolean(a.last)) - Number(Boolean(b.last)) ||
+      Number(a.infra) - Number(b.infra) ||
       Number(b.stale) - Number(a.stale) ||
       a.last.localeCompare(b.last) ||
       b.curated - a.curated ||

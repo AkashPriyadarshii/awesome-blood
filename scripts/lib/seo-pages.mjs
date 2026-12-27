@@ -250,9 +250,9 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       else if (rOld.status === 'fail' && rNew.status === 'pass') fixed.push({ repo: rNew.repo });
       else if (rOld.status === rNew.status) unchanged += 1;
     }
-    if (broken.length === 0 && fixed.length === 0 && unchanged === 0) continue;
+    if (broken.length === 0 && fixed.length === 0) continue;
     const diffPath = `/releases/diff/v${older}-to-v${newer}`;
-    const diffMod = [...newMap.values()].reduce((max, r) => (shortDate(r.checked_at) > max ? shortDate(r.checked_at) : max), latestMod);
+    const diffMod = [...newMap.values()].map((r) => shortDate(r.checked_at)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).reduce((max, d) => (d > max ? d : max), '') || latestMod;
     const brokenRows = broken
       .sort((a, b) => a.repo.localeCompare(b.repo))
       .map((b) => `<tr><td><a href="/projects/${escapeHtml(encodeRepoPath(b.repo))}">${escapeHtml(b.repo)}</a></td><td>${verdictPill('pass')} → ${verdictPill('fail')}</td></tr>`);
@@ -285,7 +285,7 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
     const list = byVersion.get(ver).sort((a, b) => a.repo.toLowerCase().localeCompare(b.repo.toLowerCase()));
     const c = tally(list);
     const passRate = c.total > 0 ? ((c.pass / c.total) * 100).toFixed(1) : '0.0';
-    const verMod = list.reduce((max, r) => (shortDate(r.checked_at) > max ? shortDate(r.checked_at) : max), latestMod);
+    const verMod = list.map((r) => shortDate(r.checked_at)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).reduce((max, d) => (d > max ? d : max), '') || latestMod;
     const rows = list.map((r) => {
       const link = `/projects/${encodeRepoPath(r.repo)}`;
       return `<tr><td><a href="${escapeHtml(link)}">${escapeHtml(r.repo)}</a>${r.subdir ? `<br><small>/${escapeHtml(r.subdir)}</small>` : ''}</td><td>${verdictPill(r.status)}</td><td>${shortDate(r.checked_at)}</td><td>${escapeHtml(r.summary || '')}</td></tr>`;

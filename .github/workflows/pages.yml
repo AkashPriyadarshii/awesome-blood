@@ -105,6 +105,7 @@ jobs:
           node-version: 24
 
       - name: Build canonical sitemap and ping IndexNow (diff only)
+        continue-on-error: true
         run: |
           node scripts/build-site.mjs
           node scripts/ping-indexnow.mjs --diff

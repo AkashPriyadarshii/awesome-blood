@@ -20,7 +20,10 @@ function extractEntries(xml) {
 
 async function fetchLiveSitemap() {
   try {
-    const res = await fetch(`${SITE_URL}/sitemap.xml`, { headers: { Accept: 'application/xml' } });
+    const res = await fetch(`${SITE_URL}/sitemap.xml`, {
+      headers: { Accept: 'application/xml' },
+      signal: AbortSignal.timeout(15_000),
+    });
     if (!res.ok) return null;
     return extractEntries(await res.text());
   } catch {
@@ -42,9 +45,11 @@ async function main() {
   let urlList = [...localEntries.keys()];
   if (diffOnly) {
     const liveEntries = await fetchLiveSitemap();
-    if (liveEntries && liveEntries.size > 0) {
-      urlList = urlList.filter((url) => !liveEntries.has(url) || liveEntries.get(url) !== localEntries.get(url));
+    if (!liveEntries || liveEntries.size === 0) {
+      console.log('indexnow: live sitemap unavailable, skipping --diff submission to avoid burst');
+      return;
     }
+    urlList = urlList.filter((url) => !liveEntries.has(url) || liveEntries.get(url) !== localEntries.get(url));
   }
 
   if (urlList.length === 0) {
@@ -69,6 +74,7 @@ async function main() {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(15_000),
   });
   if (!res.ok) {
     const body = await res.text().catch(() => '');

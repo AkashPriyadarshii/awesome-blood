@@ -200,7 +200,13 @@ async function fetchRelease() {
 async function main() {
   const releaseOnly = process.argv.includes('--release-only');
   if (releaseOnly) {
-    const release = await fetchRelease();
+    let release;
+    try {
+      release = await fetchRelease();
+    } catch (error) {
+      console.log(`::warning::discover --release-only skipped: ${String(error.message).slice(0, 200)}`);
+      return;
+    }
     const releaseFile = fromRoot('data', 'blood-release.json');
     const previousRelease = readJson(releaseFile, null);
     const releaseChanged = !sameRelease(previousRelease, release);

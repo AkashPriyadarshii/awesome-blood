@@ -47,16 +47,28 @@ jobs:
           PLAN_MAX_MATRIX: '60'
 
       # Warm the Blood release archive cache in the trusted plan job (zero untrusted code)
-      # so parallel probe jobs reuse it read-only instead of re-downloading ~140 MB each.
-      - name: Download Blood release archive for cache
+      # only on a cache miss so parallel probe jobs reuse it read-only instead of re-downloading ~140 MB each.
+      - name: Check Blood release archive cache
+        id: cache-check
         if: steps.plan.outputs.count != '0'
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/blood-ci/downloads
+          key: blood-archive-${{ runner.os }}-${{ runner.arch }}-${{ steps.plan.outputs.tag }}
+          lookup-only: true
+
+      - name: Download Blood release archive for cache
+        if: steps.plan.outputs.count != '0' && steps.cache-check.outputs.cache-hit != 'true'
+        continue-on-error: true
         run: bash scripts/install-toolchain.sh
         env:
           BLOOD_VERSION: ${{ steps.plan.outputs.blood_version }}
           BLOOD_TAG: ${{ steps.plan.outputs.tag }}
 
       - name: Save Blood release archive cache
-        if: steps.plan.outputs.count != '0'
+        if: steps.plan.outputs.count != '0' && steps.cache-check.outputs.cache-hit != 'true'
+        continue-on-error: true
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/blood-ci/downloads
