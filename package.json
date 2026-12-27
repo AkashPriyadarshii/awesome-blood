@@ -14,6 +14,7 @@
     "aggregate": "node scripts/aggregate.mjs",
     "aggregate:check": "node scripts/aggregate.mjs --check",
     "build:site": "node scripts/build-site.mjs",
+    "indexnow": "node scripts/ping-indexnow.mjs",
     "discover": "node scripts/discover.mjs",
     "plan": "node scripts/plan-matrix.mjs",
     "test:smoke": "node scripts/verify.mjs && node --test tests/*.test.mjs && node scripts/aggregate.mjs --check"
