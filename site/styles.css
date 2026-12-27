@@ -779,6 +779,8 @@ svg.stamp {
 .result {
   position: relative;
   border-bottom: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-size: 0 96px;
   /* Deep links land below the sticky topbar, never underneath it. */
   scroll-margin-top: calc(var(--topbar-h) + var(--s3));
 }

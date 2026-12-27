@@ -235,6 +235,14 @@ export function renderBadge({ result, version }) {
   ].join('');
 }
 
+function renderHubPagesLines() {
+  return [
+    '## Pages',
+    `- Categories: ${SITE_URL}/libraries, ${SITE_URL}/apps, ${SITE_URL}/tooling, ${SITE_URL}/examples`,
+    `- Guides & comparison: ${SITE_URL}/compare, ${SITE_URL}/check-blood-compatibility`,
+  ];
+}
+
 export function renderLlmsTxt({ projects, compat, release }) {
   const results = resultsArray(compat);
   const { current, stale, version } = currentReleaseResults(compat, release);
@@ -274,6 +282,8 @@ export function renderLlmsTxt({ projects, compat, release }) {
     `- Machine-readable data: ${SITE_URL}/data/compat.json, ${SITE_URL}/data/projects.json, ${SITE_URL}/data/blood-release.json`,
     `- Discovery: ${SITE_URL}/sitemap.xml and ${SITE_URL}/robots.txt`,
     `- Badges: ${SITE_URL}/badges/OWNER/REPO.svg`,
+    '',
+    ...renderHubPagesLines(),
     '',
     '## Verified results',
   ];
@@ -374,6 +384,8 @@ export function renderSiteMarkdown({ projects, compat, release }) {
     `- Data: ${SITE_URL}/data/compat.json, ${SITE_URL}/data/projects.json, ${SITE_URL}/data/blood-release.json`,
     `- Discovery: ${SITE_URL}/sitemap.xml and ${SITE_URL}/robots.txt`,
     `- Trust anchors: ${SITE_URL}/about, ${SITE_URL}/contact, ${SITE_URL}/privacy`,
+    '',
+    ...renderHubPagesLines(),
     '',
     '## Curated catalog',
   ];

@@ -97,6 +97,7 @@ function pageShell({ title, description, canonicalPath, modifiedAt = '', robots 
   ${robots ? `<meta name="robots" content="${escapeHtml(robots)}">` : ''}
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="${escapeHtml(canonical)}">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Awesome Blood verdicts">
   <link rel="describedby" href="/llms.txt">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
@@ -104,11 +105,20 @@ function pageShell({ title, description, canonicalPath, modifiedAt = '', robots 
   <meta property="og:url" content="${escapeHtml(canonical)}">
   <meta property="og:site_name" content="Awesome Blood">
   <meta property="og:image" content="${SITE_URL}/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${SITE_URL}/assets/social-preview.png">
   <script type="application/ld+json">${jsonLdSafe({ '@context': 'https://schema.org', '@graph': graph })}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/styles.css">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  </noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -211,6 +221,23 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
         { name: category, path: `/${meta.slug}` },
       ],
       bodyHtml,
+      extraJsonLd: [
+        {
+          '@type': 'ItemList',
+          name: `${meta.heading} (${items.length})`,
+          numberOfItems: items.length,
+          itemListElement: items.map((p, i) => {
+            const r = resultByRepo.get(p.repo.toLowerCase());
+            const itemUrl = r ? `${SITE_URL}/projects/${encodeRepoPath(r.repo)}` : `https://github.com/${encodeRepoPath(p.repo)}`;
+            return {
+              '@type': 'ListItem',
+              position: i + 1,
+              name: p.name,
+              url: itemUrl,
+            };
+          }),
+        },
+      ],
     });
     writeText(path.join(outDir, `${meta.slug}.html`), html);
     sitemapEntries.push({ path: `/${meta.slug}`, lastmod: latestMod, priority: '0.8' });
@@ -315,6 +342,19 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
         { name: `Blood v${ver}`, path: `/releases/v${ver}` },
       ],
       bodyHtml,
+      extraJsonLd: [
+        {
+          '@type': 'ItemList',
+          name: `Blood v${ver} compatibility report`,
+          numberOfItems: list.length,
+          itemListElement: list.map((r, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: r.repo,
+            url: `${SITE_URL}/projects/${encodeRepoPath(r.repo)}`,
+          })),
+        },
+      ],
     });
     writeText(path.join(outDir, 'releases', `v${ver}.html`), html);
     sitemapEntries.push({ path: `/releases/v${ver}`, lastmod: verMod, priority: '0.9' });
@@ -374,6 +414,16 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
         { name: r.repo, path: `/projects/${owner}/${repo}` },
       ],
       bodyHtml,
+      extraJsonLd: [
+        {
+          '@type': 'SoftwareSourceCode',
+          name,
+          description: desc,
+          url: `${SITE_URL}/projects/${owner}/${repo}`,
+          codeRepository: `https://github.com/${encodedPath}`,
+          programmingLanguage: 'Blood',
+        },
+      ],
     });
     writeText(path.join(outDir, 'projects', owner, `${repo}.html`), html);
     if (!isThinStub) {
@@ -397,9 +447,11 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
   ]
     .map((cols) => `<tr>${cols.map((col, idx) => (idx === 0 ? `<td><strong>${escapeHtml(col)}</strong></td>` : `<td>${escapeHtml(col)}</td>`)).join('')}</tr>`)
     .join('\n');
+  const compareTitle = trimTitle('Blood Catalogs & Registries Compared (2026)');
+  const compareDesc = trimWord('Factual comparison of Blood programming language catalogs, registries, and CI verification matrices: Awesome Blood Verified, rbobillot, hashgraph-online, neiii, ExtraBinoss, and blood.supply.', 158);
   const compareHtml = pageShell({
-    title: trimTitle('Blood Catalogs & Registries Compared (2026)'),
-    description: trimWord('Factual comparison of Blood programming language catalogs, registries, and CI verification matrices: Awesome Blood Verified, rbobillot, hashgraph-online, neiii, ExtraBinoss, and blood.supply.', 158),
+    title: compareTitle,
+    description: compareDesc,
     canonicalPath: '/compare',
     modifiedAt: latestMod,
     breadcrumbs: [
@@ -421,14 +473,26 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       '<dt>neiii / ExtraBinoss</dt><dd>Broad curated discovery indexes and commit-activity sparklines.</dd>',
       '</dl></section>',
     ].join('\n'),
+    extraJsonLd: [
+      {
+        '@type': 'TechArticle',
+        headline: 'Blood catalogs & registries compared',
+        description: compareDesc,
+        url: `${SITE_URL}/compare`,
+        ...(latestMod !== 'pending' ? { dateModified: latestMod } : {}),
+        author: { '@type': 'Person', name: 'Akash Priyadarshi', url: 'https://akashpriyadarshi.is-a.dev' },
+      },
+    ],
   });
   writeText(path.join(outDir, 'compare.html'), compareHtml);
   sitemapEntries.push({ path: '/compare', lastmod: latestMod, priority: '0.7' });
 
   // 5. Problem-words guide (/check-blood-compatibility.html) — answers developer problems without jargon
+  const compatGuideTitle = trimTitle('Which Blood Packages Compile After a Release?');
+  const compatGuideDesc = trimWord('Practical guide to checking whether a Blood project compiles on the latest pre-alpha release, triaging stale package.lock pins, and separating project bugs from compiler regressions.', 158);
   const compatGuideHtml = pageShell({
-    title: trimTitle('Which Blood Packages Compile After a Release?'),
-    description: trimWord('Practical guide to checking whether a Blood project compiles on the latest pre-alpha release, triaging stale package.lock pins, and separating project bugs from compiler regressions.', 158),
+    title: compatGuideTitle,
+    description: compatGuideDesc,
     canonicalPath: '/check-blood-compatibility',
     modifiedAt: latestMod,
     breadcrumbs: [
@@ -449,6 +513,16 @@ export function buildSeoPages({ outDir, projects = [], compat = {}, release = {}
       '<section style="margin-top:var(--s6);"><h2>4. Know what a pass does and does not prove</h2>',
       '<p>A <code>pass</code> means <code>blood check</code> exited 0 on Linux x86_64 for that single Blood release. It is not a runtime test, a security audit, or a guarantee on macOS arm64, Linux arm64, or experimental Windows x86_64 builds.</p></section>',
     ].join('\n'),
+    extraJsonLd: [
+      {
+        '@type': 'TechArticle',
+        headline: 'Which Blood packages still compile after a release?',
+        description: compatGuideDesc,
+        url: `${SITE_URL}/check-blood-compatibility`,
+        ...(latestMod !== 'pending' ? { dateModified: latestMod } : {}),
+        author: { '@type': 'Person', name: 'Akash Priyadarshi', url: 'https://akashpriyadarshi.is-a.dev' },
+      },
+    ],
   });
   writeText(path.join(outDir, 'check-blood-compatibility.html'), compatGuideHtml);
   sitemapEntries.push({ path: '/check-blood-compatibility', lastmod: latestMod, priority: '0.8' });
