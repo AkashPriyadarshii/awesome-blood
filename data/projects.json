@@ -337,6 +337,18 @@
       "description": "Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API."
     },
     {
+      "repo": "simciudev/blood-mail",
+      "name": "blood-mail",
+      "category": "Libraries",
+      "description": "Compose HTML and plain text email, send via SMTP or 11 provider APIs, and test with an in-memory outbox.",
+      "homepage": "https://mail.simciu.here",
+      "tags": [
+        "email",
+        "smtp",
+        "html"
+      ]
+    },
+    {
       "repo": "0xZKnw/blood-mcp",
       "name": "blood-mcp",
       "category": "Libraries",
