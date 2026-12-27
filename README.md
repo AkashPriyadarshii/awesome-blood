@@ -709,7 +709,7 @@ Verified with the `linux-x86_64` Blood release `0.0.23` (`v0.0.23`, published 20
 - **Passing?** Embed the badge for your repository:
 
 ```md
-[![Verified on Blood 0.0.23](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/#OWNER/REPO)
+[![Verified on Blood 0.0.23](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)
 ```
 
 ## How it works

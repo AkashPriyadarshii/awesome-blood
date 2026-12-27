@@ -52,7 +52,7 @@ Verified with the `linux-x86_64` Blood release `{{BLOOD_VERSION}}` (`{{BLOOD_TAG
 - **Passing?** Embed the badge for your repository:
 
 ```md
-[![Verified on Blood {{BLOOD_VERSION}}](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/#OWNER/REPO)
+[![Verified on Blood {{BLOOD_VERSION}}](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)
 ```
 
 ## How it works
