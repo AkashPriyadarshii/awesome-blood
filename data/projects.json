@@ -355,6 +355,12 @@
       "description": "HTML and CSS to PDF converter in Blood compiled to WebAssembly without a browser."
     },
     {
+      "repo": "riccardomerolla/blood-replay",
+      "name": "blood-replay",
+      "category": "Libraries",
+      "description": "Records the calls a service receives with one derive, then replays them offline in tests and stops the test when a call changes."
+    },
+    {
       "repo": "oieduardorabelo/bloodgraph",
       "name": "Bloodgraph",
       "category": "Libraries",
