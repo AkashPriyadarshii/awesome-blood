@@ -430,6 +430,12 @@
       "description": "A port of Google's libphonenumber that parses, validates and formats phone numbers of every country."
     },
     {
+      "repo": "dzmitrys-dev/linq-blood-lang",
+      "name": "linq",
+      "category": "Libraries",
+      "description": "Pre-alpha query library for Blood with C# LINQ-style operators over lists and streams, and a typed SQL builder for SQLite and PostgreSQL."
+    },
+    {
       "repo": "postshiba/postshiba-blood",
       "name": "PostShiba for Blood",
       "category": "Libraries",
