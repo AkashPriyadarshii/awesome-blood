@@ -418,6 +418,12 @@
       "description": "Formats numbers, byte sizes, durations and times as readable text for Blood programs."
     },
     {
+      "repo": "dzmitrys-dev/kardio",
+      "name": "Kardio",
+      "category": "Libraries",
+      "description": "Pre-alpha web framework for Blood with app scaffolding, code generators and contract checks that suggest patches; its HTTP server is still in development."
+    },
+    {
       "repo": "distortriver/libphonenumber.blood",
       "name": "libphonenumber.blood",
       "category": "Libraries",
