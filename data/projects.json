@@ -246,6 +246,13 @@
       "description": "A parametric solid modeler for parts, assemblies and technical drawings, with STL export."
     },
     {
+      "repo": "satyakwok/runut",
+      "name": "runut",
+      "category": "Apps",
+      "description": "Finds failed requests in JSON and logfmt logs and groups them by the first problem seen.",
+      "homepage": "https://runut.satyakwok.dev"
+    },
+    {
       "repo": "blood-grimoire/scent-of-blood",
       "name": "Scent of Blood",
       "category": "Apps",
