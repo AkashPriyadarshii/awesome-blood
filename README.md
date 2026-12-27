@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**39 of 92 checked on Blood `0.0.25`** · ✅ 20 pass · ❌ 18 fail · ⏭️ 0 skip · ⚠️ 1 infra-error · 152 older verdicts awaiting re-check
+**39 of 93 checked on Blood `0.0.25`** · ✅ 20 pass · ❌ 18 fail · ⏭️ 0 skip · ⚠️ 1 infra-error · 152 older verdicts awaiting re-check
 
 Last checked 2026-12-27. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -803,7 +803,7 @@ error: 3 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-49) (49) · [Libraries](#libraries-25) (25) · [Tooling](#tooling-12) (12) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-49) (49) · [Libraries](#libraries-26) (26) · [Tooling](#tooling-12) (12) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -863,7 +863,7 @@ _Programs people run._
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (25)
+### Libraries (26)
 
 _Code you add to a Blood project._
 
@@ -885,6 +885,7 @@ _Code you add to a Blood project._
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
 | [html-sanitizer.blood](https://github.com/distortriver/html-sanitizer.blood) | Cleans untrusted HTML against an allowlist to prevent XSS. | ✅ pass |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
+| [Kardio](https://github.com/dzmitrys-dev/kardio) | Pre-alpha web framework for Blood with app scaffolding, code generators and contract checks that suggest patches; its HTTP server is still in development. | ⏳ pending |
 | [libphonenumber.blood](https://github.com/distortriver/libphonenumber.blood) | A port of Google's libphonenumber that parses, validates and formats phone numbers of every country. | ✅ pass |
 | [PostShiba for Blood](https://github.com/postshiba/postshiba-blood) | An experimental client for the PostShiba email API, with stubs for testing sends offline. | ✅ pass |
 | [Strata](https://github.com/OneNoted/blood-strata) | A power-cut tolerant NOR flash journal for sensor readings, with a small file store. | ⚠️ infra-error |
