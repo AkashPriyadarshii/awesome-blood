@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**98 of 97 checked on Blood `0.0.25`** · ✅ 59 pass · ❌ 36 fail · ⏭️ 1 skip · ⚠️ 2 infra-error · 126 older verdicts awaiting re-check
+**98 of 98 checked on Blood `0.0.25`** · ✅ 59 pass · ❌ 36 fail · ⏭️ 1 skip · ⚠️ 2 infra-error · 126 older verdicts awaiting re-check
 
 Last checked 2026-12-27. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1025,7 +1025,7 @@ error: 1 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-49) (49) · [Libraries](#libraries-29) (29) · [Tooling](#tooling-13) (13) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-49) (49) · [Libraries](#libraries-29) (29) · [Tooling](#tooling-14) (14) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1121,12 +1121,13 @@ _Code you add to a Blood project._
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (13)
+### Tooling (14)
 
 _Compilers, editors, harnesses, and infrastructure._
 
 | Project | Description | Status |
 |---|---|---|
+| [bcloc](https://github.com/caspiano/blood-cloc) | Counts code, comments and blank lines by language. | ⏳ pending |
 | [Blood Anything](https://github.com/nazeeh111/blood-anything) | A CLI that profiles workloads, checks Blood ports against the original program, and benchmarks both. | ⏳ pending |
 | [Blood Grimoire](https://github.com/blood-grimoire/grimoire) | An MCP server and registry book of small capability-jailed Blood programs (spells) that agents can list, inspect and run inside declared limits. | ✅ pass |
 | [blood-actionlint](https://github.com/yuseferi/blood-actionlint) | Checks GitHub Actions workflow files, with actionlint's messages. | ✅ pass |
