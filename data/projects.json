@@ -349,6 +349,13 @@
       "description": "Community packages for Blood in one repository that takes pull requests."
     },
     {
+      "repo": "1uv0cean/blood-hangul",
+      "name": "blood-hangul",
+      "category": "Libraries",
+      "description": "Korean text processing in pure Blood: Hangul search by initials and syllables, highlighting offsets, particles, and two-set keyboard input.",
+      "homepage": "https://1uv0cean.github.io/blood-hangul/"
+    },
+    {
       "repo": "atbender/blood-kernels",
       "name": "blood-kernels",
       "category": "Libraries",
