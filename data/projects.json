@@ -427,7 +427,7 @@
       "repo": "dzmitrys-dev/kardio",
       "name": "Kardio",
       "category": "Libraries",
-      "description": "Pre-alpha web framework for Blood with app scaffolding, code generators and contract checks that suggest patches; its HTTP server is still in development."
+      "description": "Pre-alpha web framework for Blood with an HTTP server, app scaffolding, code generators and contract checks that suggest patches."
     },
     {
       "repo": "distortriver/libphonenumber.blood",
