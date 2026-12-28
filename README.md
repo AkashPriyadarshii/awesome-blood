@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**98 of 110 checked on Blood `0.0.25`** · ✅ 59 pass · ❌ 36 fail · ⏭️ 1 skip · ⚠️ 2 infra-error · 126 older verdicts awaiting re-check
+**98 of 111 checked on Blood `0.0.25`** · ✅ 59 pass · ❌ 36 fail · ⏭️ 1 skip · ⚠️ 2 infra-error · 126 older verdicts awaiting re-check
 
 Last checked 2026-12-27. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1014,7 +1014,7 @@ error: 1 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-52) (52) · [Libraries](#libraries-34) (34) · [Tooling](#tooling-17) (17) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-52) (52) · [Libraries](#libraries-34) (34) · [Tooling](#tooling-18) (18) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1118,7 +1118,7 @@ _Code you add to a Blood project._
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (17)
+### Tooling (18)
 
 _Compilers, editors, harnesses, and infrastructure._
 
@@ -1128,6 +1128,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [Blood Anything](https://github.com/nazeeh111/blood-anything) | A CLI that profiles workloads, checks Blood ports against the original program, and benchmarks both. | ⏳ pending |
 | [Blood Grimoire](https://github.com/blood-grimoire/grimoire) | An MCP server and registry book of small capability-jailed Blood programs (spells) that agents can list, inspect and run inside declared limits. | ✅ pass |
 | [blood-actionlint](https://github.com/yuseferi/blood-actionlint) | Checks GitHub Actions workflow files, with actionlint's messages. | ✅ pass |
+| [blood-bindgen](https://github.com/DiegoCraft26/blood-bindgen) | Generates Blood bindings from a C header, and checks hand-written ones against it. | ⏳ pending |
 | [blood-flake](https://github.com/itsethandev/blood-flake) | A Nix flake for the Blood compiler and standard library on x86-64 Linux. | ⏭️ skip |
 | [blood-hadolint](https://github.com/yuseferi/blood-hadolint) | Finds common mistakes in Dockerfiles, using hadolint's rule codes. | ✅ pass |
 | [blood-load](https://github.com/yuseferi/blood-load) | Load-tests an HTTP server and reports requests per second, latency percentiles and errors. | ✅ pass |
