@@ -583,6 +583,12 @@
       "description": "Checks GitHub Actions workflow files, with actionlint's messages."
     },
     {
+      "repo": "DiegoCraft26/blood-bindgen",
+      "name": "blood-bindgen",
+      "category": "Tooling",
+      "description": "Generates Blood bindings from a C header, and checks hand-written ones against it."
+    },
+    {
       "repo": "itsethandev/blood-flake",
       "name": "blood-flake",
       "category": "Tooling",
