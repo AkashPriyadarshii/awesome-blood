@@ -502,6 +502,12 @@
       "description": "Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests."
     },
     {
+      "repo": "caspiano/blood-cloc",
+      "name": "bcloc",
+      "category": "Tooling",
+      "description": "Counts code, comments and blank lines by language."
+    },
+    {
       "repo": "nazeeh111/blood-anything",
       "name": "Blood Anything",
       "category": "Tooling",
