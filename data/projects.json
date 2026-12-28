@@ -240,6 +240,12 @@
       "description": "A raster engine and image compositor driven by a text scene language."
     },
     {
+      "repo": "ohernandezdev/pdfblood",
+      "name": "pdfblood",
+      "category": "Apps",
+      "description": "Reads, edits and fills PDFs from the command line or Python: Markdown with tables, CSV and JSON, merge, split, rotate, images and forms."
+    },
+    {
       "repo": "saeedvaziry/pipedown",
       "name": "PipeDown",
       "category": "Apps",
