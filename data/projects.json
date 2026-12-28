@@ -32,6 +32,12 @@
       "description": "Sends files between two computers with a short code, end-to-end encrypted and account-free, with a small Rust desktop window."
     },
     {
+      "repo": "context-dot-dev/blood-browser",
+      "name": "blood-browser",
+      "category": "Apps",
+      "description": "Headless browser written in Blood supporting HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium, and MCP."
+    },
+    {
       "repo": "QAInsights/blood-jmeter-poc",
       "name": "blood-jmeter",
       "category": "Apps",
@@ -210,10 +216,22 @@
       "description": "A notepad calculator for macOS in the spirit of Soulver and Numi: type maths in plain words and see answers as you go."
     },
     {
+      "repo": "rassul-red/napkin-canvas",
+      "name": "napkin-canvas",
+      "category": "Apps",
+      "description": "macOS app that displays coding-agent designs, web pages, and app screens on a live board, written in Blood without a browser."
+    },
+    {
       "repo": "OneNoted/blood-nightjar",
       "name": "Nightjar",
       "category": "Apps",
       "description": "A public transport journey planner that runs locally on GTFS timetables."
+    },
+    {
+      "repo": "ericjuta/omb",
+      "name": "omb",
+      "category": "Apps",
+      "description": "Work-in-progress rewrite of the oh-my-pi terminal coding agent in Blood."
     },
     {
       "repo": "OneNoted/blood-optic",
@@ -361,6 +379,13 @@
       "description": "Typed Apple Metal compute bindings, with precompiled kernels and benchmarks."
     },
     {
+      "repo": "komplexkonjugat/blood-oath",
+      "name": "blood-oath",
+      "category": "Libraries",
+      "description": "Proof-oriented library and contract framework written in Blood.",
+      "homepage": "https://blood-oath.bloodpkgs.org/"
+    },
+    {
       "repo": "luisfelipeluis49/blood-pdf",
       "name": "blood-pdf",
       "category": "Libraries",
@@ -377,6 +402,13 @@
       "name": "Bloodgraph",
       "category": "Libraries",
       "description": "Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph."
+    },
+    {
+      "repo": "voidfab/bloodmagic",
+      "name": "bloodmagic",
+      "category": "Libraries",
+      "description": "UI library written in Blood with GPU primitives, plugins, single-source shaders, and WASM plus wgpu playgrounds.",
+      "homepage": "https://voidfab.github.io/bloodmagic/"
     },
     {
       "repo": "snkh0111/BloodModel",
@@ -416,6 +448,19 @@
       "name": "bsoup",
       "category": "Libraries",
       "description": "A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken."
+    },
+    {
+      "repo": "danieljvdm/dracula",
+      "name": "dracula",
+      "category": "Libraries",
+      "description": "Resumable agent engine for Blood with typed tools, approval gates, and SQLite recovery."
+    },
+    {
+      "repo": "jonathanperis/fletch",
+      "name": "fletch",
+      "category": "Libraries",
+      "description": "Native 2D and 3D game and graphics engine written in Blood with a zero-FFI core.",
+      "homepage": "https://jonathanperis.dev/fletch/"
     },
     {
       "repo": "Den1zzDev/gdblood",
@@ -555,6 +600,12 @@
       "description": "Finds broken links between files and headings in Markdown, without using the network."
     },
     {
+      "repo": "grisetio/blood-nix",
+      "name": "blood-nix",
+      "category": "Tooling",
+      "description": "Nix packages, modules, templates, and a hermetic builder for the Blood programming language."
+    },
+    {
       "repo": "yuseferi/blood-repocheck",
       "name": "blood-repocheck",
       "category": "Tooling",
@@ -579,6 +630,12 @@
       "description": "Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep."
     },
     {
+      "repo": "haalp/paint2blood",
+      "name": "paint2blood",
+      "category": "Tooling",
+      "description": "Tooling to port Python, Go, TypeScript, and Rust programs to Blood with verification and benchmarking."
+    },
+    {
       "repo": "slb350/sanguine",
       "name": "Sanguine",
       "category": "Tooling",
@@ -589,6 +646,18 @@
       "name": "Transfusion",
       "category": "Tooling",
       "description": "An unofficial Blood interpreter, native linker and WebAssembly compiler written in Rust."
+    },
+    {
+      "repo": "LegacyCodeHQ/vscode-blood",
+      "name": "vscode-blood",
+      "category": "Tooling",
+      "description": "VS Code extension for the Blood programming language."
+    },
+    {
+      "repo": "luizsdev/BloodKit",
+      "name": "BloodKit",
+      "category": "Examples",
+      "description": "Collection of 50 open-source projects and native packages for Blood developers."
     },
     {
       "repo": "OneNoted/blood-firefly",

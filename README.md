@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**98 of 98 checked on Blood `0.0.25`** · ✅ 59 pass · ❌ 36 fail · ⏭️ 1 skip · ⚠️ 2 infra-error · 126 older verdicts awaiting re-check
+**98 of 109 checked on Blood `0.0.25`** · ✅ 59 pass · ❌ 36 fail · ⏭️ 1 skip · ⚠️ 2 infra-error · 126 older verdicts awaiting re-check
 
 Last checked 2026-12-27. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -49,14 +49,12 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [Charled1/marrow](https://github.com/Charled1/marrow) | ✅ pass | `0.0.25` | 2026-12-27 |
 | [codecrafters-io/build-your-own-redis](https://github.com/codecrafters-io/build-your-own-redis)<br><sub>`compiled_starters/blood`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
 | [D9theCoder/blood-dm](https://github.com/D9theCoder/blood-dm) | ✅ pass | `0.0.23` | 2026-12-26 |
-| [danieljvdm/dracula](https://github.com/danieljvdm/dracula) | ✅ pass | `0.0.19` | 2026-12-25 |
 | [danielwh2/dormer](https://github.com/danielwh2/dormer) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [DavideCarvalho/artery](https://github.com/DavideCarvalho/artery) | ✅ pass | `0.0.25` | 2026-12-27 |
 | [elianiva/quorum](https://github.com/elianiva/quorum)<br><sub>`packages/qmc`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [elie222/rakazo](https://github.com/elie222/rakazo)<br><sub>`apps/blood-bot`</sub> | ✅ pass | `0.0.25` | 2026-12-27 |
 | [everruns/bashkit](https://github.com/everruns/bashkit)<br><sub>`examples/blood/bashkit`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [gothammm/bloodline](https://github.com/gothammm/bloodline) | ✅ pass | `0.0.23` | 2026-12-26 |
-| [haalp/paint2blood](https://github.com/haalp/paint2blood)<br><sub>`examples/rust/port`</sub> | ✅ pass | `0.0.25` | 2026-12-27 |
 | [irlserver/bloodbond](https://github.com/irlserver/bloodbond) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [jah2488/blood-cov](https://github.com/jah2488/blood-cov) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [jamesward/easyracer](https://github.com/jamesward/easyracer)<br><sub>`blood-stdlib`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
@@ -69,8 +67,6 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [juanpimg/blood.3d](https://github.com/juanpimg/blood.3d) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [Kyza/blood-i18n](https://github.com/Kyza/blood-i18n) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [lassejlv/skills](https://github.com/lassejlv/skills)<br><sub>`skills/bloodbath/examples/tui-counter`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
-| [LegacyCodeHQ/vscode-blood](https://github.com/LegacyCodeHQ/vscode-blood)<br><sub>`docs/demo`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
-| [luizsdev/BloodKit](https://github.com/luizsdev/BloodKit)<br><sub>`packages/ByteFind`</sub> | ✅ pass | `0.0.25` | 2026-12-27 |
 | [lusor-ai/lusor](https://github.com/lusor-ai/lusor)<br><sub>`experimental/lusor-blood`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
 | [mizchi/blood_libs](https://github.com/mizchi/blood_libs) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [mvanhorn/agent-tincan](https://github.com/mvanhorn/agent-tincan)<br><sub>`blood`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
@@ -108,17 +104,14 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [entrptaher/bloodstro](https://github.com/entrptaher/bloodstro)<br><sub>`bloodstro/loaders`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
 | [ErwinPawliczek/bts](https://github.com/ErwinPawliczek/bts) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [GabeHirakawa/bloodcraft](https://github.com/GabeHirakawa/bloodcraft) | ❌ fail | `0.0.23` | 2026-12-26 |
-| [grisetio/blood-nix](https://github.com/grisetio/blood-nix)<br><sub>`checks/fixtures/projects/unknown-pin`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
 | [HarjjotSinghh/bloodmpeg](https://github.com/HarjjotSinghh/bloodmpeg) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [heisantosh/hex](https://github.com/heisantosh/hex)<br><sub>`site/scripts/annotate`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
 | [indexable-inc/blaze](https://github.com/indexable-inc/blaze)<br><sub>`compiler/tools/dev/bench/ansi-job`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
 | [JackShort/venom](https://github.com/JackShort/venom)<br><sub>`pkg/http`</sub> | ❌ fail | `0.0.25` | 2026-12-27 |
 | [jkindrix/blood](https://github.com/jkindrix/blood)<br><sub>`src/selfhost`</sub> | ❌ fail | `0.0.19` | 2026-12-25 |
-| [jonathanperis/fletch](https://github.com/jonathanperis/fletch) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [jrcichra/blood-os](https://github.com/jrcichra/blood-os) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [just-be-dev/game-engine](https://github.com/just-be-dev/game-engine) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [Kevin-Mok/bssh](https://github.com/Kevin-Mok/bssh) | ❌ fail | `0.0.23` | 2026-12-26 |
-| [komplexkonjugat/blood-oath](https://github.com/komplexkonjugat/blood-oath) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [lednhatkhanh/vein](https://github.com/lednhatkhanh/vein) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [manarone/bluau-lang](https://github.com/manarone/bluau-lang) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [maximilianpw/rex-blood](https://github.com/maximilianpw/rex-blood) | ❌ fail | `0.0.25` | 2026-12-27 |
@@ -135,7 +128,6 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [pcstyleorg/bloody-markitdown](https://github.com/pcstyleorg/bloody-markitdown) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [PierreZ/blood-foundationdb](https://github.com/PierreZ/blood-foundationdb) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [RahilBhavan/bloodbox](https://github.com/RahilBhavan/bloodbox) | ❌ fail | `0.0.25` | 2026-12-27 |
-| [rassul-red/napkin-canvas](https://github.com/rassul-red/napkin-canvas) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [raufimusaddiq/soundloop](https://github.com/raufimusaddiq/soundloop)<br><sub>`blood/flacdecode`</sub> | ❌ fail | `0.0.25` | 2026-12-27 |
 | [SamuelMcClanahan/LocalFlow-iOS](https://github.com/SamuelMcClanahan/LocalFlow-iOS)<br><sub>`site/scripts/annotate`</sub> | ❌ fail | `0.0.25` | 2026-12-27 |
 | [sbking/forkscript](https://github.com/sbking/forkscript)<br><sub>`blood/psychoscript-cli`</sub> | ❌ fail | `0.0.25` | 2026-12-27 |
@@ -153,12 +145,9 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [bigx333/glitched-blood](https://github.com/bigx333/glitched-blood) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
 | [blockgameentity/Bloody](https://github.com/blockgameentity/Bloody)<br><sub>`blood/fork/pkg/snappy`</sub> | ⚠️ infra-error | `0.0.25` | 2026-12-27 |
 | [bndnsmth/rowboat](https://github.com/bndnsmth/rowboat) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
-| [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
-| [ericjuta/omb](https://github.com/ericjuta/omb)<br><sub>`packages/ca_print`</sub> | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
 | [lassejlv/blood-blender](https://github.com/lassejlv/blood-blender)<br><sub>`pkg/mask`</sub> | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
 | [luxus/bargain_poe2](https://github.com/luxus/bargain_poe2) | ⚠️ infra-error | `0.0.19` | 2026-12-25 |
 | [ryuzcorp/blade](https://github.com/ryuzcorp/blade) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
-| [voidfab/bloodmagic](https://github.com/voidfab/bloodmagic) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
 
 <details>
 <summary>❌ 63 failing on Blood 0.0.25: compiler output</summary>
@@ -1025,11 +1014,11 @@ error: 1 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-49) (49) · [Libraries](#libraries-29) (29) · [Tooling](#tooling-14) (14) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-52) (52) · [Libraries](#libraries-33) (33) · [Tooling](#tooling-17) (17) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (49)
+### Apps (52)
 
 _Programs people run._
 
@@ -1040,6 +1029,7 @@ _Programs people run._
 | [beichenmc](https://github.com/beichenmc/beichenmc) | Minecraft Java Edition server rewritten in Blood with 27 native plugins. | ✅ pass |
 | [bless](https://github.com/hyein-cbio/bless) | A terminal pager for fast navigation of large text and BGZF-compressed files. | ✅ pass |
 | [Blood Transfusion](https://github.com/robzilla1738/blood-transfusion) | Sends files between two computers with a short code, end-to-end encrypted and account-free, with a small Rust desktop window. | ✅ pass |
+| [blood-browser](https://github.com/context-dot-dev/blood-browser) | Headless browser written in Blood supporting HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium, and MCP. | ⚠️ infra-error |
 | [blood-jmeter](https://github.com/QAInsights/blood-jmeter-poc) | A proof-of-concept load-test runner that takes Apache JMeter .jmx plans and writes .jtl results. | ✅ pass |
 | [Bloodcraft](https://github.com/nearbycoder/bloodcraft) | A sandbox of blocks written in Blood with survival and creative modes, multiplayer, live-loaded plugins and AI companions. | ✅ pass |
 | [Bloodground](https://github.com/praveenperera/bloodground) | Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer. | ✅ pass |
@@ -1068,7 +1058,9 @@ _Programs people run._
 | [mrkdwn](https://github.com/Mvrxel/bloody-mrkdwn) | A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example. | ✅ pass |
 | [muninn-vault-lint](https://github.com/raythurman2386/muninn-vault-lint) | Read-only Markdown vault linter in pure Blood: broken wikilinks, missing heading and block fragments, duplicate titles, JSON reports and Muninn-compatible --list-links. | ✅ pass |
 | [Napkin](https://github.com/inxilpro/napkin) | A notepad calculator for macOS in the spirit of Soulver and Numi: type maths in plain words and see answers as you go. | ✅ pass |
+| [napkin-canvas](https://github.com/rassul-red/napkin-canvas) | macOS app that displays coding-agent designs, web pages, and app screens on a live board, written in Blood without a browser. | ❌ fail |
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | A public transport journey planner that runs locally on GTFS timetables. | ⚠️ infra-error |
+| [omb](https://github.com/ericjuta/omb) | Work-in-progress rewrite of the oh-my-pi terminal coding agent in Blood. | ⚠️ infra-error |
 | [Optic](https://github.com/OneNoted/blood-optic) | A raster engine and image compositor driven by a text scene language. | ⚠️ infra-error |
 | [PipeDown](https://github.com/saeedvaziry/pipedown) | A macOS app that mutes every microphone when you squeeze your AirPods stem, in any app. | ✅ pass |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | A small relational database that runs SQL queries over CSV files. | ⚠️ infra-error |
@@ -1085,7 +1077,7 @@ _Programs people run._
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (29)
+### Libraries (33)
 
 _Code you add to a Blood project._
 
@@ -1098,14 +1090,18 @@ _Code you add to a Blood project._
 | [blood-mail](https://github.com/simciudev/blood-mail) | Compose HTML and plain text email, send via SMTP or 11 provider APIs, and test with an in-memory outbox. | ⏳ pending |
 | [blood-mcp](https://github.com/0xZKnw/blood-mcp) | Native Model Context Protocol (MCP) stdio SDK for Blood with JSON-RPC parsing and response builders. | ✅ pass |
 | [blood-metal](https://github.com/0xZKnw/blood-metal) | Typed Apple Metal compute bindings, with precompiled kernels and benchmarks. | ✅ pass |
+| [blood-oath](https://github.com/komplexkonjugat/blood-oath) | Proof-oriented library and contract framework written in Blood. | ❌ fail |
 | [blood-pdf](https://github.com/luisfelipeluis49/blood-pdf) | HTML and CSS to PDF converter in Blood compiled to WebAssembly without a browser. | ✅ pass |
 | [blood-replay](https://github.com/riccardomerolla/blood-replay) | Records the calls a service receives with one derive, then replays them offline in tests and stops the test when a call changes. | ✅ pass |
 | [Bloodgraph](https://github.com/oieduardorabelo/bloodgraph) | Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph. | ⚠️ infra-error |
+| [bloodmagic](https://github.com/voidfab/bloodmagic) | UI library written in Blood with GPU primitives, plugins, single-source shaders, and WASM plus wgpu playgrounds. | ⚠️ infra-error |
 | [BloodModel](https://github.com/snkh0111/BloodModel) | Native Blood library for multi-criteria decision making, with min-max normalization, entropy weighting, TOPSIS, and numerical validation. | ✅ pass |
 | [BloodRDP](https://github.com/orkuhh/bloodrdp) | An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited. | ⚠️ infra-error |
 | [bloody](https://github.com/devteapot/bloody) | Game engine written in Blood with pluggable ECS, Vulkan/WebGPU rendering, and WebAssembly support. | ✅ pass |
 | [blu](https://github.com/cortesi/blu) | An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine. | ❌ fail |
 | [bsoup](https://github.com/dallas-ng/bsoup) | A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken. | ✅ pass |
+| [dracula](https://github.com/danieljvdm/dracula) | Resumable agent engine for Blood with typed tools, approval gates, and SQLite recovery. | ✅ pass |
+| [fletch](https://github.com/jonathanperis/fletch) | Native 2D and 3D game and graphics engine written in Blood with a zero-FFI core. | ❌ fail |
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
 | [html-sanitizer.blood](https://github.com/distortriver/html-sanitizer.blood) | Cleans untrusted HTML against an allowlist to prevent XSS. | ✅ pass |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
@@ -1121,7 +1117,7 @@ _Code you add to a Blood project._
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (14)
+### Tooling (17)
 
 _Compilers, editors, harnesses, and infrastructure._
 
@@ -1135,19 +1131,23 @@ _Compilers, editors, harnesses, and infrastructure._
 | [blood-hadolint](https://github.com/yuseferi/blood-hadolint) | Finds common mistakes in Dockerfiles, using hadolint's rule codes. | ✅ pass |
 | [blood-load](https://github.com/yuseferi/blood-load) | Load-tests an HTTP server and reports requests per second, latency percentiles and errors. | ✅ pass |
 | [blood-lychee](https://github.com/yuseferi/blood-lychee) | Finds broken links between files and headings in Markdown, without using the network. | ✅ pass |
+| [blood-nix](https://github.com/grisetio/blood-nix) | Nix packages, modules, templates, and a hermetic builder for the Blood programming language. | ❌ fail |
 | [blood-repocheck](https://github.com/yuseferi/blood-repocheck) | Checks workflows, Dockerfiles and Markdown links of a repository in one run. | ✅ pass |
 | [blood-watchexec](https://github.com/yuseferi/blood-watchexec) | Runs a command again whenever files change, and restarts servers. | ✅ pass |
 | [BloodC](https://github.com/0xZKnw/bloodc) | An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French. | ❌ fail |
 | [ERipGrep](https://github.com/RoiSoleil/eripgrep) | Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep. | ⏭️ skip |
+| [paint2blood](https://github.com/haalp/paint2blood) | Tooling to port Python, Go, TypeScript, and Rust programs to Blood with verification and benchmarking. | ✅ pass |
 | [Sanguine](https://github.com/slb350/sanguine) | A fast, extensible coding agent harness written natively in Blood. | ✅ pass |
 | [Transfusion](https://github.com/AfkaraLP/transfusion) | An unofficial Blood interpreter, native linker and WebAssembly compiler written in Rust. | ❌ fail |
+| [vscode-blood](https://github.com/LegacyCodeHQ/vscode-blood) | VS Code extension for the Blood programming language. | ✅ pass |
 
-### Examples (6)
+### Examples (7)
 
 _Small reference programs._
 
 | Project | Description | Status |
 |---|---|---|
+| [BloodKit](https://github.com/luizsdev/BloodKit) | Collection of 50 open-source projects and native packages for Blood developers. | ✅ pass |
 | [Firefly](https://github.com/OneNoted/blood-firefly) | A headless 16-bit computer with 4,096 words of RAM that you can step one instruction at a time. | ⚠️ infra-error |
 | [First Blood](https://github.com/southpolesteve/first-blood) | A small example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo. | ✅ pass |
 | [Fulcrum](https://github.com/OneNoted/blood-fulcrum) | A 2D rigid body physics engine and interactive mechanics workshop that runs offline in the browser. | ✅ pass |
