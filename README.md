@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**98 of 95 checked on Blood `0.0.25`** · ✅ 59 pass · ❌ 36 fail · ⏭️ 1 skip · ⚠️ 2 infra-error · 126 older verdicts awaiting re-check
+**98 of 97 checked on Blood `0.0.25`** · ✅ 59 pass · ❌ 36 fail · ⏭️ 1 skip · ⚠️ 2 infra-error · 126 older verdicts awaiting re-check
 
 Last checked 2026-12-27. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1025,7 +1025,7 @@ error: 1 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-49) (49) · [Libraries](#libraries-28) (28) · [Tooling](#tooling-12) (12) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-49) (49) · [Libraries](#libraries-29) (29) · [Tooling](#tooling-13) (13) · [Examples](#examples-6) (6) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1085,7 +1085,7 @@ _Programs people run._
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (28)
+### Libraries (29)
 
 _Code you add to a Blood project._
 
@@ -1095,6 +1095,7 @@ _Code you add to a Blood project._
 | [bgpu](https://github.com/Joseluk/bgpu) | An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet. | ❌ fail |
 | [blood-contrib](https://github.com/yuseferi/blood-contrib) | Community packages for Blood in one repository that takes pull requests. | ✅ pass |
 | [blood-kernels](https://github.com/atbender/blood-kernels) | Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API. | ❌ fail |
+| [blood-mail](https://github.com/simciudev/blood-mail) | Compose HTML and plain text email, send via SMTP or 11 provider APIs, and test with an in-memory outbox. | ⏳ pending |
 | [blood-mcp](https://github.com/0xZKnw/blood-mcp) | Native Model Context Protocol (MCP) stdio SDK for Blood with JSON-RPC parsing and response builders. | ✅ pass |
 | [blood-metal](https://github.com/0xZKnw/blood-metal) | Typed Apple Metal compute bindings, with precompiled kernels and benchmarks. | ✅ pass |
 | [blood-pdf](https://github.com/luisfelipeluis49/blood-pdf) | HTML and CSS to PDF converter in Blood compiled to WebAssembly without a browser. | ✅ pass |
@@ -1108,7 +1109,7 @@ _Code you add to a Blood project._
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
 | [html-sanitizer.blood](https://github.com/distortriver/html-sanitizer.blood) | Cleans untrusted HTML against an allowlist to prevent XSS. | ✅ pass |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
-| [Kardio](https://github.com/dzmitrys-dev/kardio) | Pre-alpha web framework for Blood with app scaffolding, code generators and contract checks that suggest patches; its HTTP server is still in development. | ✅ pass |
+| [Kardio](https://github.com/dzmitrys-dev/kardio) | Pre-alpha web framework for Blood with an HTTP server, app scaffolding, code generators and contract checks that suggest patches. | ✅ pass |
 | [libphonenumber.blood](https://github.com/distortriver/libphonenumber.blood) | A port of Google's libphonenumber that parses, validates and formats phone numbers of every country. | ✅ pass |
 | [linq](https://github.com/dzmitrys-dev/linq-blood-lang) | Pre-alpha query library for Blood with C# LINQ-style operators over lists and streams, and a typed SQL builder for SQLite and PostgreSQL. | ✅ pass |
 | [PostShiba for Blood](https://github.com/postshiba/postshiba-blood) | An experimental client for the PostShiba email API, with stubs for testing sends offline. | ✅ pass |
@@ -1120,12 +1121,13 @@ _Code you add to a Blood project._
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (12)
+### Tooling (13)
 
 _Compilers, editors, harnesses, and infrastructure._
 
 | Project | Description | Status |
 |---|---|---|
+| [Blood Anything](https://github.com/nazeeh111/blood-anything) | A CLI that profiles workloads, checks Blood ports against the original program, and benchmarks both. | ⏳ pending |
 | [Blood Grimoire](https://github.com/blood-grimoire/grimoire) | An MCP server and registry book of small capability-jailed Blood programs (spells) that agents can list, inspect and run inside declared limits. | ✅ pass |
 | [blood-actionlint](https://github.com/yuseferi/blood-actionlint) | Checks GitHub Actions workflow files, with actionlint's messages. | ✅ pass |
 | [blood-flake](https://github.com/itsethandev/blood-flake) | A Nix flake for the Blood compiler and standard library on x86-64 Linux. | ⏭️ skip |

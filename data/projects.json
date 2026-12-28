@@ -337,6 +337,18 @@
       "description": "Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API."
     },
     {
+      "repo": "simciudev/blood-mail",
+      "name": "blood-mail",
+      "category": "Libraries",
+      "description": "Compose HTML and plain text email, send via SMTP or 11 provider APIs, and test with an in-memory outbox.",
+      "homepage": "https://mail.simciu.here",
+      "tags": [
+        "email",
+        "smtp",
+        "html"
+      ]
+    },
+    {
       "repo": "0xZKnw/blood-mcp",
       "name": "blood-mcp",
       "category": "Libraries",
@@ -427,7 +439,7 @@
       "repo": "dzmitrys-dev/kardio",
       "name": "Kardio",
       "category": "Libraries",
-      "description": "Pre-alpha web framework for Blood with app scaffolding, code generators and contract checks that suggest patches; its HTTP server is still in development."
+      "description": "Pre-alpha web framework for Blood with an HTTP server, app scaffolding, code generators and contract checks that suggest patches."
     },
     {
       "repo": "distortriver/libphonenumber.blood",
@@ -494,6 +506,12 @@
       "name": "bcloc",
       "category": "Tooling",
       "description": "Counts code, comments and blank lines by language."
+    },
+    {
+      "repo": "nazeeh111/blood-anything",
+      "name": "Blood Anything",
+      "category": "Tooling",
+      "description": "A CLI that profiles workloads, checks Blood ports against the original program, and benchmarks both."
     },
     {
       "repo": "blood-grimoire/grimoire",
