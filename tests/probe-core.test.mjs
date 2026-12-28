@@ -9,6 +9,7 @@ import {
   findLockfile,
   findManifests,
   normalizeHint,
+  rankManifestPaths,
   safeRepoSlug,
 } from '../scripts/lib/probe-core.mjs';
 
@@ -107,6 +108,25 @@ test('classifyCheck maps exit codes, timeouts, and spawn errors', () => {
   assert.equal(killed.status, 'infra-error');
   assert.equal(killed.exit_code, null);
   assert.match(killed.summary, /killed by a signal/);
+});
+
+test('rankManifestPaths prefers root and primary packages over bench, fixture, and demo paths', () => {
+  const input = [
+    'checks/fixtures/projects/unknown-pin/package.blood',
+    'bench/js/dom/package.blood',
+    'docs/demo/package.blood',
+    'pkg/app/package.blood',
+    'crates/core/package.blood',
+  ];
+  assert.deepEqual(rankManifestPaths(input), [
+    'crates/core/package.blood',
+    'pkg/app/package.blood',
+    'docs/demo/package.blood',
+    'bench/js/dom/package.blood',
+    'checks/fixtures/projects/unknown-pin/package.blood',
+  ]);
+  assert.equal(rankManifestPaths(['bench/a/package.blood', 'package.blood'])[0], 'package.blood');
+  assert.deepEqual(rankManifestPaths([]), []);
 });
 
 test('safeRepoSlug produces filesystem- and artifact-name-safe slugs', () => {

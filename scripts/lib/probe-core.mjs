@@ -28,14 +28,36 @@ function walk(dir, depth, state, manifests, workspaces) {
   }
 }
 
+const SECONDARY_SEGMENTS = new Set([
+  'bench', 'benchmarks', 'checks', 'demo', 'demos', 'doc', 'docs',
+  'example', 'examples', 'experimental', 'fixture', 'fixtures',
+  'release-examples', 'sample', 'samples', 'test', 'tests',
+]);
+
+function manifestRank(relPath) {
+  if (relPath === 'package.blood') return 0;
+  const parts = relPath.toLowerCase().split('/').slice(0, -1);
+  return parts.some((part) => SECONDARY_SEGMENTS.has(part)) ? 2 : 1;
+}
+
+export function rankManifestPaths(paths) {
+  if (!Array.isArray(paths) || paths.length === 0) return [];
+  return [...paths].sort(
+    (a, b) =>
+      manifestRank(a) - manifestRank(b) ||
+      a.split('/').length - b.split('/').length ||
+      a.localeCompare(b),
+  );
+}
+
 export function findManifests(repoDir) {
   const manifests = [];
   const workspaces = [];
   walk(repoDir, 0, { base: repoDir, entries: 0 }, manifests, workspaces);
   const byDepth = (a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b);
-  manifests.sort(byDepth);
+  const ranked = rankManifestPaths(manifests);
   workspaces.sort(byDepth);
-  return { manifests, workspaces };
+  return { manifests: ranked, workspaces };
 }
 
 export function normalizeHint(hint) {

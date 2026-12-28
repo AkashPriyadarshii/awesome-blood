@@ -2,7 +2,7 @@
 // Choose the next batch of repos to compile-test and emit a GitHub Actions matrix.
 import fs from 'node:fs';
 import { MAX_MATRIX, fromRoot, isSafeRepo, readJson } from './lib/common.mjs';
-import { safeRepoSlug } from './lib/probe-core.mjs';
+import { rankManifestPaths, safeRepoSlug } from './lib/probe-core.mjs';
 
 function parseArgs(argv) {
   const args = { githubOutput: false, repos: process.env.SPIKE_REPOS || '' };
@@ -18,15 +18,14 @@ function parseRepos(value) {
   return [...new Set(String(value || '').split(/[\s,;]+/).map((repo) => repo.trim()).filter(Boolean))];
 }
 
-function shortestManifest(paths) {
-  if (!Array.isArray(paths) || paths.length === 0) return '';
-  return [...paths].sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b))[0];
+function bestManifest(paths) {
+  return rankManifestPaths(paths)[0] ?? '';
 }
 
 function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEntries, targetVersion = '' }) {
   const hints = new Map();
   for (const item of discovered.projects ?? []) {
-    const hint = shortestManifest(item.manifest_paths);
+    const hint = bestManifest(item.manifest_paths);
     if (hint) hints.set(item.repo.toLowerCase(), hint);
   }
   const curated = new Map(projects.map((project) => [project.repo.toLowerCase(), project]));
@@ -56,7 +55,7 @@ function buildEntries({ spikeRepos, projects, discovered, compat, ignored, maxEn
   for (const item of discovered.projects ?? []) {
     const key = item.repo.toLowerCase();
     if (ignored.has(key) || curated.has(key)) continue;
-    const hint = shortestManifest(item.manifest_paths);
+    const hint = bestManifest(item.manifest_paths);
     if (!hint) continue;
     candidates.push({ repo: item.repo, name: item.name || item.repo.split('/')[1], curated: 0, stars: item.stars ?? 0, hint, last: lastRealCheck(key), stale: isStaleVersion(key), infra: isInfraError(key) });
   }

@@ -3,6 +3,7 @@
 // Runs in discover.yml with issues:write. Never touches repository code.
 import { fromRoot, isSafeRepo, isoNow, readJson } from './lib/common.mjs';
 import { githubRequest, parseNextLink } from './lib/github.mjs';
+import { rankManifestPaths } from './lib/probe-core.mjs';
 
 const MARKER = '<!-- blood-discovery -->';
 const TITLE = 'New Blood projects found by nightly discovery';
@@ -45,7 +46,7 @@ function buildBody(candidates) {
   );
   for (const item of candidates) {
     if (!isSafeRepo(item.repo)) continue;
-    const manifest = (item.manifest_paths[0] || 'package.blood').replace(/[`\r\n]/g, '');
+    const manifest = (rankManifestPaths(item.manifest_paths)[0] || 'package.blood').replace(/[`\r\n]/g, '');
     lines.push(
       `| [${cell(item.repo, 100)}](https://github.com/${item.repo}) | ${item.stars ?? 0} | ${cell(item.description)} | \`${manifest}\` |`,
     );
