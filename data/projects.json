@@ -631,6 +631,12 @@
       "description": "Checks workflows, Dockerfiles and Markdown links of a repository in one run."
     },
     {
+      "repo": "lestercrafton/blood-route",
+      "name": "blood-route",
+      "category": "Tooling",
+      "description": "Checks whether agents can reuse reviewed intent labels before calling a model, with a Blood CLI and a local MCP server."
+    },
+    {
       "repo": "yuseferi/blood-watchexec",
       "name": "blood-watchexec",
       "category": "Tooling",
