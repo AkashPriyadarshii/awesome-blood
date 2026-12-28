@@ -589,6 +589,12 @@
       "description": "Generates Blood bindings from a C header, and checks hand-written ones against it."
     },
     {
+      "repo": "lestercrafton/blood-cassette",
+      "name": "blood-cassette",
+      "category": "Tooling",
+      "description": "Deterministic agent evaluation, cassette replay, and fault-injection harness written in Blood."
+    },
+    {
       "repo": "itsethandev/blood-flake",
       "name": "blood-flake",
       "category": "Tooling",
