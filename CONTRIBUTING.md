@@ -26,11 +26,11 @@ Thanks for helping keep Blood projects honest. This repository is a community pr
    node --test tests/*.test.mjs
    ```
 
-   Do **not** edit `README.md` in your PR — it is regenerated automatically after merge on `main` (which prevents merge conflicts across concurrent PRs).
+   Do **not** edit `README.md` in your PR; it is regenerated automatically after merge on `main` (which prevents merge conflicts across concurrent PRs).
 
 3. Open a PR with one project per PR. The next scheduled matrix run will report `pass`, `fail`, or `skip` for it.
 
-If your repository has a `package.blood` manifest or the `blood-lang` topic, nightly discovery will find it too — a PR is only needed to pin a curated display name and description.
+If your repository has a `package.blood` manifest or the `blood-lang` topic, nightly discovery will find it too; a PR is only needed to pin a curated display name and description.
 
 ## What the checks mean
 
