@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**117 of 121 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
+**117 of 126 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
 
 Last checked 2026-12-29. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1299,11 +1299,11 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-54) (54) · [Libraries](#libraries-39) (39) · [Tooling](#tooling-21) (21) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-55) (55) · [Libraries](#libraries-42) (42) · [Tooling](#tooling-22) (22) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (54)
+### Apps (55)
 
 _Programs people run._
 
@@ -1362,9 +1362,10 @@ _Programs people run._
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | A text score sequencer and synthesizer that renders music to audio. | ⚠️ infra-error |
 | [Traylit](https://github.com/PranshuBasak/Traylit) | A Windows tray app with sixty small image, video, audio, text and file tools, rewritten from QUANT. | ❌ fail |
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ❌ fail |
+| [vein](https://github.com/trash-boy/vein) | Formally verified terminal runtime and PTY multiplexer for coding agents written in Blood, with an optional GPU desktop monitor. | ⏳ pending |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (39)
+### Libraries (42)
 
 _Code you add to a Blood project._
 
@@ -1380,11 +1381,14 @@ _Code you add to a Blood project._
 | [blood-kernels](https://github.com/atbender/blood-kernels) | Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API. | ❌ fail |
 | [blood-mail](https://github.com/simciudev/blood-mail) | Compose HTML and plain text email, send via SMTP or 11 provider APIs, and test with an in-memory outbox. | ✅ pass |
 | [blood-mcp](https://github.com/0xZKnw/blood-mcp) | Native Model Context Protocol (MCP) stdio SDK for Blood with JSON-RPC parsing and response builders. | ✅ pass |
+| [blood-mcp-http](https://github.com/lestercrafton/blood-mcp-http) | MCP Streamable HTTP protocol core, loopback bridge, and conformance suite written in Blood. | ⏳ pending |
 | [blood-metal](https://github.com/0xZKnw/blood-metal) | Typed Apple Metal compute bindings, with precompiled kernels and benchmarks. | ✅ pass |
+| [blood-meter](https://github.com/lestercrafton/blood-meter) | Overflow-safe micro-USD and token budget ledger, retry/circuit-breaker, and JSON Schema Draft 2020-12 validator in Blood. | ⏳ pending |
 | [blood-oath](https://github.com/komplexkonjugat/blood-oath) | Proof-oriented library and contract framework written in Blood. | ❌ fail |
 | [blood-pdf](https://github.com/luisfelipeluis49/blood-pdf) | HTML and CSS to PDF converter in Blood compiled to WebAssembly without a browser. | ✅ pass |
 | [blood-replay](https://github.com/riccardomerolla/blood-replay) | Records the calls a service receives with one derive, then replays them offline in tests and stops the test when a call changes. | ✅ pass |
 | [blood-rrule](https://github.com/AkashPriyadarshii/blood-rrule) | Zero-dependency RFC 5545 RRULE engine in pure Blood compiled to native cdylib (99 KB, Python ctypes) and zero-import WebAssembly (23 KB). | ✅ pass |
+| [blood-scrub](https://github.com/lestercrafton/blood-scrub) | Runtime tool-payload guardrail, secret/PII redactor, and Unicode-smuggling neutralizer with linear taint boundaries in Blood. | ⏳ pending |
 | [Bloodgraph](https://github.com/oieduardorabelo/bloodgraph) | Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph. | ⚠️ infra-error |
 | [bloodmagic](https://github.com/voidfab/bloodmagic) | UI library written in Blood with GPU primitives, plugins, single-source shaders, and WASM plus wgpu playgrounds. | ⚠️ infra-error |
 | [BloodModel](https://github.com/snkh0111/BloodModel) | Native Blood library for multi-criteria decision making, with min-max normalization, entropy weighting, TOPSIS, and numerical validation. | ✅ pass |
@@ -1410,7 +1414,7 @@ _Code you add to a Blood project._
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (21)
+### Tooling (22)
 
 _Compilers, editors, harnesses, and infrastructure._
 
@@ -1427,6 +1431,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [blood-load](https://github.com/yuseferi/blood-load) | Load-tests an HTTP server and reports requests per second, latency percentiles and errors. | ✅ pass |
 | [blood-lychee](https://github.com/yuseferi/blood-lychee) | Finds broken links between files and headings in Markdown, without using the network. | ✅ pass |
 | [blood-nix](https://github.com/grisetio/blood-nix) | Nix packages, modules, templates, and a hermetic builder for the Blood programming language. | ❌ fail |
+| [blood-preflight](https://github.com/lestercrafton/blood-preflight) | Preflight gate, multi-file caps audit, SARIF 2.1.0 output, diagnostic compressor, and MCP server for Blood projects. | ⏳ pending |
 | [blood-repocheck](https://github.com/yuseferi/blood-repocheck) | Checks workflows, Dockerfiles and Markdown links of a repository in one run. | ❌ fail |
 | [blood-route](https://github.com/lestercrafton/blood-route) | Checks whether agents can reuse reviewed intent labels before calling a model, with a Blood CLI and a local MCP server. | ✅ pass |
 | [blood-watchexec](https://github.com/yuseferi/blood-watchexec) | Runs a command again whenever files change, and restarts servers. | ✅ pass |

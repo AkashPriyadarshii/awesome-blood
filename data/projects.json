@@ -338,6 +338,12 @@
       "description": "Malleable software driven by agents, written in Blood."
     },
     {
+      "repo": "trash-boy/vein",
+      "name": "vein",
+      "category": "Apps",
+      "description": "Formally verified terminal runtime and PTY multiplexer for coding agents written in Blood, with an optional GPU desktop monitor."
+    },
+    {
       "repo": "adonm/vixen",
       "name": "Vixen",
       "category": "Apps",
@@ -428,10 +434,22 @@
       "description": "Native Model Context Protocol (MCP) stdio SDK for Blood with JSON-RPC parsing and response builders."
     },
     {
+      "repo": "lestercrafton/blood-mcp-http",
+      "name": "blood-mcp-http",
+      "category": "Libraries",
+      "description": "MCP Streamable HTTP protocol core, loopback bridge, and conformance suite written in Blood."
+    },
+    {
       "repo": "0xZKnw/blood-metal",
       "name": "blood-metal",
       "category": "Libraries",
       "description": "Typed Apple Metal compute bindings, with precompiled kernels and benchmarks."
+    },
+    {
+      "repo": "lestercrafton/blood-meter",
+      "name": "blood-meter",
+      "category": "Libraries",
+      "description": "Overflow-safe micro-USD and token budget ledger, retry/circuit-breaker, and JSON Schema Draft 2020-12 validator in Blood."
     },
     {
       "repo": "komplexkonjugat/blood-oath",
@@ -463,6 +481,12 @@
         "wasm",
         "cdylib"
       ]
+    },
+    {
+      "repo": "lestercrafton/blood-scrub",
+      "name": "blood-scrub",
+      "category": "Libraries",
+      "description": "Runtime tool-payload guardrail, secret/PII redactor, and Unicode-smuggling neutralizer with linear taint boundaries in Blood."
     },
     {
       "repo": "oieduardorabelo/bloodgraph",
@@ -689,6 +713,12 @@
       "name": "blood-nix",
       "category": "Tooling",
       "description": "Nix packages, modules, templates, and a hermetic builder for the Blood programming language."
+    },
+    {
+      "repo": "lestercrafton/blood-preflight",
+      "name": "blood-preflight",
+      "category": "Tooling",
+      "description": "Preflight gate, multi-file caps audit, SARIF 2.1.0 output, diagnostic compressor, and MCP server for Blood projects."
     },
     {
       "repo": "yuseferi/blood-repocheck",
