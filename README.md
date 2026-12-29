@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**114 of 120 checked on Blood `0.0.26`** · ✅ 60 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
+**117 of 120 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
 
 Last checked 2026-12-29. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1373,9 +1373,9 @@ _Code you add to a Blood project._
 | [Bento for Blood](https://github.com/bentonow/bento-blood) | An experimental SDK for the Bento email API: send mail, manage subscribers and track events. | ✅ pass |
 | [bgpu](https://github.com/Joseluk/bgpu) | An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet. | ❌ fail |
 | [blood-contrib](https://github.com/yuseferi/blood-contrib) | Community packages for Blood in one repository that takes pull requests. | ✅ pass |
-| [blood-croniter](https://github.com/AkashPriyadarshii/blood-croniter) | Zero-dependency 5-field cron expression engine in pure Blood compiled to native cdylib (87 KB, Python ctypes) and zero-import WebAssembly (9.4 KB). | ⏳ pending |
+| [blood-croniter](https://github.com/AkashPriyadarshii/blood-croniter) | Zero-dependency 5-field cron expression engine in pure Blood compiled to native cdylib (87 KB, Python ctypes) and zero-import WebAssembly (9.4 KB). | ✅ pass |
 | [blood-hangul](https://github.com/1uv0cean/blood-hangul) | Korean text processing in pure Blood: Hangul search by initials and syllables, highlighting offsets, particles, and two-set keyboard input. | ✅ pass |
-| [blood-jni-android](https://github.com/AkashPriyadarshii/blood-jni-android) | Minimal Kotlin/Android JNI bridge packaging a Blood cdylib (arm64-v8a, API 28+, 16 KB ELF aligned) with a trap-checked C shim and Gradle AAR module. | ⏳ pending |
+| [blood-jni-android](https://github.com/AkashPriyadarshii/blood-jni-android) | Minimal Kotlin/Android JNI bridge packaging a Blood cdylib (arm64-v8a, API 28+, 16 KB ELF aligned) with a trap-checked C shim and Gradle AAR module. | ✅ pass |
 | [blood-kernels](https://github.com/atbender/blood-kernels) | Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API. | ❌ fail |
 | [blood-mail](https://github.com/simciudev/blood-mail) | Compose HTML and plain text email, send via SMTP or 11 provider APIs, and test with an in-memory outbox. | ✅ pass |
 | [blood-mcp](https://github.com/0xZKnw/blood-mcp) | Native Model Context Protocol (MCP) stdio SDK for Blood with JSON-RPC parsing and response builders. | ✅ pass |
@@ -1383,7 +1383,7 @@ _Code you add to a Blood project._
 | [blood-oath](https://github.com/komplexkonjugat/blood-oath) | Proof-oriented library and contract framework written in Blood. | ❌ fail |
 | [blood-pdf](https://github.com/luisfelipeluis49/blood-pdf) | HTML and CSS to PDF converter in Blood compiled to WebAssembly without a browser. | ✅ pass |
 | [blood-replay](https://github.com/riccardomerolla/blood-replay) | Records the calls a service receives with one derive, then replays them offline in tests and stops the test when a call changes. | ✅ pass |
-| [blood-rrule](https://github.com/AkashPriyadarshii/blood-rrule) | Zero-dependency RFC 5545 RRULE engine in pure Blood compiled to native cdylib (99 KB, Python ctypes) and zero-import WebAssembly (23 KB). | ⏳ pending |
+| [blood-rrule](https://github.com/AkashPriyadarshii/blood-rrule) | Zero-dependency RFC 5545 RRULE engine in pure Blood compiled to native cdylib (99 KB, Python ctypes) and zero-import WebAssembly (23 KB). | ✅ pass |
 | [Bloodgraph](https://github.com/oieduardorabelo/bloodgraph) | Durable workflows that survive a crash: a typed graph runtime for Blood inspired by LangGraph. | ⚠️ infra-error |
 | [bloodmagic](https://github.com/voidfab/bloodmagic) | UI library written in Blood with GPU primitives, plugins, single-source shaders, and WASM plus wgpu playgrounds. | ⚠️ infra-error |
 | [BloodModel](https://github.com/snkh0111/BloodModel) | Native Blood library for multi-criteria decision making, with min-max normalization, entropy weighting, TOPSIS, and numerical validation. | ✅ pass |

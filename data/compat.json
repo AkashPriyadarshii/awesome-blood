@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T03:11:03.995Z",
+  "updated_at": "2026-12-29T03:42:38.970Z",
   "blood_version": "0.0.26",
   "results": {
     "0xcydral/blood-anything": {
@@ -184,6 +184,48 @@
       "error_head": "",
       "checked_at": "2026-12-28T20:05:07.332Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52374432453"
+    },
+    "akashpriyadarshii/blood-croniter": {
+      "schema_version": 1,
+      "repo": "AkashPriyadarshii/blood-croniter",
+      "head_sha": "a6117dbb06ac64d5a6bb26fa9f2adb606cb0dfa4",
+      "subdir": "",
+      "blood_version": "0.0.26",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-29T03:42:38.970Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52442963589"
+    },
+    "akashpriyadarshii/blood-jni-android": {
+      "schema_version": 1,
+      "repo": "AkashPriyadarshii/blood-jni-android",
+      "head_sha": "07b433730aaead0b7e1a995bb67aad9926d8cdbe",
+      "subdir": "blood",
+      "blood_version": "0.0.26",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0) [subdir: blood]",
+      "error_head": "",
+      "checked_at": "2026-12-29T03:42:24.572Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52442963589"
+    },
+    "akashpriyadarshii/blood-rrule": {
+      "schema_version": 1,
+      "repo": "AkashPriyadarshii/blood-rrule",
+      "head_sha": "8180f3e7270fa881e04c2ac5c15bcf8356a3ffe4",
+      "subdir": "",
+      "blood_version": "0.0.26",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-29T03:42:20.574Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52442963589"
     },
     "akashpriyadarshii/setup-blood": {
       "schema_version": 1,
