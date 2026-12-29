@@ -686,6 +686,19 @@
       "description": "A fast, extensible coding agent harness written natively in Blood."
     },
     {
+      "repo": "AkashPriyadarshii/setup-blood",
+      "name": "Setup Blood Verified",
+      "category": "Tooling",
+      "description": "Composite GitHub Action installing official Blood releases with fresh SHA-256 verification and archive-only caching across Linux, macOS, and Windows.",
+      "homepage": "https://github.com/marketplace/actions/setup-blood-verified",
+      "tags": [
+        "ci",
+        "github-action",
+        "toolchain",
+        "sha256"
+      ]
+    },
+    {
       "repo": "AfkaraLP/transfusion",
       "name": "Transfusion",
       "category": "Tooling",

@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**57 of 116 checked on Blood `0.0.26`** · ✅ 30 pass · ❌ 27 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 177 older verdicts awaiting re-check
+**57 of 117 checked on Blood `0.0.26`** · ✅ 30 pass · ❌ 27 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 177 older verdicts awaiting re-check
 
 Last checked 2026-12-29. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1178,7 +1178,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-54) (54) · [Libraries](#libraries-35) (35) · [Tooling](#tooling-20) (20) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-54) (54) · [Libraries](#libraries-35) (35) · [Tooling](#tooling-21) (21) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1285,7 +1285,7 @@ _Code you add to a Blood project._
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (20)
+### Tooling (21)
 
 _Compilers, editors, harnesses, and infrastructure._
 
@@ -1309,6 +1309,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [ERipGrep](https://github.com/RoiSoleil/eripgrep) | Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep. | ⏭️ skip |
 | [paint2blood](https://github.com/haalp/paint2blood) | Tooling to port Python, Go, TypeScript, and Rust programs to Blood with verification and benchmarking. | ✅ pass |
 | [Sanguine](https://github.com/slb350/sanguine) | A fast, extensible coding agent harness written natively in Blood. | ✅ pass |
+| [Setup Blood Verified](https://github.com/AkashPriyadarshii/setup-blood) | Composite GitHub Action installing official Blood releases with fresh SHA-256 verification and archive-only caching across Linux, macOS, and Windows. | ⏳ pending |
 | [Transfusion](https://github.com/AfkaraLP/transfusion) | An unofficial Blood interpreter, native linker and WebAssembly compiler written in Rust. | ❌ fail |
 | [vscode-blood](https://github.com/LegacyCodeHQ/vscode-blood) | VS Code extension for the Blood programming language. | ✅ pass |
 
