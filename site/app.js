@@ -196,6 +196,29 @@
     set('stat-fail', String(counts.fail));
     set('stat-skip', String(counts.skip));
     set('stat-skip-sub', `no manifest ${counts.skip} · infra ${counts['infra-error']}`);
+    for (const [key, value] of Object.entries(counts)) {
+      document.querySelectorAll(`[data-stat="${key}"]`).forEach((node) => {
+        node.textContent = String(value);
+      });
+    }
+    const pct = (count) => (counts.total > 0 ? (count / counts.total) * 100 : 0);
+    const passPct = pct(counts.pass);
+    const failPct = pct(counts.fail);
+    const skipPct = pct(counts.skip);
+    const infraPct = pct(counts['infra-error']);
+    set('pass-rate', passPct.toFixed(1));
+    const segments = [
+      ['pass', passPct, 0],
+      ['fail', failPct, passPct],
+      ['skip', skipPct, passPct + failPct],
+      ['infra', infraPct, passPct + failPct + skipPct],
+    ];
+    for (const [key, share, offset] of segments) {
+      const node = document.querySelector(`.pulse__seg--${key}`);
+      if (!node) continue;
+      node.style.setProperty('--seg', share.toFixed(1));
+      node.style.setProperty('--offset', offset.toFixed(1));
+    }
     const curated = state.projects.length;
     if (stale > 0) {
       set('stat-updated', `${stale} older verdict${stale === 1 ? '' : 's'} awaiting re-check`);
@@ -303,7 +326,6 @@
     }
     if ((result.status === 'fail' || result.status === 'infra-error') && result.error_head) {
       const details = el('details', 'error-box');
-      if (result.status === 'fail') details.open = true;
       const summary = el('summary', '', result.status === 'fail' ? 'Compiler output' : 'Runner output');
       const pre = el('pre', '', stripBidi(result.error_head));
       pre.tabIndex = 0;
@@ -331,9 +353,10 @@
     if (!panel) return;
     annotationFor = null;
     annotationEmpty = reason;
+    delete panel.dataset.status;
     const inner = el('div', 'annotation__empty');
     const kicker = el('p', 'annotation__kicker');
-    kicker.appendChild(el('span', '', 'Margin note'));
+    kicker.appendChild(el('span', '', 'Specimen note'));
     inner.appendChild(kicker);
     inner.appendChild(el('p', 'annotation__empty-text', reason === 'none'
       ? 'Nothing filed under that query. Clear the filters to reopen the register.'
@@ -348,10 +371,11 @@
     const index = sortedResults().findIndex((item) => item.repo === result.repo);
     const version = currentVersion();
     annotationFor = result.repo;
+    panel.dataset.status = result.status;
 
     const inner = el('div', 'annotation__inner');
     const kicker = el('p', 'annotation__kicker');
-    kicker.appendChild(el('span', '', 'Margin note'));
+    kicker.appendChild(el('span', '', 'Specimen note'));
     kicker.appendChild(el('span', 'annotation__no', `No. ${accession(index)}`));
     inner.appendChild(kicker);
 
@@ -638,6 +662,17 @@
     // On phones the margin note steps aside while the keyboard is open.
     search.addEventListener('focus', () => document.body.classList.add('is-searching'));
     search.addEventListener('blur', () => document.body.classList.remove('is-searching'));
+    document.addEventListener('keydown', (event) => {
+      const target = event.target;
+      const typing = target instanceof HTMLElement && (target.matches('input, textarea, select') || target.isContentEditable);
+      if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        if (!state.dataLoaded || search.disabled) return;
+        event.preventDefault();
+        search.focus();
+      } else if (event.key === 'Escape' && document.activeElement === search) {
+        search.blur();
+      }
+    });
     $('category').addEventListener('change', (event) => {
       if (!state.dataLoaded) return;
       state.category = event.target.value;
@@ -645,7 +680,7 @@
     });
     $('copy-badge').addEventListener('click', (event) => {
       const button = event.currentTarget;
-      copyText($('badge-snippet').textContent, button, 'Copy');
+      copyText($('badge-snippet').textContent, button, 'Copy Markdown');
     });
     window.addEventListener('hashchange', focusFromHash);
     window.addEventListener('resize', measureTopbar, { passive: true });

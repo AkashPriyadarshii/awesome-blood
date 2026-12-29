@@ -91,11 +91,12 @@ function pageShell({ title, description, canonicalPath, modifiedAt = '', robots 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090809">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   ${modifiedAt ? `<meta property="article:modified_time" content="${escapeHtml(modifiedAt)}">` : ''}
   ${robots ? `<meta name="robots" content="${escapeHtml(robots)}">` : ''}
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="${escapeHtml(canonical)}">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Awesome Blood verdicts">
   <link rel="describedby" href="/llms.txt">
@@ -111,20 +112,15 @@ function pageShell({ title, description, canonicalPath, modifiedAt = '', robots 
   <meta name="twitter:image" content="${SITE_URL}/assets/social-preview.png">
   <script type="application/ld+json">${jsonLdSafe({ '@context': 'https://schema.org', '@graph': graph })}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  </noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="/" aria-label="Awesome Blood Verified home">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.6 4.4 6.6 8 6.6 12.1A6.6 6.6 0 0 1 12 21.4a6.6 6.6 0 0 1-6.6-6.8C5.4 10.5 8.4 6.9 12 2.5Z" fill="currentColor"/><path d="M9.2 14.6c.2 1.7 1.3 2.8 3 3.1" fill="none" stroke="#f7f2ea" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M7.5 17.6h4.1l2.1-5.6 3.4 9.6 2.1-4h5.3" fill="none" stroke="#090809" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="brand__name">Awesome Blood</span>
       <span class="brand__tag">Verified</span>
     </a>
@@ -133,18 +129,18 @@ function pageShell({ title, description, canonicalPath, modifiedAt = '', robots 
       <a href="/libraries">Libraries</a>
       <a href="/apps">Apps</a>
       <a href="/compare">Compare</a>
-      <a href="${escapeHtml(REPO_URL)}" rel="noopener">GitHub</a>
+      <a href="${escapeHtml(REPO_URL)}" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
-  <main id="main" style="max-width:var(--max);margin:0 auto;padding:var(--s8) var(--pad) var(--s12);">
+  <main id="main" class="page-sheet">
 ${breadcrumbNav}
 ${bodyHtml}
   </main>
   <footer class="footer">
     <div class="footer__brand">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.6 4.4 6.6 8 6.6 12.1A6.6 6.6 0 0 1 12 21.4a6.6 6.6 0 0 1-6.6-6.8C5.4 10.5 8.4 6.9 12 2.5Z" fill="currentColor"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M7.5 17.6h4.1l2.1-5.6 3.4 9.6 2.1-4h5.3" fill="none" stroke="#090809" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div>
-        <p class="footer__title">Awesome Blood · Verified</p>
+        <p class="footer__title">Awesome Blood <em>· Verified</em></p>
         <p class="footer__note">Community project by <a href="https://akashpriyadarshi.is-a.dev" rel="noopener">Akash Priyadarshi</a>. Not affiliated with Anomaly. Blood is by <a href="https://anoma.ly" rel="noopener">Anomaly</a>.</p>
       </div>
     </div>
@@ -153,11 +149,13 @@ ${bodyHtml}
       <a href="/contact">contact</a>
       <a href="/privacy">privacy</a>
       <a href="/data/compat.json">compat.json</a>
+      <a href="/data/projects.json">projects.json</a>
       <a href="/feed.xml">feed.xml</a>
       <a href="/llms.txt">llms.txt</a>
       <a href="/sitemap.xml">sitemap.xml</a>
       <a href="${escapeHtml(REPO_URL)}" rel="noopener">Source</a>
     </nav>
+    <p class="footer__fine"><span class="live-dot live-dot--small" aria-hidden="true"></span> Static report · CC0-1.0 data · No tracking · Self-hosted fonts</p>
   </footer>
 </body>
 </html>

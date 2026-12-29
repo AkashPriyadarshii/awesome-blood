@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f1e8">
+  <meta name="theme-color" content="#090809">
   <title>Awesome Blood: Blood Compatibility Matrix ({{RELEASE_TAG}})</title>
   <meta name="description" content="Blood programming language CI compatibility matrix: {{STAT_TOTAL}} projects checked on {{RELEASE_TAG}}, compiler errors, and embeddable badges.">
   <meta property="article:modified_time" content="{{ARTICLE_MODIFIED}}">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://awesome-blood.pages.dev/">
   <link rel="alternate" type="text/markdown" href="/index.md">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Awesome Blood verdicts">
@@ -116,22 +116,17 @@
     }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-    <style>.toolbar { display: none; } .js-only, .annotation__badge { display: none !important; }</style>
-  </noscript>
+  <noscript><style>.toolbar { display: none; } .js-only, .search__kbd { display: none !important; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#results">Skip to results</a>
 
   <header class="topbar">
     <a class="brand" href="./" aria-label="Awesome Blood Verified home">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.6 4.4 6.6 8 6.6 12.1A6.6 6.6 0 0 1 12 21.4a6.6 6.6 0 0 1-6.6-6.8C5.4 10.5 8.4 6.9 12 2.5Z" fill="currentColor"/><path d="M9.2 14.6c.2 1.7 1.3 2.8 3 3.1" fill="none" stroke="#f7f2ea" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M7.5 17.6h4.1l2.1-5.6 3.4 9.6 2.1-4h5.3" fill="none" stroke="#090809" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="brand__name">Awesome Blood</span>
       <span class="brand__tag">Verified</span>
     </a>
@@ -141,56 +136,98 @@
       <a href="/apps">Apps</a>
       <a href="/compare">Compare</a>
       <a href="#method">Method</a>
-      <a href="https://github.com/AkashPriyadarshii/awesome-blood" rel="noopener">GitHub</a>
+      <a class="topnav__cta" href="https://github.com/AkashPriyadarshii/awesome-blood" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__masthead">
-        <p class="register-name">Awesome Blood <span aria-hidden="true">·</span> Accession Register</p>
-        <p class="register-release"><span id="release-tag">{{RELEASE_TAG}}</span></p>
+        <p class="register-name"><span class="live-dot" aria-hidden="true"></span> Awesome Blood <span aria-hidden="true">/</span> Compatibility Register</p>
+        <p class="register-release"><span class="release-chip"><span id="release-tag">{{RELEASE_TAG}}</span></span><span class="masthead-note">Linux x86_64 · daily CI</span></p>
       </div>
 
       <div class="hero__body">
         <div class="hero__copy">
-          <h1 id="hero-title">Awesome Blood: <em>does it still compile</em>?</h1>
-
-          <p class="verdict-line">
-            <span class="verdict-line__scope">Blood <span class="verdict-line__tag" data-release-tag>{{RELEASE_TAG}}</span> <span aria-hidden="true">·</span> Linux x86_64</span>
-            <span class="verdict-line__counts"><span id="stat-total">{{STAT_TOTAL}}</span> checked <span aria-hidden="true">·</span> <span id="stat-pass">{{STAT_PASS}}</span> pass</span>
-            <span class="verdict-line__rest">fail <span id="stat-fail">{{STAT_FAIL}}</span> <span aria-hidden="true">·</span> skip <span id="stat-skip">{{STAT_SKIP}}</span> <span class="verdict-line__sub">(<span id="stat-skip-sub">{{STAT_SKIP_SUB}}</span>)</span></span>
-            <span id="stat-updated" class="verdict-line__updated">{{STAT_UPDATED}}</span>
-          </p>
+          <h1 id="hero-title"><span class="hero__prefix">Awesome Blood:</span> <span class="hero__line">Does it still</span> <em>compile?</em></h1>
 
           <p class="lede">{{ANSWER_SUMMARY}}</p>
+
           <p class="hero__actions">
-            <a class="button" href="#results">Check a repo</a>
-            <a class="button button--ghost" href="#contribute">Add a project</a>
+            <a class="button button--primary" href="#results">Inspect the register <span aria-hidden="true">↓</span></a>
+            <a class="button button--ghost" href="#contribute">Add a project <span aria-hidden="true">↗</span></a>
           </p>
-          <p class="hero__hubs"><a href="releases/{{RELEASE_TAG}}">Release report ({{RELEASE_TAG}})</a> · <a href="libraries">Libraries</a> · <a href="apps">Apps</a> · <a href="tooling">Tooling</a> · <a href="examples">Examples</a> · <a href="compare">Compare</a> · <a href="check-blood-compatibility">Guide</a></p>
+
+          <p class="hero__hubs">
+            <span class="hero__hubs-label">Jump to</span>
+            <a href="releases/{{RELEASE_TAG}}">Release report ({{RELEASE_TAG}})</a>
+            <a href="libraries">Libraries</a>
+            <a href="apps">Apps</a>
+            <a href="tooling">Tooling</a>
+            <a href="examples">Examples</a>
+            <a href="compare">Compare</a>
+            <a href="check-blood-compatibility">Guide</a>
+          </p>
 
           <p class="hero__notes">
-            <span class="note">Not affiliated with Anomaly</span>
-            <span class="note">Typecheck signal on Linux x86_64, not a runtime audit</span>
+            <span class="note"><span class="note__mark" aria-hidden="true">✳</span> Not affiliated with Anomaly</span>
+            <span class="note"><span class="note__mark" aria-hidden="true">◈</span> Typecheck signal on Linux x86_64, not a runtime audit</span>
           </p>
         </div>
 
-        <div class="hero__stamp" aria-hidden="true">
-          <svg viewBox="0 0 160 160" class="stamp">
-            <defs><path id="stampCircle" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
-            <circle cx="80" cy="80" r="72" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 4"/>
-            <text font-size="8.6" fill="currentColor" font-family="'JetBrains Mono', monospace"><textPath href="#stampCircle" startOffset="0" textLength="363" lengthAdjust="spacing">COMPILE-TESTED IN CI · EVERY DAY · </textPath></text>
-            <path d="M80 46c12 15 21 26.5 21 40.5A21 21 0 0 1 80 107a21 21 0 0 1-21-20.5C59 72.5 68 61 80 46Z" fill="currentColor"/>
+        <aside class="readout" aria-label="Current compatibility readout">
+          <div class="readout__top">
+            <span class="readout__eyebrow"><span class="live-dot" aria-hidden="true"></span> Live readout</span>
+            <span class="readout__scope">Blood <span data-release-tag>{{RELEASE_TAG}}</span></span>
+          </div>
+
+          <div class="pulse">
+            <svg class="pulse__svg" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="pulse__track" cx="120" cy="120" r="98" pathLength="100"></circle>
+              <circle class="pulse__seg pulse__seg--pass" cx="120" cy="120" r="98" pathLength="100" style="--seg:{{PASS_PCT}};--offset:0"></circle>
+              <circle class="pulse__seg pulse__seg--fail" cx="120" cy="120" r="98" pathLength="100" style="--seg:{{FAIL_PCT}};--offset:{{PASS_PCT}}"></circle>
+              <circle class="pulse__seg pulse__seg--skip" cx="120" cy="120" r="98" pathLength="100" style="--seg:{{SKIP_PCT}};--offset:{{PASS_FAIL_PCT}}"></circle>
+              <circle class="pulse__seg pulse__seg--infra" cx="120" cy="120" r="98" pathLength="100" style="--seg:{{INFRA_PCT}};--offset:{{PASS_FAIL_SKIP_PCT}}"></circle>
+            </svg>
+            <div class="pulse__center">
+              <p class="pulse__count"><span data-stat="pass">{{STAT_PASS}}</span><span class="pulse__slash">/</span><span id="stat-total">{{STAT_TOTAL}}</span></p>
+              <p class="pulse__label">passing on <span data-release-tag>{{RELEASE_TAG}}</span></p>
+              <p class="pulse__rate"><span id="pass-rate">{{PASS_PCT}}</span><span>% pass rate</span></p>
+            </div>
+          </div>
+
+          <dl class="readout__legend">
+            <div class="readout__stat readout__stat--pass">
+              <dt><i class="dot dot--pass" aria-hidden="true"></i>Pass</dt>
+              <dd id="stat-pass">{{STAT_PASS}}</dd>
+            </div>
+            <div class="readout__stat readout__stat--fail">
+              <dt><i class="dot dot--fail" aria-hidden="true"></i>Fail</dt>
+              <dd id="stat-fail">{{STAT_FAIL}}</dd>
+            </div>
+            <div class="readout__stat readout__stat--skip">
+              <dt><i class="dot dot--skip" aria-hidden="true"></i>Skip</dt>
+              <dd id="stat-skip">{{STAT_SKIP}}</dd>
+            </div>
+          </dl>
+
+          <div class="readout__footer">
+            <p class="readout__meta"><span class="live-dot live-dot--small" aria-hidden="true"></span><span id="stat-updated">{{STAT_UPDATED}}</span></p>
+            <p class="readout__fine" id="stat-skip-sub">{{STAT_SKIP_SUB}}</p>
+          </div>
+          <svg class="readout__trace" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,26 78,26 90,26 96,10 102,35 110,17 118,26 190,26 198,26 207,14 213,31 221,26 360,26"/>
           </svg>
-        </div>
+        </aside>
       </div>
     </section>
 
     <section id="results" class="results-section" aria-labelledby="results-title" tabindex="-1">
       <div class="section-head">
-        <h2 id="results-title">Blood Compatibility <em>Register</em></h2>
+        <div class="section-head__title">
+          <p class="kicker"><span class="kicker__line" aria-hidden="true"></span> Live matrix</p>
+          <h2 id="results-title">The compatibility <em>ledger</em></h2>
+        </div>
         <p class="section-sub" id="release-line">{{RELEASE_LINE}}</p>
       </div>
 
@@ -198,7 +235,8 @@
         <label class="search">
           <span class="sr-only">Search projects</span>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <input id="search" type="search" placeholder="Search project, repo, description…" autocomplete="off" spellcheck="false" disabled>
+          <input id="search" type="search" placeholder="Search projects, repos, descriptions…" autocomplete="off" spellcheck="false" disabled>
+          <kbd class="search__kbd" aria-hidden="true">/</kbd>
         </label>
         <div class="filters" role="group" aria-label="Filter by status">
           <button type="button" class="filter is-active" data-filter="all" aria-pressed="true" disabled>All</button>
@@ -217,17 +255,20 @@
         <p class="noscript-note">Search and filters need JavaScript. Every verdict and the full catalog are listed below, and the raw data is linked in the footer.</p>
       </noscript>
 
-      <p class="count" id="result-count" aria-live="polite" aria-atomic="true">{{RESULT_COUNT}}</p>
+      <div class="register-meta">
+        <p class="count" id="result-count" aria-live="polite" aria-atomic="true">{{RESULT_COUNT}}</p>
+        <p class="register-meta__hint"><span class="register-meta__dot" aria-hidden="true"></span> Select a row to inspect its specimen note</p>
+      </div>
 
       <div id="empty" class="empty"{{EMPTY_HIDDEN}}>
         <p class="empty__kicker">Run queued</p>
         <h3>No compatibility results yet.</h3>
         <p>Once the workflow finishes, every checked project appears here with its status, compiler output, and an embeddable badge. Until then, pending projects stay in the queue below. No result is guessed: pending means CI has not run <code>blood check</code> yet.</p>
-        <a class="button" href="https://github.com/AkashPriyadarshii/awesome-blood/actions/workflows/compat-probe.yml" rel="noopener">Watch the workflow</a>
+        <a class="button button--primary" href="https://github.com/AkashPriyadarshii/awesome-blood/actions/workflows/compat-probe.yml" rel="noopener">Watch the workflow</a>
       </div>
 
       <div class="register-layout">
-        <aside id="annotation" class="annotation" aria-label="Margin note" aria-live="polite">
+        <aside id="annotation" class="annotation" data-status="{{ANNOTATION_STATUS}}" aria-label="Selected specimen note" aria-live="polite">
 {{ANNOTATION}}
         </aside>
 
@@ -244,8 +285,13 @@
           </ol>
 
           <div id="pending-wrap" class="pending-wrap"{{PENDING_HIDDEN}}>
-            <h3 class="pending-title" id="pending-title">Queued for next check <span id="pending-count">{{PENDING_COUNT}}</span></h3>
-            <p class="pending-sub">Catalogued repos waiting for their turn in the daily 40-repo CI rotation.</p>
+            <div class="pending-head">
+              <div>
+                <p class="kicker"><span class="kicker__line" aria-hidden="true"></span> Queue</p>
+                <h3 class="pending-title" id="pending-title">Queued for next check <span id="pending-count">{{PENDING_COUNT}}</span></h3>
+              </div>
+              <p class="pending-sub">Catalogued repos waiting for their turn in the daily 40-repo CI rotation.</p>
+            </div>
             <ul class="chips" id="pending-list">
 {{PENDING_CHIPS}}
             </ul>
@@ -254,94 +300,104 @@
       </div>
     </section>
 
-    <section id="method" class="method" aria-labelledby="method-title">
-      <div class="section-head">
-        <h2 id="method-title">How does <em>blood check</em> CI verification work?</h2>
-        <p class="section-sub">Every result links to the workflow run that produced it.</p>
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <span class="step__no">01</span>
-          <h3>Discover</h3>
-          <p>Nightly GitHub search finds repos with a <code>package.blood</code> manifest or the <code>blood-lang</code> topic, plus curated PRs from <a href="https://github.com/AkashPriyadarshii/awesome-blood/blob/main/data/projects.json" rel="noopener">data/projects.json</a>.</p>
-        </li>
-        <li class="step">
-          <span class="step__no">02</span>
-          <h3>Compile-test</h3>
-          <p>An isolated runner with no repository token and no secrets downloads the official Linux x86_64 toolchain, verifies its SHA-256, clones the repo, fetches locked dependencies, and runs <code>blood check</code>. Output is ANSI-stripped, capped, and redacted before it leaves the job.</p>
-        </li>
-        <li class="step">
-          <span class="step__no">03</span>
-          <h3>Publish</h3>
-          <p>A separate job validates the JSON against a schema, merges it with the previous verdict (an <code>infra-error</code> never overwrites a real result), writes a daily snapshot, and redeploys this page.</p>
-        </li>
-      </ol>
-
-      <dl class="legend" aria-label="Status legend">
-        <div class="legend__item"><dt><span class="pill pill--pass">pass</span></dt><dd><code>blood check</code> exited 0 on the stamped release.</dd></div>
-        <div class="legend__item"><dt><span class="pill pill--fail">fail</span></dt><dd>Compiler diagnostics were reported; exact output is attached to the entry.</dd></div>
-        <div class="legend__item"><dt><span class="pill pill--skip">skip</span></dt><dd>No <code>package.blood</code> manifest found in the repository.</dd></div>
-        <div class="legend__item"><dt><span class="pill pill--infra">infra</span></dt><dd>Clone, network, toolchain, or timeout problem on the runner. The previous verdict is kept.</dd></div>
-      </dl>
-
-      <div class="cta-grid" id="contribute">
-        <div class="cta">
-          <h3>List your Blood repo</h3>
-          <p>Tag your repo <code>blood-lang</code> on GitHub for nightly pickup, or open a PR to <code>data/projects.json</code> for immediate curation. Broke on a new release? See the <a href="check-blood-compatibility">compatibility guide</a>.</p>
-          <a class="button button--ghost" href="https://github.com/AkashPriyadarshii/awesome-blood/blob/main/CONTRIBUTING.md" rel="noopener">Add via projects.json PR</a>
-        </div>
-        <div class="cta cta--badge">
-          <h3>Put your verdict in your README</h3>
-          <p>Live SVG badge showing your latest <code>blood check</code> status — updates automatically after each daily run.</p>
-          <div class="snippet">
-            <code id="badge-snippet">[![Verified on Blood](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)</code>
-            <button type="button" class="copy js-only" id="copy-badge" aria-label="Copy badge markdown">Copy Markdown</button>
+    <div class="paper-zone">
+      <section id="method" class="method" aria-labelledby="method-title">
+        <div class="section-head">
+          <div class="section-head__title">
+            <p class="kicker kicker--dark"><span class="kicker__line" aria-hidden="true"></span> Method</p>
+            <h2 id="method-title">How does <em>blood check</em> CI verification work?</h2>
           </div>
-          <p class="micro-note">Click any repo above to prefill OWNER/REPO, or replace both before pasting.</p>
-          <p class="sr-only" id="copy-status" aria-live="polite"></p>
+          <p class="section-sub">Every result links to the workflow run that produced it.</p>
         </div>
-      </div>
-    </section>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__no">01</span>
+            <h3>Discover</h3>
+            <p>Nightly GitHub search finds repos with a <code>package.blood</code> manifest or the <code>blood-lang</code> topic, plus curated PRs from <a href="https://github.com/AkashPriyadarshii/awesome-blood/blob/main/data/projects.json" rel="noopener">data/projects.json</a>.</p>
+          </li>
+          <li class="step">
+            <span class="step__no">02</span>
+            <h3>Compile-test</h3>
+            <p>An isolated runner with no repository token and no secrets downloads the official Linux x86_64 toolchain, verifies its SHA-256, clones the repo, fetches locked dependencies, and runs <code>blood check</code>. Output is ANSI-stripped, capped, and redacted before it leaves the job.</p>
+          </li>
+          <li class="step">
+            <span class="step__no">03</span>
+            <h3>Publish</h3>
+            <p>A separate job validates the JSON against a schema, merges it with the previous verdict (an <code>infra-error</code> never overwrites a real result), writes a daily snapshot, and redeploys this page.</p>
+          </li>
+        </ol>
 
-    <section id="faq" class="faq" aria-labelledby="faq-title">
-      <div class="section-head">
-        <h2 id="faq-title">Blood Ecosystem &amp; Compatibility <em>FAQ</em></h2>
-        <p class="section-sub">Short answers, each one checkable against the data.</p>
-      </div>
-      <div class="faq-list">
-        <article class="faq-item">
-          <h3>What does a pass mean?</h3>
-          <p>A pass means <code>blood check</code> exited 0 for that project on the stamped Blood release, running on Linux x86_64. It is a typecheck signal, not a runtime test, a security audit, or proof that a project is ready for production. Blood is pre-alpha, so a pass can break on any new release.</p>
-        </article>
-        <article class="faq-item">
-          <h3>Is this an official Blood project?</h3>
-          <p>No. Awesome Blood Verified is a community project by Akash Priyadarshi, not affiliated with or endorsed by Anomaly, the company behind Blood. Every verdict links to its workflow run and the raw data is public. Toolchains come from the official upstream release and are checked by SHA-256.</p>
-        </article>
-        <article class="faq-item">
-          <h3>Which platforms do you check?</h3>
-          <p>Only Linux x86_64, because that is the runner and the archive it installs. Blood also publishes Linux arm64, macOS arm64, and (since v0.0.21) experimental Windows x86_64 archives. A verdict here says nothing about other platforms, other Blood releases, or your local setup.</p>
-        </article>
-        <article class="faq-item">
-          <h3>Why is my project pending or missing?</h3>
-          <p>The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the <code>blood-lang</code> topic, or a <code>package.blood</code> manifest found by nightly discovery. Open a pull request to add yours.</p>
-        </article>
-        <article class="faq-item">
-          <h3>My project failed. What now?</h3>
-          <p>Read the captured compiler output on your entry, push a fix, and the next run re-checks your default branch. A failure can also come from a pre-alpha compiler regression, so open an issue with the run URL if the error looks wrong, or ask to be excluded in <code>data/ignored.json</code>.</p>
-        </article>
-        <article class="faq-item">
-          <h3>Where does the data come from?</h3>
-          <p>From public GitHub repositories, checked by GitHub Actions against the official Blood release. Results are merged into <code>data/compat.json</code>, snapshotted daily under <code>data/history/compat</code>, and rendered into this page and the README. Probe jobs hold no repository token and no secrets. The raw files are public and linked in the footer.</p>
-        </article>
-      </div>
-    </section>
+        <dl class="legend" aria-label="Status legend">
+          <div class="legend__item"><dt><span class="pill pill--pass">pass</span></dt><dd><code>blood check</code> exited 0 on the stamped release.</dd></div>
+          <div class="legend__item"><dt><span class="pill pill--fail">fail</span></dt><dd>Compiler diagnostics were reported; exact output is attached to the entry.</dd></div>
+          <div class="legend__item"><dt><span class="pill pill--skip">skip</span></dt><dd>No <code>package.blood</code> manifest found in the repository.</dd></div>
+          <div class="legend__item"><dt><span class="pill pill--infra">infra</span></dt><dd>Clone, network, toolchain, or timeout problem on the runner. The previous verdict is kept.</dd></div>
+        </dl>
+
+        <div class="cta-grid" id="contribute">
+          <div class="cta">
+            <p class="cta__kicker">Contribute</p>
+            <h3>List your Blood repo</h3>
+            <p>Tag your repo <code>blood-lang</code> on GitHub for nightly pickup, or open a PR to <code>data/projects.json</code> for immediate curation. Broke on a new release? See the <a href="check-blood-compatibility">compatibility guide</a>.</p>
+            <a class="button button--ghost" href="https://github.com/AkashPriyadarshii/awesome-blood/blob/main/CONTRIBUTING.md" rel="noopener">Add via projects.json PR <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="cta cta--badge">
+            <p class="cta__kicker">Embed</p>
+            <h3>Put your verdict in your README</h3>
+            <p>Live SVG badge showing your latest <code>blood check</code> status — updates automatically after each daily run.</p>
+            <div class="snippet">
+              <code id="badge-snippet">[![Verified on Blood](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)</code>
+              <button type="button" class="copy js-only" id="copy-badge" aria-label="Copy badge markdown">Copy Markdown</button>
+            </div>
+            <p class="micro-note">Click any repo above to prefill OWNER/REPO, or replace both before pasting.</p>
+            <p class="sr-only" id="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq" aria-labelledby="faq-title">
+        <div class="section-head">
+          <div class="section-head__title">
+            <p class="kicker kicker--dark"><span class="kicker__line" aria-hidden="true"></span> FAQ</p>
+            <h2 id="faq-title">Blood ecosystem &amp; compatibility <em>FAQ</em></h2>
+          </div>
+          <p class="section-sub">Short answers, each one checkable against the data.</p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>What does a pass mean?</h3>
+            <p>A pass means <code>blood check</code> exited 0 for that project on the stamped Blood release, running on Linux x86_64. It is a typecheck signal, not a runtime test, a security audit, or proof that a project is ready for production. Blood is pre-alpha, so a pass can break on any new release.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is this an official Blood project?</h3>
+            <p>No. Awesome Blood Verified is a community project by Akash Priyadarshi, not affiliated with or endorsed by Anomaly, the company behind Blood. Every verdict links to its workflow run and the raw data is public. Toolchains come from the official upstream release and are checked by SHA-256.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Which platforms do you check?</h3>
+            <p>Only Linux x86_64, because that is the runner and the archive it installs. Blood also publishes Linux arm64, macOS arm64, and (since v0.0.21) experimental Windows x86_64 archives. A verdict here says nothing about other platforms, other Blood releases, or your local setup.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Why is my project pending or missing?</h3>
+            <p>The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the <code>blood-lang</code> topic, or a <code>package.blood</code> manifest found by nightly discovery. Open a pull request to add yours.</p>
+          </article>
+          <article class="faq-item">
+            <h3>My project failed. What now?</h3>
+            <p>Read the captured compiler output on your entry, push a fix, and the next run re-checks your default branch. A failure can also come from a pre-alpha compiler regression, so open an issue with the run URL if the error looks wrong, or ask to be excluded in <code>data/ignored.json</code>.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Where does the data come from?</h3>
+            <p>From public GitHub repositories, checked by GitHub Actions against the official Blood release. Results are merged into <code>data/compat.json</code>, snapshotted daily under <code>data/history/compat</code>, and rendered into this page and the README. Probe jobs hold no repository token and no secrets. The raw files are public and linked in the footer.</p>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="footer__brand">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.6 4.4 6.6 8 6.6 12.1A6.6 6.6 0 0 1 12 21.4a6.6 6.6 0 0 1-6.6-6.8C5.4 10.5 8.4 6.9 12 2.5Z" fill="currentColor"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M7.5 17.6h4.1l2.1-5.6 3.4 9.6 2.1-4h5.3" fill="none" stroke="#090809" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div>
-        <p class="footer__title">Awesome Blood · Verified</p>
+        <p class="footer__title">Awesome Blood <em>· Verified</em></p>
         <p class="footer__note">Community project by <a href="https://akashpriyadarshi.is-a.dev" rel="noopener">Akash Priyadarshi</a>. Not affiliated with Anomaly. Blood is by <a href="https://anoma.ly" rel="noopener">Anomaly</a>.</p>
       </div>
     </div>
@@ -360,6 +416,7 @@
       <a href="https://buymeacoffee.com/AkashPriyadarshi" rel="noopener">Coffee</a>
       <a href="https://github.com/AkashPriyadarshii/awesome-blood" rel="noopener">Source</a>
     </nav>
+    <p class="footer__fine"><span class="live-dot live-dot--small" aria-hidden="true"></span> Static report · CC0-1.0 data · No tracking · Self-hosted fonts</p>
   </footer>
 
   <script src="app.js" defer></script>
