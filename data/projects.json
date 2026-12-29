@@ -381,6 +381,17 @@
       "homepage": "https://1uv0cean.github.io/blood-hangul/"
     },
     {
+      "repo": "Zul-Qarnain/blood-instructor",
+      "name": "blood-instructor",
+      "category": "Libraries",
+      "description": "Structured extraction library that validates LLM JSON replies against a schema and retries with the exact validation errors.",
+      "tags": [
+        "llm",
+        "structured-output",
+        "agents"
+      ]
+    },
+    {
       "repo": "AkashPriyadarshii/blood-jni-android",
       "name": "blood-jni-android",
       "category": "Libraries",
