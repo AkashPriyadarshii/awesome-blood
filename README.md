@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**117 of 126 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
+**117 of 127 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
 
 Last checked 2026-12-29. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1299,11 +1299,11 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-55) (55) · [Libraries](#libraries-42) (42) · [Tooling](#tooling-22) (22) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-56) (56) · [Libraries](#libraries-42) (42) · [Tooling](#tooling-22) (22) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (55)
+### Apps (56)
 
 _Programs people run._
 
@@ -1312,6 +1312,7 @@ _Programs people run._
 | [Apogee](https://github.com/OneNoted/blood-apogee) | A 3D mountain flight game about flying a mail courier, exported as a single offline HTML file. | ✅ pass |
 | [Atoll](https://github.com/OneNoted/blood-atoll) | Builds, inspects and checks FAT disk images in regular files. | ⚠️ infra-error |
 | [beichenmc](https://github.com/beichenmc/beichenmc) | Minecraft Java Edition server rewritten in Blood with 27 native plugins. | ❌ fail |
+| [bleedability](https://github.com/v2nt/bleedability) | Extracts the main article from an HTML page as Markdown, text, HTML or JSON, ported from Mozilla Readability. | ⏳ pending |
 | [bless](https://github.com/hyein-cbio/bless) | A terminal pager for fast navigation of large text and BGZF-compressed files. | ✅ pass |
 | [Blood Transfusion](https://github.com/robzilla1738/blood-transfusion) | Sends files between two computers with a short code, end-to-end encrypted and account-free, with a small Rust desktop window. | ❌ fail |
 | [blood-browser](https://github.com/context-dot-dev/blood-browser) | Headless browser written in Blood supporting HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium, and MCP. | ⚠️ infra-error |
