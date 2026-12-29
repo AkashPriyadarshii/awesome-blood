@@ -141,6 +141,12 @@
       "description": "An offline spreadsheet with a browser editor and command line that exchanges live formulas with XLSX and ODS."
     },
     {
+      "repo": "Nainish-Rai/galaxy-link",
+      "name": "Galaxy Link",
+      "category": "Apps",
+      "description": "Mac menu bar app and Android app that share the clipboard, notifications, files and calls between a Samsung Galaxy phone and a Mac."
+    },
+    {
       "repo": "OneNoted/blood-galley",
       "name": "Galley",
       "category": "Apps",
