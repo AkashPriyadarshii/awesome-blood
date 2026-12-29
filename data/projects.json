@@ -20,6 +20,12 @@
       "description": "Minecraft Java Edition server rewritten in Blood with 27 native plugins."
     },
     {
+      "repo": "v2nt/bleedability",
+      "name": "bleedability",
+      "category": "Apps",
+      "description": "Extracts the main article from an HTML page as Markdown, text, HTML or JSON, ported from Mozilla Readability."
+    },
+    {
       "repo": "hyein-cbio/bless",
       "name": "bless",
       "category": "Apps",
