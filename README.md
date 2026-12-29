@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**117 of 120 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
+**117 of 121 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
 
 Last checked 2026-12-29. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1299,7 +1299,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-54) (54) · [Libraries](#libraries-38) (38) · [Tooling](#tooling-21) (21) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-54) (54) · [Libraries](#libraries-39) (39) · [Tooling](#tooling-21) (21) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1364,7 +1364,7 @@ _Programs people run._
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ❌ fail |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (38)
+### Libraries (39)
 
 _Code you add to a Blood project._
 
@@ -1375,6 +1375,7 @@ _Code you add to a Blood project._
 | [blood-contrib](https://github.com/yuseferi/blood-contrib) | Community packages for Blood in one repository that takes pull requests. | ✅ pass |
 | [blood-croniter](https://github.com/AkashPriyadarshii/blood-croniter) | Zero-dependency 5-field cron expression engine in pure Blood compiled to native cdylib (87 KB, Python ctypes) and zero-import WebAssembly (9.4 KB). | ✅ pass |
 | [blood-hangul](https://github.com/1uv0cean/blood-hangul) | Korean text processing in pure Blood: Hangul search by initials and syllables, highlighting offsets, particles, and two-set keyboard input. | ✅ pass |
+| [blood-instructor](https://github.com/Zul-Qarnain/blood-instructor) | Structured extraction library that validates LLM JSON replies against a schema and retries with the exact validation errors. | ⏳ pending |
 | [blood-jni-android](https://github.com/AkashPriyadarshii/blood-jni-android) | Minimal Kotlin/Android JNI bridge packaging a Blood cdylib (arm64-v8a, API 28+, 16 KB ELF aligned) with a trap-checked C shim and Gradle AAR module. | ✅ pass |
 | [blood-kernels](https://github.com/atbender/blood-kernels) | Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API. | ❌ fail |
 | [blood-mail](https://github.com/simciudev/blood-mail) | Compose HTML and plain text email, send via SMTP or 11 provider APIs, and test with an in-memory outbox. | ✅ pass |
