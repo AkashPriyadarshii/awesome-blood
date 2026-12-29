@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**156 of 114 checked on Blood `0.0.25`** · ✅ 95 pass · ❌ 55 fail · ⏭️ 4 skip · ⚠️ 2 infra-error · 74 older verdicts awaiting re-check
+**156 of 115 checked on Blood `0.0.25`** · ✅ 95 pass · ❌ 55 fail · ⏭️ 4 skip · ⚠️ 2 infra-error · 74 older verdicts awaiting re-check
 
 Last checked 2026-12-28. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1076,7 +1076,7 @@ error: 1 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-53) (53) · [Libraries](#libraries-34) (34) · [Tooling](#tooling-20) (20) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-53) (53) · [Libraries](#libraries-35) (35) · [Tooling](#tooling-20) (20) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1140,7 +1140,7 @@ _Programs people run._
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (34)
+### Libraries (35)
 
 _Code you add to a Blood project._
 
@@ -1165,6 +1165,7 @@ _Code you add to a Blood project._
 | [blu](https://github.com/cortesi/blu) | An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine. | ❌ fail |
 | [bsoup](https://github.com/dallas-ng/bsoup) | A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken. | ✅ pass |
 | [dracula](https://github.com/danieljvdm/dracula) | Resumable agent engine for Blood with typed tools, approval gates, and SQLite recovery. | ✅ pass |
+| [fibrine](https://github.com/elcoosp/fibrine) | CRDT library for Blood (LWW/MV registers, OR-Set, PN-counter, RGA and Fugue text, undo, Merkle range sync) whose merge laws are proven in-language. | ⏳ pending |
 | [fletch](https://github.com/jonathanperis/fletch) | Native 2D and 3D game and graphics engine written in Blood with a zero-FFI core. | ❌ fail |
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
 | [html-sanitizer.blood](https://github.com/distortriver/html-sanitizer.blood) | Cleans untrusted HTML against an allowlist to prevent XSS. | ✅ pass |
