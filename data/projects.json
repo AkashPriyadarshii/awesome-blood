@@ -362,11 +362,35 @@
       "description": "Community packages for Blood in one repository that takes pull requests."
     },
     {
+      "repo": "AkashPriyadarshii/blood-croniter",
+      "name": "blood-croniter",
+      "category": "Libraries",
+      "description": "Zero-dependency 5-field cron expression engine in pure Blood compiled to native cdylib (87 KB, Python ctypes) and zero-import WebAssembly (9.4 KB).",
+      "tags": [
+        "cron",
+        "wasm",
+        "cdylib",
+        "python"
+      ]
+    },
+    {
       "repo": "1uv0cean/blood-hangul",
       "name": "blood-hangul",
       "category": "Libraries",
       "description": "Korean text processing in pure Blood: Hangul search by initials and syllables, highlighting offsets, particles, and two-set keyboard input.",
       "homepage": "https://1uv0cean.github.io/blood-hangul/"
+    },
+    {
+      "repo": "AkashPriyadarshii/blood-jni-android",
+      "name": "blood-jni-android",
+      "category": "Libraries",
+      "description": "Minimal Kotlin/Android JNI bridge packaging a Blood cdylib (arm64-v8a, API 28+, 16 KB ELF aligned) with a trap-checked C shim and Gradle AAR module.",
+      "tags": [
+        "android",
+        "jni",
+        "arm64",
+        "cdylib"
+      ]
     },
     {
       "repo": "atbender/blood-kernels",
@@ -416,6 +440,18 @@
       "name": "blood-replay",
       "category": "Libraries",
       "description": "Records the calls a service receives with one derive, then replays them offline in tests and stops the test when a call changes."
+    },
+    {
+      "repo": "AkashPriyadarshii/blood-rrule",
+      "name": "blood-rrule",
+      "category": "Libraries",
+      "description": "Zero-dependency RFC 5545 RRULE engine in pure Blood compiled to native cdylib (99 KB, Python ctypes) and zero-import WebAssembly (23 KB).",
+      "tags": [
+        "rrule",
+        "rfc5545",
+        "wasm",
+        "cdylib"
+      ]
     },
     {
       "repo": "oieduardorabelo/bloodgraph",
