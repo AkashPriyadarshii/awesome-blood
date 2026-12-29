@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**117 of 127 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
+**117 of 128 checked on Blood `0.0.26`** · ✅ 63 pass · ❌ 51 fail · ⏭️ 3 skip · ⚠️ 0 infra-error · 121 older verdicts awaiting re-check
 
 Last checked 2026-12-29. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1299,11 +1299,11 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-56) (56) · [Libraries](#libraries-42) (42) · [Tooling](#tooling-22) (22) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-57) (57) · [Libraries](#libraries-42) (42) · [Tooling](#tooling-22) (22) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (56)
+### Apps (57)
 
 _Programs people run._
 
@@ -1331,6 +1331,7 @@ _Programs people run._
 | [Etch](https://github.com/OneNoted/blood-etch) | A workshop for two-layer printed circuit boards, with routing, clearance checks and KiCad exchange. | ⚠️ infra-error |
 | [Farad](https://github.com/OneNoted/blood-farad) | A circuit simulator for exploring small analog designs described in text files. | ⚠️ infra-error |
 | [Folio](https://github.com/OneNoted/blood-folio) | An offline spreadsheet with a browser editor and command line that exchanges live formulas with XLSX and ODS. | ⚠️ infra-error |
+| [Galaxy Link](https://github.com/Nainish-Rai/galaxy-link) | Mac menu bar app and Android app that share the clipboard, notifications, files and calls between a Samsung Galaxy phone and a Mac. | ⏳ pending |
 | [Galley](https://github.com/OneNoted/blood-galley) | A typesetting engine that turns manuscripts into paginated, searchable PDFs. | ⚠️ infra-error |
 | [Groove](https://github.com/OneNoted/blood-groove) | A lossless audio workstation that encodes and decodes FLAC and edits recordings down to individual samples. | ✅ pass |
 | [Gyrase](https://github.com/zaydiscold/gyrase) | Searches, aligns, translates and cleans up DNA and protein files, finding a protein's relatives among 576,073 others. | ✅ pass |
