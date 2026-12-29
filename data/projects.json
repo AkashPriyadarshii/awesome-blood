@@ -56,7 +56,7 @@
       "description": "Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
     },
     {
-      "repo": "LevitateOS/blood",
+      "repo": "LevitateOS/bloodloss",
       "name": "BloodLoss",
       "category": "Apps",
       "description": "Tools of a Linux distribution where your own AI agent looks after the system, and a change that breaks it has a way back.",
