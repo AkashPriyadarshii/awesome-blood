@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T02:40:38.801Z",
+  "updated_at": "2026-12-29T03:01:58.838Z",
   "blood_version": "0.0.26",
   "results": {
     "0xcydral/blood-anything": {
@@ -184,6 +184,20 @@
       "error_head": "",
       "checked_at": "2026-12-28T20:05:07.332Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52374432453"
+    },
+    "akashpriyadarshii/setup-blood": {
+      "schema_version": 1,
+      "repo": "AkashPriyadarshii/setup-blood",
+      "head_sha": "09ba19e4dc30781f131f4a7201eb8b51a6a42633",
+      "subdir": "",
+      "blood_version": "0.0.26",
+      "status": "skip",
+      "command": "blood check",
+      "exit_code": null,
+      "summary": "no package.blood manifest found",
+      "error_head": "",
+      "checked_at": "2026-12-29T03:01:58.838Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52437668003"
     },
     "ananjaemin/bloodpack": {
       "schema_version": 1,

@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**57 of 117 checked on Blood `0.0.26`** · ✅ 30 pass · ❌ 27 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 177 older verdicts awaiting re-check
+**58 of 117 checked on Blood `0.0.26`** · ✅ 30 pass · ❌ 27 fail · ⏭️ 1 skip · ⚠️ 0 infra-error · 177 older verdicts awaiting re-check
 
 Last checked 2026-12-29. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1309,7 +1309,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [ERipGrep](https://github.com/RoiSoleil/eripgrep) | Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep. | ⏭️ skip |
 | [paint2blood](https://github.com/haalp/paint2blood) | Tooling to port Python, Go, TypeScript, and Rust programs to Blood with verification and benchmarking. | ✅ pass |
 | [Sanguine](https://github.com/slb350/sanguine) | A fast, extensible coding agent harness written natively in Blood. | ✅ pass |
-| [Setup Blood Verified](https://github.com/AkashPriyadarshii/setup-blood) | Composite GitHub Action installing official Blood releases with fresh SHA-256 verification and archive-only caching across Linux, macOS, and Windows. | ⏳ pending |
+| [Setup Blood Verified](https://github.com/AkashPriyadarshii/setup-blood) | Composite GitHub Action installing official Blood releases with fresh SHA-256 verification and archive-only caching across Linux, macOS, and Windows. | ⏭️ skip |
 | [Transfusion](https://github.com/AfkaraLP/transfusion) | An unofficial Blood interpreter, native linker and WebAssembly compiler written in Rust. | ❌ fail |
 | [vscode-blood](https://github.com/LegacyCodeHQ/vscode-blood) | VS Code extension for the Blood programming language. | ✅ pass |
 
