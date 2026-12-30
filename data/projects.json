@@ -50,6 +50,12 @@
       "description": "A proof-of-concept load-test runner that takes Apache JMeter .jmx plans and writes .jtl results."
     },
     {
+      "repo": "irlserver/bloodbond",
+      "name": "bloodbond",
+      "category": "Apps",
+      "description": "SRTLA bonding sender written in Blood as a drop-in rewrite of srtla_send."
+    },
+    {
       "repo": "nearbycoder/bloodcraft",
       "name": "Bloodcraft",
       "category": "Apps",
@@ -85,6 +91,12 @@
       "name": "Bloodsweeper",
       "category": "Apps",
       "description": "Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included."
+    },
+    {
+      "repo": "4dwaffle/bloody-teams",
+      "name": "bloody-teams",
+      "category": "Apps",
+      "description": "Native Microsoft Teams client for Windows written in Blood."
     },
     {
       "repo": "OxFrancesco/blotion",
@@ -181,6 +193,12 @@
       "name": "Kestrel",
       "category": "Apps",
       "description": "Tools for assembling, linking and testing small RISC-V firmware images."
+    },
+    {
+      "repo": "juancgarza/khartoum",
+      "name": "khartoum",
+      "category": "Apps",
+      "description": "Spreadsheet application in Blood with formulas, macros, SQL, object storage, and a Redis console."
     },
     {
       "repo": "OneNoted/blood-lantern",
@@ -295,11 +313,23 @@
       "description": "A parametric solid modeler for parts, assemblies and technical drawings, with STL export."
     },
     {
+      "repo": "bndnsmth/rowboat",
+      "name": "rowboat",
+      "category": "Apps",
+      "description": "Native PostgreSQL and SQLite workbench, CLI, and read-only MCP server built in Blood for Linux and macOS."
+    },
+    {
       "repo": "satyakwok/runut",
       "name": "runut",
       "category": "Apps",
       "description": "Finds failed requests in JSON and logfmt logs and groups them by the first problem seen.",
       "homepage": "https://runut.satyakwok.dev"
+    },
+    {
+      "repo": "OxFrancesco/scar",
+      "name": "scar",
+      "category": "Apps",
+      "description": "Video-from-code and JSON rendering tool written in Blood without a browser or GPU."
     },
     {
       "repo": "blood-grimoire/scent-of-blood",
@@ -356,6 +386,12 @@
       "description": "Formally verified terminal runtime and PTY multiplexer for coding agents written in Blood, with an optional GPU desktop monitor."
     },
     {
+      "repo": "agilajah/vein",
+      "name": "vein (agilajah)",
+      "category": "Apps",
+      "description": "Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio."
+    },
+    {
       "repo": "adonm/vixen",
       "name": "Vixen",
       "category": "Apps",
@@ -366,6 +402,12 @@
       "name": "aorte",
       "category": "Libraries",
       "description": "CLI experience layer for Blood: man pages, shell completions, config provenance and a zero-allocation argv scanner."
+    },
+    {
+      "repo": "DavideCarvalho/artery",
+      "name": "artery",
+      "category": "Libraries",
+      "description": "Batteries-included framework for the Blood programming language."
     },
     {
       "repo": "bentonow/bento-blood",
@@ -638,6 +680,12 @@
       "description": "Pre-alpha query library for Blood with C# LINQ-style operators over lists and streams, and a typed SQL builder for SQLite and PostgreSQL."
     },
     {
+      "repo": "Charled1/marrow",
+      "name": "marrow",
+      "category": "Libraries",
+      "description": "Early-stage open-source 3D game engine written in Blood for Android and Windows."
+    },
+    {
       "repo": "postshiba/postshiba-blood",
       "name": "PostShiba for Blood",
       "category": "Libraries",
@@ -690,6 +738,12 @@
       "name": "Violet Blood",
       "category": "Libraries",
       "description": "An experimental SDK for writing small native VioletOS apps and games."
+    },
+    {
+      "repo": "jlucaso1/whatsvein",
+      "name": "whatsvein",
+      "category": "Libraries",
+      "description": "Pre-alpha WhatsApp protocol port to Blood using std and official Blood packages."
     },
     {
       "repo": "raythurman2386/blood-wikilink",
@@ -797,6 +851,12 @@
       "name": "BloodC",
       "category": "Tooling",
       "description": "An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French."
+    },
+    {
+      "repo": "ananjaemin/bloodpack",
+      "name": "bloodpack",
+      "category": "Tooling",
+      "description": "Standalone React Native bundler written in pure Blood."
     },
     {
       "repo": "RoiSoleil/eripgrep",
