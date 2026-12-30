@@ -553,6 +553,12 @@
       "description": "A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken."
     },
     {
+      "repo": "elcoosp/cicatrix",
+      "name": "cicatrix",
+      "category": "Libraries",
+      "description": "Incremental computation engine for Blood: memoized queries, dependency scars, red-green validation and early cutoff."
+    },
+    {
       "repo": "danieljvdm/dracula",
       "name": "dracula",
       "category": "Libraries",
