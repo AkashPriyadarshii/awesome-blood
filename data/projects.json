@@ -553,6 +553,12 @@
       "description": "A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken."
     },
     {
+      "repo": "elcoosp/coag",
+      "name": "coag",
+      "category": "Libraries",
+      "description": "Campaign engine for Blood's property-testing and fuzzing stack: persistent corpus, parallel coverage-guided runs and replayable witnesses."
+    },
+    {
       "repo": "danieljvdm/dracula",
       "name": "dracula",
       "category": "Libraries",
