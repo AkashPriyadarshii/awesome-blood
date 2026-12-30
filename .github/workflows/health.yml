@@ -1,0 +1,126 @@
+name: Repo health
+
+on:
+  schedule:
+    - cron: '51 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-health
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Zero em/en-dash in repo templates/workflows and live site/badge checks
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, subprocess, time, urllib.error, urllib.request
+
+          exts = (".md", ".yml", ".yaml")
+          files = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
+          dash_hits = []
+          for raw in files:
+              if not raw:
+                  continue
+              f = raw.decode("utf-8", errors="surrogateescape")
+              # Skip generated README.md and external repo metadata under data/.
+              if f == "README.md" or f.startswith("data/") or not f.endswith(exts):
+                  continue
+              p = pathlib.Path(f)
+              if not p.is_file() or p.is_symlink():
+                  continue
+              data = p.read_bytes()
+              if b"\x00" in data:
+                  continue
+              for i, line in enumerate(data.decode("utf-8", errors="ignore").splitlines(), 1):
+                  if "\u2014" in line or "\u2013" in line:
+                      dash_hits.append(f"{f}:{i}")
+          if dash_hits:
+              raise SystemExit("em/en-dash hits: " + ", ".join(dash_hits[:20]))
+
+          checks = [
+              ("https://awesome-blood.pages.dev/", "text/html"),
+              ("https://awesome-blood.pages.dev/data/compat.json", "application/json"),
+              ("https://awesome-blood.pages.dev/badges/AkashPriyadarshii/blood-croniter.svg", "image/svg+xml"),
+              ("https://awesome-blood.pages.dev/badges/AkashPriyadarshii/setup-blood.svg", "image/svg+xml"),
+          ]
+          bad = []
+          for url, want_type in checks:
+              ok = False
+              last = ""
+              for _ in range(2):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "awesome-blood-health/1.0"})
+                      with urllib.request.urlopen(req, timeout=15) as resp:
+                          ctype = resp.headers.get("Content-Type", "").lower()
+                          if 200 <= resp.status < 300 and want_type in ctype:
+                              ok = True
+                              break
+                          last = f"HTTP {resp.status} ({ctype})"
+                  except urllib.error.HTTPError as e:
+                      last = f"HTTP {e.code}"
+                      if e.code not in (429, 500, 502, 503, 504):
+                          break
+                  except Exception as e:
+                      last = str(e)
+                  time.sleep(2)
+              print(f"check {url} -> {'OK' if ok else last}")
+              if not ok:
+                  bad.append(f"{url} ({last})")
+          if bad:
+              raise SystemExit("broken endpoints: " + "; ".join(bad))
+          print(f"health OK: 0 dashes, {len(checks)} endpoints verified")
+          PY
+
+      - name: Run actionlint if preinstalled
+        run: |
+          if command -v actionlint >/dev/null 2>&1; then
+            actionlint
+          else
+            echo "actionlint not preinstalled on runner"
+          fi
+
+  report:
+    needs: audit
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or close deduped health issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_RESULT: ${{ needs.audit.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Repo health check failed"
+          existing="$(gh issue list --repo "${GITHUB_REPOSITORY}" --state open --limit 100 --json number,title | jq -r --arg t "${title}" 'map(select(.title == $t)) | .[0].number // empty')"
+          if [ "${AUDIT_RESULT}" = "success" ]; then
+            if [ -n "${existing}" ]; then
+              gh issue close "${existing}" --repo "${GITHUB_REPOSITORY}" --comment "Auto-closed: weekly health check passed in ${RUN_URL}."
+            fi
+            exit 0
+          fi
+          body="Weekly deterministic health check ended with \`${AUDIT_RESULT}\`.
+
+          - Run: ${RUN_URL}
+          - Checks: zero em/en-dashes in templates/docs/workflows and live HTTP/Content-Type checks for Pages site, compat.json, and SVG badges."
+          if [ -n "${existing}" ]; then
+            gh issue comment "${existing}" --repo "${GITHUB_REPOSITORY}" --body "${body}"
+          else
+            gh issue create --repo "${GITHUB_REPOSITORY}" --title "${title}" --body "${body}"
+          fi

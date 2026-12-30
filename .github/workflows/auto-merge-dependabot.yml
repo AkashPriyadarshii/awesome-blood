@@ -1,0 +1,82 @@
+name: Auto-merge Dependabot
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && !github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge for non-breaking patch and post-1.0 minor bumps only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+          decision="$(python3 - <<'PY'
+          import os, re
+
+          title = os.environ.get("PR_TITLE", "")
+          body = os.environ.get("PR_BODY", "")
+
+          meta_match = re.search(r"<!--\s*dependabot-metadata\s*(.*?)\s*-->", body, re.S | re.I)
+          meta = meta_match.group(1) if meta_match else ""
+          if not meta:
+              meta = "\n".join(
+                  ln for ln in body.splitlines()
+                  if re.match(r"^\s*update-type:\s*version-update:semver-", ln, re.I)
+              )
+
+          if re.search(r"semver-major\b", meta, re.I):
+              print("skip-major")
+              raise SystemExit(0)
+
+          m = re.search(r"from\s+v?(\d+)\.(\d+)\.(\d+).*?\bto\s+v?(\d+)\.(\d+)\.(\d+)", title, re.I)
+          if m:
+              a, b, c, x, y, z = map(int, m.groups())
+              if x != a:
+                  print("skip-major")
+              elif a == 0 and y != b:
+                  print("skip-pre1-minor")
+              elif a == 0 and b == 0 and z != c:
+                  print("skip-pre01-patch")
+              else:
+                  print("merge")
+              raise SystemExit(0)
+
+          m2 = re.search(r"from\s+v?(\d+)\b.*?\bto\s+v?(\d+)\b", title, re.I)
+          if m2:
+              a, x = map(int, m2.groups())
+              if x != a:
+                  print("skip-major")
+              elif a == 0:
+                  print("skip-pre1")
+              else:
+                  print("merge")
+              raise SystemExit(0)
+
+          if re.search(r"semver-patch\b", meta, re.I) and not re.search(r"semver-minor\b", meta, re.I):
+              print("merge")
+          elif re.search(r"semver-minor\b", meta, re.I):
+              print("skip-ambiguous-minor")
+          else:
+              print("skip-unknown")
+          PY
+          )"
+          echo "PR #${PR_NUMBER} decision: ${decision}"
+          if [ "${decision}" != "merge" ]; then
+            echo "Skipping auto-merge (${decision}); human review required."
+            exit 0
+          fi
+          gh pr review "${PR_NUMBER}" --repo "${GITHUB_REPOSITORY}" --approve --body "Auto-approved Dependabot non-breaking bump (human review skipped per policy)."
+          gh pr merge "${PR_NUMBER}" --repo "${GITHUB_REPOSITORY}" --auto --squash
