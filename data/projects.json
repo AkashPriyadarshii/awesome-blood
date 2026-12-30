@@ -799,6 +799,12 @@
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
     },
     {
+      "repo": "lestercrafton/blood-gateway",
+      "name": "blood-gateway",
+      "category": "Tooling",
+      "description": "MCP stdio and loopback HTTP guardrail gateway composing eight zero-capability Blood 0.0.25 WebAssembly engines with hash-chained audit receipts."
+    },
+    {
       "repo": "yuseferi/blood-hadolint",
       "name": "blood-hadolint",
       "category": "Tooling",
