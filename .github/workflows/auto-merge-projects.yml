@@ -1,0 +1,211 @@
+name: Auto-merge project PRs
+
+on:
+  workflow_run:
+    workflows: ['Verify']
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: auto-merge-projects
+  cancel-in-progress: false
+
+jobs:
+  merge-if-valid:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Validate data/projects.json-only PR, squash-merge, and thank contributor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPO_FULL: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'EOF'
+          import { execFileSync } from 'node:child_process';
+          import fs from 'node:fs';
+          import { validateProject } from './scripts/lib/common.mjs';
+
+          const repoFull = process.env.REPO_FULL;
+          const headSha = process.env.HEAD_SHA;
+          const token = process.env.GH_TOKEN;
+
+          async function ghJson(endpoint, { method = 'GET', body } = {}) {
+            const res = await fetch(`https://api.github.com/${endpoint}`, {
+              method,
+              signal: AbortSignal.timeout(20000),
+              headers: {
+                Accept: 'application/vnd.github+json',
+                Authorization: `Bearer ${token}`,
+                'X-GitHub-Api-Version': '2022-11-28',
+                'User-Agent': 'awesome-blood-automerge',
+                ...(body ? { 'Content-Type': 'application/json' } : {}),
+              },
+              body: body ? JSON.stringify(body) : undefined,
+            });
+            if (!res.ok) {
+              const txt = (await res.text()).slice(0, 240);
+              throw new Error(`GitHub API ${res.status} on ${method} ${endpoint}: ${txt}`);
+            }
+            return res.status === 204 ? null : res.json();
+          }
+
+          const prs = await ghJson(`repos/${repoFull}/pulls?state=open&per_page=100`);
+          const pr = prs.find((p) => p.head?.sha === headSha && p.base?.ref === 'main');
+          if (!pr) {
+            console.log(`No open PR targeting main for head_sha=${headSha}; skipping.`);
+            process.exit(0);
+          }
+          if (pr.draft) {
+            console.log(`PR #${pr.number} is draft; skipping.`);
+            process.exit(0);
+          }
+          if (pr.user?.login === 'dependabot[bot]') {
+            console.log(`PR #${pr.number} is Dependabot; handled by auto-merge-dependabot.yml.`);
+            process.exit(0);
+          }
+
+          const files = await ghJson(`repos/${repoFull}/pulls/${pr.number}/files?per_page=100`);
+          if (files.length !== 1 || files[0].filename !== 'data/projects.json' || files[0].status !== 'modified') {
+            console.log(`PR #${pr.number} does not exclusively modify data/projects.json; leaving for human review.`);
+            process.exit(0);
+          }
+
+          // Fetch candidate data/projects.json blob from PR head repo/SHA without executing PR code.
+          const headRepo = pr.head?.repo?.full_name || repoFull;
+          const contentResp = await ghJson(`repos/${headRepo}/contents/data/projects.json?ref=${encodeURIComponent(headSha)}`);
+          if (!contentResp?.content || contentResp.encoding !== 'base64') {
+            console.log(`PR #${pr.number}: could not decode data/projects.json; skipping.`);
+            process.exit(0);
+          }
+          let candidate;
+          try {
+            candidate = JSON.parse(Buffer.from(contentResp.content, 'base64').toString('utf8'));
+          } catch (err) {
+            console.log(`PR #${pr.number}: invalid JSON (${err.message}); skipping.`);
+            process.exit(0);
+          }
+          if (!candidate || candidate.schema_version !== 1 || !Array.isArray(candidate.projects)) {
+            console.log(`PR #${pr.number}: unexpected schema; skipping.`);
+            process.exit(0);
+          }
+
+          const current = JSON.parse(fs.readFileSync('data/projects.json', 'utf8'));
+          const ignored = JSON.parse(fs.readFileSync('data/ignored.json', 'utf8'));
+          const ignoredSet = new Set((ignored.ignored || []).map((x) => String(x.repo).toLowerCase()));
+          const currentMap = new Map(current.projects.map((p) => [p.repo.toLowerCase(), p]));
+          const seen = new Set();
+
+          for (let i = 0; i < candidate.projects.length; i += 1) {
+            const p = candidate.projects[i];
+            const errs = validateProject(p, i);
+            if (errs.length > 0) {
+              console.log(`PR #${pr.number}: validation failed: ${errs.join('; ')}`);
+              process.exit(0);
+            }
+            const key = p.repo.toLowerCase();
+            if (seen.has(key)) {
+              console.log(`PR #${pr.number}: duplicate repo ${p.repo}; skipping.`);
+              process.exit(0);
+            }
+            seen.add(key);
+          }
+
+          // Strict add-only rule: zero deletions or edits to existing curated entries.
+          for (const [key, oldProj] of currentMap.entries()) {
+            if (!seen.has(key)) {
+              console.log(`PR #${pr.number}: removes existing project ${oldProj.repo}; leaving for human review.`);
+              process.exit(0);
+            }
+          }
+          const added = candidate.projects.filter((p) => !currentMap.has(p.repo.toLowerCase()));
+          for (const p of candidate.projects) {
+            const oldProj = currentMap.get(p.repo.toLowerCase());
+            if (oldProj && JSON.stringify(oldProj) !== JSON.stringify(p)) {
+              console.log(`PR #${pr.number}: modifies existing project ${p.repo}; leaving for human review.`);
+              process.exit(0);
+            }
+          }
+          if (added.length < 1 || added.length > 5) {
+            console.log(`PR #${pr.number}: expected 1-5 added projects, got ${added.length}; leaving for human review.`);
+            process.exit(0);
+          }
+
+          // Verify every added repo exists on GitHub, is not ignored, and is not archived/disabled.
+          for (const p of added) {
+            const key = p.repo.toLowerCase();
+            if (ignoredSet.has(key)) {
+              console.log(`PR #${pr.number}: ${p.repo} is in data/ignored.json; skipping.`);
+              process.exit(0);
+            }
+            if (!p.description.endsWith('.')) {
+              console.log(`PR #${pr.number}: ${p.repo} description does not end with a period; skipping.`);
+              process.exit(0);
+            }
+            try {
+              const info = await ghJson(`repos/${p.repo}`);
+              if (info.archived || info.disabled) {
+                console.log(`PR #${pr.number}: ${p.repo} is archived or disabled; skipping.`);
+                process.exit(0);
+              }
+            } catch (err) {
+              console.log(`PR #${pr.number}: could not verify ${p.repo} (${err.message}); skipping.`);
+              process.exit(0);
+            }
+          }
+
+          // Squash-merge the validated PR.
+          const merged = execFileSync(
+            'gh',
+            ['pr', 'merge', String(pr.number), '--repo', repoFull, '--squash', '--match-head-commit', headSha],
+            { encoding: 'utf8', env: { ...process.env } },
+          );
+          console.log(`Merged PR #${pr.number}: ${merged.trim()}`);
+
+          const release = JSON.parse(fs.readFileSync('data/blood-release.json', 'utf8'));
+          const bloodVer = release.version || 'latest';
+          const list = added.map((p) => {
+            const [owner, name] = p.repo.split('/');
+            return [
+              `- **${p.name}** (\`${p.repo}\`, \`${p.category}\`)`,
+              `  \`\`\`md`,
+              `  [![Verified on Blood ${bloodVer}](https://awesome-blood.pages.dev/badges/${owner}/${name}.svg)](https://awesome-blood.pages.dev/projects/${owner}/${name})`,
+              `  \`\`\``,
+            ].join('\n');
+          }).join('\n');
+
+          const author = pr.user?.login ? `@${pr.user.login}` : 'thanks';
+          const comment = [
+            `Thanks ${author}! Merged automatically after passing schema validation, repo liveness check, and \`Verify\` CI.`,
+            '',
+            `Added to \`data/projects.json\` (it will enter the next scheduled \`blood check\` matrix run; \`README.md\` regenerates automatically on \`main\`):`,
+            '',
+            list,
+            '',
+            `If this compatibility matrix is useful to you, a star helps other Blood builders discover it.`,
+          ].join('\n');
+
+          await ghJson(`repos/${repoFull}/issues/${pr.number}/comments`, {
+            method: 'POST',
+            body: { body: comment },
+          });
+          console.log(`Posted thank-you comment on PR #${pr.number}.`);
+          EOF

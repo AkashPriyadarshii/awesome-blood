@@ -64,7 +64,7 @@ function card(result, project, index, selected, version) {
   let details = '';
   if ((result.status === 'fail' || result.status === 'infra-error') && result.error_head) {
     details = [
-      `<details class="error-box">`,
+      `<details class="error-box"${result.status === 'fail' ? ' open' : ''}>`,
       `<summary>${result.status === 'fail' ? 'Compiler output' : 'Runner output'}</summary>`,
       `<pre tabindex="0" role="region" aria-label="Captured output for ${escapeHtml(result.repo)}">${escapeHtml(stripBidi(result.error_head))}</pre>`,
       '</details>',
@@ -107,7 +107,7 @@ function annotation(result, project, index, version) {
   if (!result) {
     return [
       '<div class="annotation__empty">',
-      '<p class="annotation__kicker"><span>Specimen note</span></p>',
+      '<p class="annotation__kicker"><span>Margin note</span></p>',
       '<p class="annotation__empty-text">The margin is blank: no verdict has been filed yet. Pending projects wait below.</p>',
       '</div>',
     ].join('');
@@ -133,7 +133,7 @@ function annotation(result, project, index, version) {
       : '';
   return [
     '<div class="annotation__inner">',
-    `<p class="annotation__kicker"><span>Specimen note</span><span class="annotation__no">No. ${accession(index)}</span></p>`,
+    `<p class="annotation__kicker"><span>Margin note</span><span class="annotation__no">No. ${accession(index)}</span></p>`,
     `<p class="annotation__verdict" data-status="${escapeHtml(result.status)}">${escapeHtml(STAMP_TEXT[result.status] ?? result.status)}</p>`,
     `<p class="annotation__gloss">${escapeHtml(GLOSS[result.status] || '')}</p>`,
     `<h3 class="annotation__name">${escapeHtml(projectLabel(result, project))}</h3>`,
@@ -177,12 +177,7 @@ export function prerenderHtml(html, { projects = [], compat = {}, release = {} }
         : 'awaiting first run';
 
   const jsonStringEscape = (value) => JSON.stringify(String(value ?? '')).slice(1, -1).replace(/</g, '\\u003c');
-  const pct = (count) => (current.length > 0 ? (count / current.length) * 100 : 0);
-  const passPct = pct(tally.pass);
-  const failPct = pct(tally.fail);
-  const skipPct = pct(tally.skip);
-  const infraPct = pct(tally['infra-error']);
-  const passRate = passPct.toFixed(1);
+  const passRate = current.length > 0 ? ((tally.pass / current.length) * 100).toFixed(1) : '0.0';
   const infraNote = tally['infra-error'] > 0 ? `, and ${tally['infra-error']} hit infra-error` : '';
   const answerSummary = current.length > 0
     ? `Awesome Blood Verified runs <code>blood check</code> daily in isolated CI against Blood <code>v${escapeHtml(version)}</code> (Linux x86_64). On <code>v${escapeHtml(version)}</code>, <strong>${tally.pass} of ${current.length}</strong> checked repositories pass (<strong>${passRate}%</strong>), ${tally.fail} fail with captured diagnostics, ${tally.skip} skip${infraNote}. Typecheck signal only — not a runtime or security audit.`
@@ -201,13 +196,6 @@ export function prerenderHtml(html, { projects = [], compat = {}, release = {} }
     STAT_SKIP: String(tally.skip),
     STAT_SKIP_SUB: `no manifest ${tally.skip} · infra ${tally['infra-error']}`,
     STAT_UPDATED: updated,
-    PASS_PCT: passRate,
-    FAIL_PCT: failPct.toFixed(1),
-    SKIP_PCT: skipPct.toFixed(1),
-    INFRA_PCT: infraPct.toFixed(1),
-    PASS_FAIL_PCT: (passPct + failPct).toFixed(1),
-    PASS_FAIL_SKIP_PCT: (passPct + failPct + skipPct).toFixed(1),
-    ANNOTATION_STATUS: results[0] ? escapeHtml(results[0].status) : '',
     RELEASE_LINE: releaseParts.join(' · ') || 'Loading the latest Blood release…',
     RESULT_COUNT: results.length > 0
       ? stale > 0
