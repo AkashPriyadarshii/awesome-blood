@@ -632,6 +632,12 @@
       "description": "An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC."
     },
     {
+      "repo": "elcoosp/thrombin",
+      "name": "thrombin",
+      "category": "Libraries",
+      "description": "Typed errors and diagnostics for Blood: derive once, render terminal, JSON, logs and CI."
+    },
+    {
       "repo": "oorestisime/type-o",
       "name": "type-o",
       "category": "Libraries",
