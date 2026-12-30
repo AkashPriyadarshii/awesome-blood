@@ -553,6 +553,12 @@
       "description": "A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken."
     },
     {
+      "repo": "elcoosp/clot",
+      "name": "clot",
+      "category": "Libraries",
+      "description": "Struct-first ORM for Blood with typed SQLite entities, batched relations and never-drop migrations."
+    },
+    {
       "repo": "danieljvdm/dracula",
       "name": "dracula",
       "category": "Libraries",
