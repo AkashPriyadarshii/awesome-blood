@@ -362,6 +362,12 @@
       "description": "An experimental web browser for reading, with its own HTML, CSS and JavaScript engines."
     },
     {
+      "repo": "elcoosp/aorte",
+      "name": "aorte",
+      "category": "Libraries",
+      "description": "CLI experience layer for Blood: man pages, shell completions, config provenance and a zero-allocation argv scanner."
+    },
+    {
       "repo": "bentonow/bento-blood",
       "name": "Bento for Blood",
       "category": "Libraries",
@@ -553,6 +559,24 @@
       "description": "A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken."
     },
     {
+      "repo": "elcoosp/cicatrix",
+      "name": "cicatrix",
+      "category": "Libraries",
+      "description": "Incremental computation engine for Blood: memoized queries, dependency scars, red-green validation and early cutoff."
+    },
+    {
+      "repo": "elcoosp/clot",
+      "name": "clot",
+      "category": "Libraries",
+      "description": "Struct-first ORM for Blood with typed SQLite entities, batched relations and never-drop migrations."
+    },
+    {
+      "repo": "elcoosp/coag",
+      "name": "coag",
+      "category": "Libraries",
+      "description": "Campaign engine for Blood's property-testing and fuzzing stack: persistent corpus, parallel coverage-guided runs and replayable witnesses."
+    },
+    {
       "repo": "danieljvdm/dracula",
       "name": "dracula",
       "category": "Libraries",
@@ -576,6 +600,12 @@
       "name": "gdblood",
       "category": "Libraries",
       "description": "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
+    },
+    {
+      "repo": "elcoosp/glotte",
+      "name": "glotte",
+      "category": "Libraries",
+      "description": "CLDR internationalization for Blood: MessageFormat 2, UCA collation and zero runtime parsing."
     },
     {
       "repo": "distortriver/html-sanitizer.blood",
@@ -630,6 +660,18 @@
       "name": "temporal-blood",
       "category": "Libraries",
       "description": "An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC."
+    },
+    {
+      "repo": "elcoosp/thrombin",
+      "name": "thrombin",
+      "category": "Libraries",
+      "description": "Typed errors and diagnostics for Blood: derive once, render terminal, JSON, logs and CI."
+    },
+    {
+      "repo": "elcoosp/trabecule",
+      "name": "trabecule",
+      "category": "Libraries",
+      "description": "Approximate nearest-neighbour index in pure Blood: HNSW over BLAS distances, IVF/PQ, in-language graph invariants."
     },
     {
       "repo": "oorestisime/type-o",
