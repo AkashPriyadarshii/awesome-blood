@@ -578,6 +578,12 @@
       "description": "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
     },
     {
+      "repo": "elcoosp/glotte",
+      "name": "glotte",
+      "category": "Libraries",
+      "description": "CLDR internationalization for Blood: MessageFormat 2, UCA collation and zero runtime parsing."
+    },
+    {
       "repo": "distortriver/html-sanitizer.blood",
       "name": "html-sanitizer.blood",
       "category": "Libraries",
