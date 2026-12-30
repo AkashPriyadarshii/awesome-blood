@@ -19,9 +19,9 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**171 of 145 checked on Blood `0.0.26`** · ✅ 93 pass · ❌ 72 fail · ⏭️ 6 skip · ⚠️ 0 infra-error · 75 older verdicts awaiting re-check
+**42 of 145 checked on Blood `0.0.27`** · ✅ 19 pass · ❌ 20 fail · ⏭️ 0 skip · ⚠️ 3 infra-error · 211 older verdicts awaiting re-check
 
-Last checked 2026-12-29. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
+Last checked 2026-12-30. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
 
 ## Also checked
@@ -33,10 +33,10 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [0xCydral/blood-anything](https://github.com/0xCydral/blood-anything)<br><sub>`examples/closest`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [8bury/remux.blood](https://github.com/8bury/remux.blood) | ✅ pass | `0.0.26` | 2026-12-29 |
 | [acoyfellow/spore](https://github.com/acoyfellow/spore)<br><sub>`examples/blood-warden-wasm`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
-| [Angroys/iso8601-blood](https://github.com/Angroys/iso8601-blood) | ✅ pass | `0.0.26` | 2026-12-29 |
-| [Angroys/jdatetime-blood](https://github.com/Angroys/jdatetime-blood) | ✅ pass | `0.0.26` | 2026-12-29 |
-| [Angroys/pixelmatch-blood](https://github.com/Angroys/pixelmatch-blood) | ✅ pass | `0.0.26` | 2026-12-29 |
-| [Angroys/tinysegmenter-blood](https://github.com/Angroys/tinysegmenter-blood) | ✅ pass | `0.0.26` | 2026-12-29 |
+| [Angroys/iso8601-blood](https://github.com/Angroys/iso8601-blood) | ✅ pass | `0.0.27` | 2026-12-30 |
+| [Angroys/jdatetime-blood](https://github.com/Angroys/jdatetime-blood) | ✅ pass | `0.0.27` | 2026-12-30 |
+| [Angroys/pixelmatch-blood](https://github.com/Angroys/pixelmatch-blood) | ✅ pass | `0.0.27` | 2026-12-30 |
+| [Angroys/tinysegmenter-blood](https://github.com/Angroys/tinysegmenter-blood) | ✅ pass | `0.0.27` | 2026-12-30 |
 | [aperturerobotics/starpc](https://github.com/aperturerobotics/starpc)<br><sub>`blood`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [arjaythedev/twelve-dollar-server-challenge](https://github.com/arjaythedev/twelve-dollar-server-challenge)<br><sub>`submissions/blood-iouring-oh-meh`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [AZGDO/PROJECTNORTH](https://github.com/AZGDO/PROJECTNORTH)<br><sub>`blood/north_mm`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
@@ -51,15 +51,15 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [ErwinPawliczek/bts](https://github.com/ErwinPawliczek/bts) | ✅ pass | `0.0.26` | 2026-12-29 |
 | [everruns/bashkit](https://github.com/everruns/bashkit)<br><sub>`examples/blood/bashkit`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [gothammm/bloodline](https://github.com/gothammm/bloodline) | ✅ pass | `0.0.23` | 2026-12-26 |
-| [jah2488/blood-cov](https://github.com/jah2488/blood-cov) | ✅ pass | `0.0.26` | 2026-12-29 |
+| [jah2488/blood-cov](https://github.com/jah2488/blood-cov) | ✅ pass | `0.0.27` | 2026-12-30 |
 | [jonstuebe/bloodtorch](https://github.com/jonstuebe/bloodtorch) | ✅ pass | `0.0.23` | 2026-12-26 |
 | [jorgehn98/lowtide](https://github.com/jorgehn98/lowtide) | ✅ pass | `0.0.26` | 2026-12-29 |
 | [juanpimg/blood.3d](https://github.com/juanpimg/blood.3d) | ✅ pass | `0.0.23` | 2026-12-26 |
-| [Kyza/blood-i18n](https://github.com/Kyza/blood-i18n) | ✅ pass | `0.0.26` | 2026-12-29 |
+| [Kyza/blood-i18n](https://github.com/Kyza/blood-i18n) | ✅ pass | `0.0.27` | 2026-12-30 |
 | [lassejlv/skills](https://github.com/lassejlv/skills)<br><sub>`skills/bloodbath/examples/tui-counter`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
 | [lusor-ai/lusor](https://github.com/lusor-ai/lusor)<br><sub>`experimental/lusor-blood`</sub> | ✅ pass | `0.0.26` | 2026-12-29 |
 | [mvanhorn/agent-tincan](https://github.com/mvanhorn/agent-tincan)<br><sub>`blood`</sub> | ✅ pass | `0.0.26` | 2026-12-29 |
-| [mwyywm/dual-box](https://github.com/mwyywm/dual-box) | ✅ pass | `0.0.26` | 2026-12-29 |
+| [mwyywm/dual-box](https://github.com/mwyywm/dual-box) | ✅ pass | `0.0.27` | 2026-12-30 |
 | [nearbycoder/node-pirate](https://github.com/nearbycoder/node-pirate) | ✅ pass | `0.0.19` | 2026-12-25 |
 | [ngutman/diskpulse](https://github.com/ngutman/diskpulse)<br><sub>`BloodCore`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [obviyus/pong](https://github.com/obviyus/pong) | ✅ pass | `0.0.19` | 2026-12-25 |
@@ -68,7 +68,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [SifG22-Team/fragua](https://github.com/SifG22-Team/fragua)<br><sub>`bench/blood`</sub> | ✅ pass | `0.0.25` | 2026-12-27 |
 | [spacemandev-git/bones-games-engine](https://github.com/spacemandev-git/bones-games-engine) | ✅ pass | `0.0.26` | 2026-12-29 |
 | [sw1ftin/sangui](https://github.com/sw1ftin/sangui) | ✅ pass | `0.0.26` | 2026-12-29 |
-| [tedin7/blood-sentencepiece](https://github.com/tedin7/blood-sentencepiece) | ✅ pass | `0.0.26` | 2026-12-29 |
+| [tedin7/blood-sentencepiece](https://github.com/tedin7/blood-sentencepiece) | ✅ pass | `0.0.27` | 2026-12-30 |
 | [thevilledev/blood-ontology](https://github.com/thevilledev/blood-ontology) | ✅ pass | `0.0.26` | 2026-12-29 |
 | [vjeux/stlaplus](https://github.com/vjeux/stlaplus)<br><sub>`cpp/z3`</sub> | ✅ pass | `0.0.26` | 2026-12-29 |
 | [wmclendon/btraceroute](https://github.com/wmclendon/btraceroute) | ✅ pass | `0.0.25` | 2026-12-27 |
@@ -92,7 +92,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [JackShort/venom](https://github.com/JackShort/venom)<br><sub>`pkg/http`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
 | [jamesward/easyracer](https://github.com/jamesward/easyracer)<br><sub>`blood-stdlib`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
 | [jkindrix/blood](https://github.com/jkindrix/blood)<br><sub>`src/selfhost`</sub> | ❌ fail | `0.0.19` | 2026-12-25 |
-| [johnafarmer/blood-bun-wilds](https://github.com/johnafarmer/blood-bun-wilds) | ❌ fail | `0.0.26` | 2026-12-29 |
+| [johnafarmer/blood-bun-wilds](https://github.com/johnafarmer/blood-bun-wilds) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [jrcichra/blood-os](https://github.com/jrcichra/blood-os) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [juanbeniteza/blood-docs](https://github.com/juanbeniteza/blood-docs) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [just-be-dev/game-engine](https://github.com/just-be-dev/game-engine) | ❌ fail | `0.0.26` | 2026-12-29 |
@@ -101,35 +101,35 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [manarone/bluau-lang](https://github.com/manarone/bluau-lang) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [maximilianpw/rex-blood](https://github.com/maximilianpw/rex-blood) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [mikketa/Crimson](https://github.com/mikketa/Crimson) | ❌ fail | `0.0.26` | 2026-12-29 |
-| [mizchi/blood_libs](https://github.com/mizchi/blood_libs) | ❌ fail | `0.0.26` | 2026-12-29 |
+| [mizchi/blood_libs](https://github.com/mizchi/blood_libs) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [MoizIbnYousaf/marketing-cli](https://github.com/MoizIbnYousaf/marketing-cli)<br><sub>`blood/server`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
 | [mweinbach/agent-coworker](https://github.com/mweinbach/agent-coworker)<br><sub>`blood/system_fonts`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
 | [natalie-o-perret/blood-libs](https://github.com/natalie-o-perret/blood-libs) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [neotales/blood](https://github.com/neotales/blood) | ❌ fail | `0.0.26` | 2026-12-29 |
-| [normalityco/oil](https://github.com/normalityco/oil)<br><sub>`apps/btoml`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
+| [normalityco/oil](https://github.com/normalityco/oil)<br><sub>`apps/btoml`</sub> | ❌ fail | `0.0.27` | 2026-12-30 |
 | [notationlabs/durable](https://github.com/notationlabs/durable) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [Operation-Leyline/crucible-blood](https://github.com/Operation-Leyline/crucible-blood) | ❌ fail | `0.0.25` | 2026-12-27 |
 | [pauldix/blood_sql](https://github.com/pauldix/blood_sql) | ❌ fail | `0.0.26` | 2026-12-29 |
-| [pc-style/ichor](https://github.com/pc-style/ichor) | ❌ fail | `0.0.26` | 2026-12-29 |
+| [pc-style/ichor](https://github.com/pc-style/ichor) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [pcstyleorg/bloody-markitdown](https://github.com/pcstyleorg/bloody-markitdown) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [PierreZ/blood-foundationdb](https://github.com/PierreZ/blood-foundationdb) | ❌ fail | `0.0.25` | 2026-12-27 |
-| [r5n-labs/vscode-extensions](https://github.com/r5n-labs/vscode-extensions)<br><sub>`extensions/vscode-blood/integration/workspace/second`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
+| [r5n-labs/vscode-extensions](https://github.com/r5n-labs/vscode-extensions)<br><sub>`extensions/vscode-blood/integration/workspace/second`</sub> | ❌ fail | `0.0.27` | 2026-12-30 |
 | [RahilBhavan/bloodbox](https://github.com/RahilBhavan/bloodbox) | ❌ fail | `0.0.26` | 2026-12-29 |
-| [raufimusaddiq/soundloop](https://github.com/raufimusaddiq/soundloop)<br><sub>`blood/visual`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
-| [SamuelMcClanahan/LocalFlow-iOS](https://github.com/SamuelMcClanahan/LocalFlow-iOS)<br><sub>`site/scripts/annotate`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
-| [sbking/forkscript](https://github.com/sbking/forkscript)<br><sub>`blood/psychoscript-cli`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
+| [raufimusaddiq/soundloop](https://github.com/raufimusaddiq/soundloop)<br><sub>`blood/visual`</sub> | ❌ fail | `0.0.27` | 2026-12-30 |
+| [SamuelMcClanahan/LocalFlow-iOS](https://github.com/SamuelMcClanahan/LocalFlow-iOS)<br><sub>`site/scripts/annotate`</sub> | ❌ fail | `0.0.27` | 2026-12-30 |
+| [sbking/forkscript](https://github.com/sbking/forkscript)<br><sub>`blood/psychoscript-cli`</sub> | ❌ fail | `0.0.27` | 2026-12-30 |
 | [ShareX/ShareX-Blood](https://github.com/ShareX/ShareX-Blood) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [sidpremkumar/clawban](https://github.com/sidpremkumar/clawban)<br><sub>`blood/recover/beside`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
 | [six-tech/BAdk](https://github.com/six-tech/BAdk) | ❌ fail | `0.0.25` | 2026-12-28 |
 | [six-tech/BJs](https://github.com/six-tech/BJs) | ❌ fail | `0.0.25` | 2026-12-27 |
-| [Sygix/CleanX](https://github.com/Sygix/CleanX) | ❌ fail | `0.0.26` | 2026-12-29 |
+| [Sygix/CleanX](https://github.com/Sygix/CleanX) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [thevilledev/blood-incantation](https://github.com/thevilledev/blood-incantation) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [tobiasfoerg/blood-kit](https://github.com/tobiasfoerg/blood-kit) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [uhvesta/bloodcode](https://github.com/uhvesta/bloodcode) | ❌ fail | `0.0.26` | 2026-12-29 |
-| [uinaf/recall](https://github.com/uinaf/recall) | ❌ fail | `0.0.26` | 2026-12-29 |
+| [uinaf/recall](https://github.com/uinaf/recall) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [voidfab/bloodstream](https://github.com/voidfab/bloodstream) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [wcygan/bloodhound](https://github.com/wcygan/bloodhound) | ❌ fail | `0.0.26` | 2026-12-29 |
-| [ZainW/dearly](https://github.com/ZainW/dearly) | ❌ fail | `0.0.26` | 2026-12-29 |
+| [ZainW/dearly](https://github.com/ZainW/dearly) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [createsomethingtoday/create-something-monorepo](https://github.com/createsomethingtoday/create-something-monorepo) | ⏭️ skip | `0.0.26` | 2026-12-29 |
 | [elie222/rakazo](https://github.com/elie222/rakazo) | ⏭️ skip | `0.0.26` | 2026-12-29 |
 | [OpenAgentsInc/openagents](https://github.com/OpenAgentsInc/openagents) | ⏭️ skip | `0.0.26` | 2026-12-29 |
@@ -140,7 +140,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [ryuzcorp/blade](https://github.com/ryuzcorp/blade) | ⚠️ infra-error | `0.0.23` | 2026-12-26 |
 
 <details>
-<summary>❌ 87 failing on Blood 0.0.26: compiler output</summary>
+<summary>❌ 92 failing on Blood 0.0.27: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -215,27 +215,6 @@ _Projects found by discovery that are not in the curated catalog yet._
    |
 24 | struct cli.Command {
 25 |     positional: bool = false,</pre>
-
-<b>aoprisan/ccsync</b> (`blood`)
-
-<pre>[load] rejected unbound_name: tui.Color is not bound; renamed to ui.tokens.PackedColor in 0.0.26 (run `blood rewrite --to 0.0.26`); replaced by ui.tokens.PackedColor (priv raw): use .default() for Color {}, .from_raw(raw) for Color { raw }, .raw() for .raw; to_term was removed (use terminal.unpack_c
-   --&gt; screen.blood:153:13
-    |
-153 |     ground: tui.Color
-[load] rejected unbound_name: tui.Color is not bound; renamed to ui.tokens.PackedColor in 0.0.26 (run `blood rewrite --to 0.0.26`); replaced by ui.tokens.PackedColor (priv raw): use .default() for Color {}, .from_raw(raw) for Color { raw }, .raw() for .raw; to_term was removed (use terminal.unpack_c
-   --&gt; screen.blood:163:95
-    |
-163 |         return Palette { ground: tui.Color.hex(0xfdf6e3), text: tui.Color.hex(0x657b83), dim: tui.Color.hex(0x93a1a1), title: tui.Color.hex(0x586e75) }
-[load] rejected unbound_name: tui.Color is not bound; renamed to ui.tokens.PackedColor in 0.0.26 (run `blood rewrite --to 0.0.26`); replaced by ui.tokens.PackedColor (priv raw): use .default() for Color {}, .from_raw(raw) for Color { raw }, .raw() for .raw; to_term was removed (use terminal.unpack_c
-   --&gt; screen.blood:168:45
-    |
-168 | priv fn color_of(k: ccsync.backups.Kind) -&gt; tui.Color {
-[load] rejected unbound_name: tui.Color is not bound; renamed to ui.tokens.PackedColor in 0.0.26 (run `blood rewrite --to 0.0.26`); replaced by ui.tokens.PackedColor (priv raw): use .default() for Color {}, .from_raw(raw) for Color { raw }, .raw() for .raw; to_term was removed (use terminal.unpack_c
-   --&gt; screen.blood:183:51
-    |
-183 | priv fn line(mut v: tui.View&lt;Msg&gt;, s: str, color: tui.Color, bold: bool = false) {
-[load] rejected unbound_name: tui.Color is not bound; renamed to ui.tokens.PackedColor in 0.0.26 (run `blood rewrite --to 0.0.26`); replaced by ui.tokens.PackedColor (priv raw): use .default() for Color {}, .from_raw(raw) for Color { raw }, .raw() for .raw; to_term was removed (use terminal.unpack_c
-   --&gt; screen.blood:188:55</pre>
 
 <b>artisan-build/php-blood</b>
 
@@ -478,6 +457,54 @@ error: 2 definition(s) refused</pre>
   hint: run `blood show --expanded examples.sql.ExUser` to inspect the expanded definition
 [check] rejected undeclared_dep: `sql.Error` belongs to package `sql`, which package `examples`&#39;s `package.blood` does not list in `deps`: declare a `Dep`</pre>
 
+<b>elcoosp/aorte</b>
+
+<pre>[access] unsupported ownership: a value that is kept (stored, returned or moved on) must be owned, and copies are stated, never implicit: write `.clone()` where it is kept, `move x` if the caller gives it up, or return `-&gt; view T` to hand back the parameter itself (coag.report:coag.report.fit_end) a
+   --&gt; .blood/pkgs/4d0d300c775bcbb00e5aec0ba98bfa7ae32d0e53964a0df9d18db7a9c6c633e8/report.blood:262:5
+    |
+262 |     if s.len() &gt;= width {
+263 |         let end: u64 = width
+    ...
+267 |         &quot;${s}${std.text.repeat(&quot; &quot;, width - s.len())}&quot;
+268 |     }
+error: 1 definition(s) refused</pre>
+
+<b>elcoosp/coag</b>
+
+<pre>[access] unsupported ownership: a value that is kept (stored, returned or moved on) must be owned, and copies are stated, never implicit: write `.clone()` where it is kept, `move x` if the caller gives it up, or return `-&gt; view T` to hand back the parameter itself (coag.report:coag.report.fit_end) a
+   --&gt; report/report.blood:262:5
+    |
+262 |     if s.len() &gt;= width {
+263 |         let end: u64 = width
+    ...
+267 |         &quot;${s}${std.text.repeat(&quot; &quot;, width - s.len())}&quot;
+268 |     }
+error: 1 definition(s) refused</pre>
+
+<b>elcoosp/thrombin</b>
+
+<pre>[access] unsupported ownership: a value that is kept (stored, returned or moved on) must be owned, and copies are stated, never implicit: write `.clone()` where it is kept, `move x` if the caller gives it up, or return `-&gt; view T` to hand back the parameter itself (coag.report:coag.report.fit_end) a
+   --&gt; .blood/pkgs/4d0d300c775bcbb00e5aec0ba98bfa7ae32d0e53964a0df9d18db7a9c6c633e8/report.blood:262:5
+    |
+262 |     if s.len() &gt;= width {
+263 |         let end: u64 = width
+    ...
+267 |         &quot;${s}${std.text.repeat(&quot; &quot;, width - s.len())}&quot;
+268 |     }
+error: 1 definition(s) refused</pre>
+
+<b>elcoosp/trabecule</b>
+
+<pre>[access] unsupported ownership: a value that is kept (stored, returned or moved on) must be owned, and copies are stated, never implicit: write `.clone()` where it is kept, `move x` if the caller gives it up, or return `-&gt; view T` to hand back the parameter itself (coag.report:coag.report.fit_end) a
+   --&gt; .blood/pkgs/4d0d300c775bcbb00e5aec0ba98bfa7ae32d0e53964a0df9d18db7a9c6c633e8/report.blood:262:5
+    |
+262 |     if s.len() &gt;= width {
+263 |         let end: u64 = width
+    ...
+267 |         &quot;${s}${std.text.repeat(&quot; &quot;, width - s.len())}&quot;
+268 |     }
+error: 1 definition(s) refused</pre>
+
 <b>em4go/erex</b> (`site/scripts/annotate`)
 
 <pre>[load] rejected old_syntax: `let mut` was removed; write `let` instead (locals are mutable until borrowed) (answer.blood) at answer.blood:21:9
@@ -638,7 +665,21 @@ error: 1 definition(s) refused</pre>
   --&gt; body/friends/friends.blood:94:15
    |
 94 |     provide { std.sys.Host, std.tasks.PoolTasks } {
-error: 1 definition(s) refused</pre>
+[check] rejected service_wiring: this call needs `tls.Tls`, which the enclosing definition does not hold — write `needs { tls.Tls }` on it, or provide it at the root (leeches.Leech.push) at body/leeches/draw.blood:25:5 (expr 56)
+  --&gt; body/leeches/draw.blood:25:5
+   |
+25 |     l.line.send_text(ask, std.sys.Clock.now() + 10 * SECOND) catch { e =&gt; fail Clot { why: &quot;$method would not go in: $e&quot; } }
+  hint: add `needs { tls.Tls }` after the return type (`fn f(...) -&gt; R needs { tls.Tls }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `tls.Tls`, which the enclosing definition does not hold — write `needs { tls.Tls }` on it, or provide it at the root (leeches.Leech.sip) at body/leeches/draw.blood:32:21 (expr 4)
+  --&gt; body/leeches/draw.blood:32:21
+   |
+32 |         let event = l.line.next_event(until) catch { e =&gt; fail Clot { why: &quot;The line ran dry: $e&quot; } }
+  hint: add `needs { tls.Tls }` after the return type (`fn f(...) -&gt; R needs { tls.Tls }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `tls.Tls`, which the enclosing definition does not hold — write `needs { tls.Tls }` on it, or provide it at the root (leeches.latch) at body/leeches/latch.blood:108:9 (expr 105)
+   --&gt; body/leeches/latch.blood:108:9
+    |
+108 |         http.WsConn.connect(url, [], .None, http.WsDialConfig { allow_insecure: true, allow_private_ips: true, client: bite }) catch {
+  hint: add `needs {</pre>
 
 <b>jonathanperis/fletch</b>
 
@@ -749,6 +790,29 @@ error: 1 definition(s) refused</pre>
 1068 |         compression: .None,
 1069 |         max_retries: 0u32,</pre>
 
+<b>LevitateOS/bloodloss</b>
+
+<pre>[access] rejected view_escapes: borrowed view (borrowed at expr 142) (recipe:recipe.libraries_recorded) at recipe/libraries.blood:540:5 (expr 44)
+   --&gt; recipe/libraries.blood:540:5
+    |
+540 |     let .Some(installed) = installed_opt else { return .None }
+541 |     if (serial != installed.serial) { return .None }
+    ...
+564 |     }
+565 |     .Some(out)
+ at recipe/libraries.blood:561:9 (expr 142): borrowed here
+   --&gt; recipe/libraries.blood:561:9
+    |
+561 |         for f in files {
+562 |             out.push(LibBroken { package: pkg.clone(), file: f, missing: libs_arr.clone(), way_forward: way.clone() })
+563 |         }
+  hint: `out` keeps `f`, a `for` element the loop borrows: keep an owned clone instead (`f.clone()`, or a clone of the part kept); `move f` moves only the borrow
+[access] rejected live_view: borrow_expr (recipe:recipe.libraries_recorded) at recipe/libraries.blood:561:18 (expr 143)
+   --&gt; recipe/libraries.blood:561:18
+    |
+561 |         for f in files {
+ at recipe/libraries.blood:561:9 (expr 142): borrowed here</pre>
+
 <b>manarone/bluau-lang</b>
 
 <pre>[access] rejected cannot_mutate_immutable_borrow: cannot mutate local `value` through an immutable borrow — bind a mutable owner or `.clone()` it (luau.analysis:luau.analysis.tape_optional) at analysis/builtin_image.blood:181:5 (expr 19)
@@ -799,26 +863,11 @@ error: 1 definition(s) refused</pre>
 
 <b>mizchi/blood_libs</b>
 
-<pre>[access] rejected cannot_mutate_immutable_borrow: cannot mutate local `word` through an immutable borrow — bind a mutable owner or `.clone()` it (bit_packing:bit_packing.pack_width) at pkgs/bit_packing/bit_packing.blood:319:9 (expr 350)
-   --&gt; pkgs/bit_packing/bit_packing.blood:319:9
-    |
-319 |         pack_row(Row.load&lt;V&gt;(xs, 0 * Row.count&lt;V&gt;()), bits, mask, 0, mut word, mut out); pack_row(Row.load&lt;V&gt;(xs, 1 * Row.count&lt;V&gt;()), bits, mask, 1, mut word, mut out)
-  hint: even a copy of `V` may hold a view; if it must own its data, add the `std.Storable` bound to `V`
-[access] rejected view_escapes: borrowed view (borrowed at expr 6) (ndarray:ndarray.View.map) at pkgs/ndarray/ndarray.blood:231:19 (expr 6)
-   --&gt; pkgs/ndarray/ndarray.blood:231:19
-    |
-231 |     v.each { x =&gt; data.push(f(x)) }
- at pkgs/ndarray/ndarray.blood:231:19 (expr 6): borrowed here
-   --&gt; pkgs/ndarray/ndarray.blood:231:19
-    |
-231 |     v.each { x =&gt; data.push(f(x)) }
-  hint: `data` is a borrowed view kept past its lender: write `.clone()` where the view is kept (a store, a return or an argument), give the owner up with `move` if the caller can, return `-&gt; view T from { &lt;parameter&gt; }` to hand that parameter back, or declare `from {}` on the service or trait op wh
-[access] rejected cannot_mutate_immutable_borrow: cannot mutate local `data` through an immutable borrow — bind a mutable owner or `.clone()` it (ndarray:ndarray.View.fold_axis) at pkgs/ndarray/ndarray.blood:289:20 (expr 160)
-   --&gt; pkgs/ndarray/ndarray.blood:289:20
-    |
-289 |             else { advance_four(mut data, to * n, v.data, row.start, v.steps[axis], n, f) }
-  hint: mutate a writable copy if cloneable (`let owned = data.clone()`, or `.to_vec()` for a slice); to write a `for` loop element in place, iterate `for data in mut xs`
-[check] rejected dot_call: no method `.to_owned` on `u64` (persistent.a sorted map behaves like a sorted vector, in every version) at pkgs/persistent/persistent_tests.blood:161:104 (expr 471)</pre>
+<pre>[check] rejected trait_impl: no impl of `std.Clone` for `T` (grid.Grid.filled) at pkgs/grid/grid.blood:16:18 (expr 12)
+  --&gt; pkgs/grid/grid.blood:16:18
+   |
+16 |     Grid { data: Vec.filled(rows * cols, move x), rows, cols, order: .Rows }
+error: 1 definition(s) refused</pre>
 
 <b>MoizIbnYousaf/marketing-cli</b> (`blood/server`)
 
@@ -917,6 +966,13 @@ error: 1 definition(s) refused</pre>
 [check] rejected undeclared_dep: `neotales.db.MemoryState` belongs to package `neotales.db`, which package `neotales.audit.web`&#39;s `package.blood` does not list in `deps` or `test_deps`: add `Dep { name: &quot;neotales.db&quot; }` (neotales.audit.web.record_http_audit extracts principal ip request id tracepare
 [check] rejected undeclared_dep: `neotales.db.Db` belongs to package `neotales.db`, which package `neotales.audit.web`&#39;s `package.blood` does not list in `deps` or `test_deps`: add `Dep { name: &quot;neota</pre>
 
+<b>Ness-alt/bloodmark</b>
+
+<pre>[load] rejected unbound_name: ui.app.Size is not bound; renamed to ui.Size in 0.0.26 (run `blood rewrite --to 0.0.26`); if named directly, drop any existing transitive Grant for ui and add Dep { name: &quot;ui&quot;, source: .Blood, allow_ffi: true, allow_callbacks: [&quot;blood_ui_live_relayout_cb&quot;] } to package.
+  --&gt; app/main.blood:30:121
+   |
+30 |         r.sh.window_with(ui.app.MAIN, &quot;Bloodmark&quot;, ui.app.WindowSpec { kind: ui.app.WindowKind.Standard { initial_size: ui.app.Size { w: 1180.0, h: 780.0 }, min: .Some(ui.app.Size { w: 760.0, h: 480.0 }) } })</pre>
+
 <b>normalityco/oil</b> (`apps/btoml`)
 
 <pre>[load] rejected reserved_copy: the language reserves `copy` and `clone` as method names, and `to_owned` in a trait or impl: give this method another name (`to_copy`, `duplicate`) (std/sys/fs/lock_tests.blood) at std/sys/fs/lock_tests.blood:62:25
@@ -950,15 +1006,6 @@ error: 1 definition(s) refused</pre>
   hint: `va` is a borrowed view kept past its lender: write `.clone()` where the view is kept (a store, a return or an argument), give the owner up with `move` if the caller can, return `-&gt; view T from { &lt;parameter&gt; }` to hand that parameter back, or declare `from {}` on the service or trait op when
 [access] rejected view_escapes: borrowed view (borrowed at expr 15) (durable:durable.Step.all3) at blood/packages/durable/branches.blood:145:9 (expr 15)
    --&gt; blood/packages/durable/branches.blood:145:9</pre>
-
-<b>ohernandezdev/pdfblood</b>
-
-<pre>[check] rejected dot_call: no method `.to_owned` on `u64` (pdfblood.place_in) at src/forms.blood:116:49 (expr 6)
-   --&gt; src/forms.blood:116:49
-    |
-116 |     if names.get_view(name) is .Some(i) { .Some(i.to_owned()) } else { .None }
-  hint: `.to_owned()` converts a `view` (such as `view str`) to an owned value (slices `[T]` use `.to_vec()`); `str` and `s[a..b]` without an expected `view str` already have type `str` — use `.clone()` to duplicate `str` or other owned values, or omit it when no copy is needed
-error: 1 definition(s) refused</pre>
 
 <b>oorestisime/type-o</b>
 
@@ -1244,7 +1291,7 @@ error: 1 definition(s) refused</pre>
 
 <b>Sygix/CleanX</b>
 
-<pre>error: /tmp/blood-probe-r1RXED/repo/workspace.blood: member `pkg/abi` is not a directory inside the checkout</pre>
+<pre>error: /tmp/blood-probe-KycvD1/repo/workspace.blood: member `pkg/abi` is not a directory inside the checkout</pre>
 
 <b>terror/ichor</b>
 
@@ -1333,16 +1380,27 @@ error: 1 definition(s) refused</pre>
     |
 451 |     let c_sid = arrow.UInt</pre>
 
+<b>yuseferi/blood-lychee</b>
+
+<pre>[check] rejected type_mismatch: expected `std.path.OsPath`, found `str` (links.sources) at main.blood:38:35 (expr 51)
+  --&gt; main.blood:38:35
+   |
+38 |         let o = walk.Options.new([input.clone()])
+  hint: make a `std.path.OsPath` with `std.path.OsPath.from_str(s)`
+error: 1 definition(s) refused</pre>
+
 <b>yuseferi/blood-repocheck</b>
 
-<pre>[check] rejected type_mismatch: expected another type, found `str` (links.sources) at .blood/pkgs/139a658a6e8bc118d2e1bd7ab23c8b90716345d92ad7f18bac59db06b8eaa4a2/main.blood:38:35 (expr 51)
+<pre>[check] rejected type_mismatch: expected `std.path.OsPath`, found `str` (links.sources) at .blood/pkgs/139a658a6e8bc118d2e1bd7ab23c8b90716345d92ad7f18bac59db06b8eaa4a2/main.blood:38:35 (expr 51)
   --&gt; .blood/pkgs/139a658a6e8bc118d2e1bd7ab23c8b90716345d92ad7f18bac59db06b8eaa4a2/main.blood:38:35
    |
 38 |         let o = walk.Options.new([input.clone()])
-[check] rejected type_mismatch: expected another type, found `str` (repocheck.check_dockerfiles) at main.blood:58:45 (expr 4)
+  hint: make a `std.path.OsPath` with `std.path.OsPath.from_str(s)`
+[check] rejected type_mismatch: expected `std.path.OsPath`, found `str` (repocheck.check_dockerfiles) at main.blood:58:45 (expr 4)
   --&gt; main.blood:58:45
    |
 58 |     let w = walk.Walk.new(walk.Options.new([dir.clone()]))
+  hint: make a `std.path.OsPath` with `std.path.OsPath.from_str(s)`
 error: 2 definition(s) refused</pre>
 
 <b>ZainW/dearly</b>
@@ -1374,14 +1432,14 @@ _Programs people run._
 | [bloodbond](https://github.com/irlserver/bloodbond) | SRTLA bonding sender written in Blood as a drop-in rewrite of srtla_send. | ❌ fail |
 | [Bloodcraft](https://github.com/nearbycoder/bloodcraft) | A sandbox of blocks written in Blood with survival and creative modes, multiplayer, live-loaded plugins and AI companions. | ❌ fail |
 | [Bloodground](https://github.com/praveenperera/bloodground) | Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer. | ✅ pass |
-| [BloodLoss](https://github.com/LevitateOS/bloodloss) | Tools of a Linux distribution where your own AI agent looks after the system, and a change that breaks it has a way back. | ✅ pass |
-| [Bloodmark](https://github.com/Ness-alt/bloodmark) | Local-only Obsidian-style Markdown editor with wikilinks, backlinks, search and two switchable themes, built on Blood's ui and md packages. | ✅ pass |
+| [BloodLoss](https://github.com/LevitateOS/bloodloss) | Tools of a Linux distribution where your own AI agent looks after the system, and a change that breaks it has a way back. | ❌ fail |
+| [Bloodmark](https://github.com/Ness-alt/bloodmark) | Local-only Obsidian-style Markdown editor with wikilinks, backlinks, search and two switchable themes, built on Blood's ui and md packages. | ❌ fail |
 | [Bloodsweeper](https://github.com/luiscleto/bloodsweeper) | Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included. | ✅ pass |
 | [bloody-teams](https://github.com/4dwaffle/bloody-teams) | Native Microsoft Teams client for Windows written in Blood. | ❌ fail |
 | [Blotion](https://github.com/OxFrancesco/blotion) | An unofficial, early port of Remotion's core idea: make videos with code, with no browser or GPU. | ❌ fail |
 | [Bonk](https://github.com/OneNoted/blood-bonk) | A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply. | ✅ pass |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | A single-player sailing and trading game set in a deterministic island world, playable offline in the browser. | ⚠️ infra-error |
-| [ccsync](https://github.com/aoprisan/ccsync) | Sync and back up Claude Code state across machines, with git sync, encrypted archives, profiles and a TUI. | ❌ fail |
+| [ccsync](https://github.com/aoprisan/ccsync) | Sync and back up Claude Code state across machines, with git sync, encrypted archives, profiles and a TUI. | ✅ pass |
 | [Daybook](https://github.com/OneNoted/blood-daybook) | A local calendar planner that combines iCalendar schedules and finds meeting times across time zones. | ⚠️ infra-error |
 | [envbro](https://github.com/nicolasLuduena/envbro) | An encrypted local vault for development keys that you and your coding agents can look up or inject into commands. | ✅ pass |
 | [Etch](https://github.com/OneNoted/blood-etch) | A workshop for two-layer printed circuit boards, with routing, clearance checks and KiCad exchange. | ⚠️ infra-error |
@@ -1407,7 +1465,7 @@ _Programs people run._
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | A public transport journey planner that runs locally on GTFS timetables. | ⚠️ infra-error |
 | [omb](https://github.com/ericjuta/omb) | Work-in-progress rewrite of the oh-my-pi terminal coding agent in Blood. | ⚠️ infra-error |
 | [Optic](https://github.com/OneNoted/blood-optic) | A raster engine and image compositor driven by a text scene language. | ⚠️ infra-error |
-| [pdfblood](https://github.com/ohernandezdev/pdfblood) | Reads, edits and fills PDFs from the command line or Python: Markdown with tables, CSV and JSON, merge, split, rotate, images and forms. | ❌ fail |
+| [pdfblood](https://github.com/ohernandezdev/pdfblood) | Reads, edits and fills PDFs from the command line or Python: Markdown with tables, CSV and JSON, merge, split, rotate, images and forms. | ✅ pass |
 | [PipeDown](https://github.com/saeedvaziry/pipedown) | A macOS app that mutes every microphone when you squeeze your AirPods stem, in any app. | ✅ pass |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | A small relational database that runs SQL queries over CSV files. | ⚠️ infra-error |
 | [Rebound](https://github.com/kkondaurov/rebound) | A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side. | ✅ pass |
@@ -1433,7 +1491,7 @@ _Code you add to a Blood project._
 
 | Project | Description | Status |
 |---|---|---|
-| [aorte](https://github.com/elcoosp/aorte) | CLI experience layer for Blood: man pages, shell completions, config provenance and a zero-allocation argv scanner. | ⏳ pending |
+| [aorte](https://github.com/elcoosp/aorte) | CLI experience layer for Blood: man pages, shell completions, config provenance and a zero-allocation argv scanner. | ❌ fail |
 | [artery](https://github.com/DavideCarvalho/artery) | Batteries-included framework for the Blood programming language. | ❌ fail |
 | [Bento for Blood](https://github.com/bentonow/bento-blood) | An experimental SDK for the Bento email API: send mail, manage subscribers and track events. | ✅ pass |
 | [bgpu](https://github.com/Joseluk/bgpu) | An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet. | ❌ fail |
@@ -1460,14 +1518,14 @@ _Code you add to a Blood project._
 | [bloody](https://github.com/devteapot/bloody) | Game engine written in Blood with pluggable ECS, Vulkan/WebGPU rendering, and WebAssembly support. | ❌ fail |
 | [blu](https://github.com/cortesi/blu) | An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine. | ❌ fail |
 | [bsoup](https://github.com/dallas-ng/bsoup) | A port of Python's Beautiful Soup that parses, searches, edits and prints HTML, even when it is broken. | ✅ pass |
-| [cicatrix](https://github.com/elcoosp/cicatrix) | Incremental computation engine for Blood: memoized queries, dependency scars, red-green validation and early cutoff. | ⏳ pending |
-| [clot](https://github.com/elcoosp/clot) | Struct-first ORM for Blood with typed SQLite entities, batched relations and never-drop migrations. | ⏳ pending |
-| [coag](https://github.com/elcoosp/coag) | Campaign engine for Blood's property-testing and fuzzing stack: persistent corpus, parallel coverage-guided runs and replayable witnesses. | ⏳ pending |
+| [cicatrix](https://github.com/elcoosp/cicatrix) | Incremental computation engine for Blood: memoized queries, dependency scars, red-green validation and early cutoff. | ⚠️ infra-error |
+| [clot](https://github.com/elcoosp/clot) | Struct-first ORM for Blood with typed SQLite entities, batched relations and never-drop migrations. | ⚠️ infra-error |
+| [coag](https://github.com/elcoosp/coag) | Campaign engine for Blood's property-testing and fuzzing stack: persistent corpus, parallel coverage-guided runs and replayable witnesses. | ❌ fail |
 | [dracula](https://github.com/danieljvdm/dracula) | Resumable agent engine for Blood with typed tools, approval gates, and SQLite recovery. | ❌ fail |
 | [fibrine](https://github.com/elcoosp/fibrine) | CRDT library for Blood (LWW/MV registers, OR-Set, PN-counter, RGA and Fugue text, undo, Merkle range sync) whose merge laws are proven in-language. | ✅ pass |
 | [fletch](https://github.com/jonathanperis/fletch) | Native 2D and 3D game and graphics engine written in Blood with a zero-FFI core. | ❌ fail |
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
-| [glotte](https://github.com/elcoosp/glotte) | CLDR internationalization for Blood: MessageFormat 2, UCA collation and zero runtime parsing. | ⏳ pending |
+| [glotte](https://github.com/elcoosp/glotte) | CLDR internationalization for Blood: MessageFormat 2, UCA collation and zero runtime parsing. | ⚠️ infra-error |
 | [html-sanitizer.blood](https://github.com/distortriver/html-sanitizer.blood) | Cleans untrusted HTML against an allowlist to prevent XSS. | ✅ pass |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
 | [Kardio](https://github.com/dzmitrys-dev/kardio) | Pre-alpha web framework for Blood with an HTTP server, app scaffolding, code generators and contract checks that suggest patches. | ✅ pass |
@@ -1478,8 +1536,8 @@ _Code you add to a Blood project._
 | [Strata](https://github.com/OneNoted/blood-strata) | A power-cut tolerant NOR flash journal for sensor readings, with a small file store. | ⚠️ infra-error |
 | [telegram-bot.blood](https://github.com/distortriver/telegram-bot.blood) | A Telegram Bot API library with every method and type, long polling, webhooks and file uploads. | ✅ pass |
 | [temporal-blood](https://github.com/jmeyers35/temporal-blood) | An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC. | ✅ pass |
-| [thrombin](https://github.com/elcoosp/thrombin) | Typed errors and diagnostics for Blood: derive once, render terminal, JSON, logs and CI. | ⏳ pending |
-| [trabecule](https://github.com/elcoosp/trabecule) | Approximate nearest-neighbour index in pure Blood: HNSW over BLAS distances, IVF/PQ, in-language graph invariants. | ⏳ pending |
+| [thrombin](https://github.com/elcoosp/thrombin) | Typed errors and diagnostics for Blood: derive once, render terminal, JSON, logs and CI. | ❌ fail |
+| [trabecule](https://github.com/elcoosp/trabecule) | Approximate nearest-neighbour index in pure Blood: HNSW over BLAS distances, IVF/PQ, in-language graph invariants. | ❌ fail |
 | [type-o](https://github.com/oorestisime/type-o) | An AI SDK for Blood that aims to be compatible with every type. | ❌ fail |
 | [uap-blood](https://github.com/Siemko/uap-blood) | Browser, operating system and device detection from user agent strings, ported from uap-go. | ✅ pass |
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
@@ -1501,7 +1559,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [blood-flake](https://github.com/itsethandev/blood-flake) | A Nix flake for the Blood compiler and standard library on x86-64 Linux. | ⏭️ skip |
 | [blood-hadolint](https://github.com/yuseferi/blood-hadolint) | Finds common mistakes in Dockerfiles, using hadolint's rule codes. | ✅ pass |
 | [blood-load](https://github.com/yuseferi/blood-load) | Load-tests an HTTP server and reports requests per second, latency percentiles and errors. | ✅ pass |
-| [blood-lychee](https://github.com/yuseferi/blood-lychee) | Finds broken links between files and headings in Markdown, without using the network. | ✅ pass |
+| [blood-lychee](https://github.com/yuseferi/blood-lychee) | Finds broken links between files and headings in Markdown, without using the network. | ❌ fail |
 | [blood-nix](https://github.com/grisetio/blood-nix) | Nix packages, modules, templates, and a hermetic builder for the Blood programming language. | ❌ fail |
 | [blood-preflight](https://github.com/lestercrafton/blood-preflight) | Preflight gate, multi-file caps audit, SARIF 2.1.0 output, diagnostic compressor, and MCP server for Blood projects. | ✅ pass |
 | [blood-repocheck](https://github.com/yuseferi/blood-repocheck) | Checks workflows, Dockerfiles and Markdown links of a repository in one run. | ❌ fail |
