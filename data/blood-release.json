@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "tag": "v0.0.26",
-  "version": "0.0.26",
-  "published_at": "2026-12-28T19:13:20Z",
-  "html_url": "https://github.com/anomalyco/blood/releases/tag/v0.0.26",
+  "tag": "v0.0.27",
+  "version": "0.0.27",
+  "published_at": "2026-12-30T03:19:07Z",
+  "html_url": "https://github.com/anomalyco/blood/releases/tag/v0.0.27",
   "assets": {
     "linux-x86_64": {
-      "name": "blood-0.0.26-linux-x86_64.tar.gz",
-      "size": 144212448,
-      "download_url": "https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz"
+      "name": "blood-0.0.27-linux-x86_64.tar.gz",
+      "size": 149756344,
+      "download_url": "https://github.com/anomalyco/blood/releases/download/v0.0.27/blood-0.0.27-linux-x86_64.tar.gz"
     },
     "checksums": {
       "name": "SHA256SUMS.txt",
-      "download_url": "https://github.com/anomalyco/blood/releases/download/v0.0.26/SHA256SUMS.txt"
+      "download_url": "https://github.com/anomalyco/blood/releases/download/v0.0.27/SHA256SUMS.txt"
     }
   },
-  "fetched_at": "2026-12-29T02:33:18.659Z"
+  "fetched_at": "2026-12-30T07:54:27.819Z"
 }
