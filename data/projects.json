@@ -632,6 +632,12 @@
       "description": "An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC."
     },
     {
+      "repo": "elcoosp/trabecule",
+      "name": "trabecule",
+      "category": "Libraries",
+      "description": "Approximate nearest-neighbour index in pure Blood: HNSW over BLAS distances, IVF/PQ, in-language graph invariants."
+    },
+    {
       "repo": "oorestisime/type-o",
       "name": "type-o",
       "category": "Libraries",
