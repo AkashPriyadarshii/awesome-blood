@@ -362,6 +362,12 @@
       "description": "An experimental web browser for reading, with its own HTML, CSS and JavaScript engines."
     },
     {
+      "repo": "elcoosp/aorte",
+      "name": "aorte",
+      "category": "Libraries",
+      "description": "CLI experience layer for Blood: man pages, shell completions, config provenance and a zero-allocation argv scanner."
+    },
+    {
       "repo": "bentonow/bento-blood",
       "name": "Bento for Blood",
       "category": "Libraries",
