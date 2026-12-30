@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**42 of 145 checked on Blood `0.0.27`** · ✅ 19 pass · ❌ 20 fail · ⏭️ 0 skip · ⚠️ 3 infra-error · 211 older verdicts awaiting re-check
+**42 of 146 checked on Blood `0.0.27`** · ✅ 19 pass · ❌ 20 fail · ⏭️ 0 skip · ⚠️ 3 infra-error · 211 older verdicts awaiting re-check
 
 Last checked 2026-12-30. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1411,7 +1411,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-63) (63) · [Libraries](#libraries-52) (52) · [Tooling](#tooling-23) (23) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-63) (63) · [Libraries](#libraries-52) (52) · [Tooling](#tooling-24) (24) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1544,7 +1544,7 @@ _Code you add to a Blood project._
 | [whatsvein](https://github.com/jlucaso1/whatsvein) | Pre-alpha WhatsApp protocol port to Blood using std and official Blood packages. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (23)
+### Tooling (24)
 
 _Compilers, editors, harnesses, and infrastructure._
 
@@ -1557,6 +1557,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [blood-bindgen](https://github.com/DiegoCraft26/blood-bindgen) | Generates Blood bindings from a C header, and checks hand-written ones against it. | ❌ fail |
 | [blood-cassette](https://github.com/lestercrafton/blood-cassette) | Deterministic agent evaluation, cassette replay, and fault-injection harness written in Blood. | ✅ pass |
 | [blood-flake](https://github.com/itsethandev/blood-flake) | A Nix flake for the Blood compiler and standard library on x86-64 Linux. | ⏭️ skip |
+| [blood-gateway](https://github.com/lestercrafton/blood-gateway) | MCP stdio and loopback HTTP guardrail gateway composing eight zero-capability Blood 0.0.25 WebAssembly engines with hash-chained audit receipts. | ⏳ pending |
 | [blood-hadolint](https://github.com/yuseferi/blood-hadolint) | Finds common mistakes in Dockerfiles, using hadolint's rule codes. | ✅ pass |
 | [blood-load](https://github.com/yuseferi/blood-load) | Load-tests an HTTP server and reports requests per second, latency percentiles and errors. | ✅ pass |
 | [blood-lychee](https://github.com/yuseferi/blood-lychee) | Finds broken links between files and headings in Markdown, without using the network. | ❌ fail |
@@ -1598,7 +1599,7 @@ _Small reference programs._
 | ⚠️ infra-error | Clone, dependency fetch, network, toolchain, or timeout problem on the runner. The previous verdict is kept instead of flipping to fail. |
 | ⏳ pending | Not yet checked in a completed run. |
 
-Verified with the `linux-x86_64` Blood release `0.0.27` (`v0.0.27`, published 2026-12-30). Every verdict is stamped with the exact release it was tested on. Monorepos are checked from their shallowest `package.blood`, and the subdirectory appears in the report.
+Verified with the `linux-x86_64` Blood release `0.0.28` (`v0.0.28`, published 2026-12-30). Every verdict is stamped with the exact release it was tested on. Monorepos are checked from their shallowest `package.blood`, and the subdirectory appears in the report.
 
 ## Add or fix a project
 
@@ -1608,7 +1609,7 @@ Verified with the `linux-x86_64` Blood release `0.0.27` (`v0.0.27`, published 20
 - **Passing?** Embed the badge for your repository:
 
 ```md
-[![Verified on Blood 0.0.27](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)
+[![Verified on Blood 0.0.28](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)
 ```
 
 ## How it works
