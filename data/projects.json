@@ -847,6 +847,12 @@
       "description": "Checks whether agents can reuse reviewed intent labels before calling a model, with a Blood CLI and a local MCP server."
     },
     {
+      "repo": "lestercrafton/blood-sizer",
+      "name": "blood-sizer",
+      "category": "Tooling",
+      "description": "Deterministic GPU throughput, VRAM, and batch completion-cost workload sizer in Blood 0.0.25 with native CLI and zero-capability WebAssembly targets."
+    },
+    {
       "repo": "yuseferi/blood-watchexec",
       "name": "blood-watchexec",
       "category": "Tooling",
