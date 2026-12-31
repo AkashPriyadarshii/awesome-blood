@@ -19,6 +19,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - name: Checkout trusted main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -215,11 +216,25 @@ jobs:
             ].join('\n');
           }).join('\n');
 
+          const repoList = added.map((p) => p.repo).join(',');
+          let probeNote = 'it will enter the next scheduled `blood check` run';
+          try {
+            execFileSync(
+              'gh',
+              ['workflow', 'run', 'compat-probe.yml', '--repo', repoFull, '--ref', 'main', '--raw-field', `repos=${repoList}`],
+              { encoding: 'utf8', env: { ...process.env } },
+            );
+            probeNote = 'an immediate `blood check` run has been queued (usually finishes in 1-3 minutes)';
+            console.log(`Dispatched compat-probe.yml for: ${repoList}`);
+          } catch (err) {
+            console.log(`PR #${pr.number}: failed to dispatch compat-probe.yml (${err.message}); falling back to scheduled run.`);
+          }
+
           const author = pr.user?.login ? `@${pr.user.login}` : 'thanks';
           const comment = [
             `Thanks ${author}! Merged automatically after passing schema validation, repo liveness check, and \`Verify\` CI.`,
             '',
-            `Added to \`data/projects.json\` (it will enter the next scheduled \`blood check\` matrix run; \`README.md\` regenerates automatically on \`main\`):`,
+            `Added to \`data/projects.json\` (${probeNote}; \`README.md\` regenerates automatically on \`main\`):`,
             '',
             list,
             '',

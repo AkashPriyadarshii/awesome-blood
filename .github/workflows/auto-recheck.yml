@@ -1,0 +1,102 @@
+name: Auto-recheck issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+concurrency:
+  group: auto-recheck-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Dispatch compat-probe for valid re-check issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_FULL: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'EOF'
+          import { execFileSync } from 'node:child_process';
+          import fs from 'node:fs';
+          import { isSafeRepo } from './scripts/lib/common.mjs';
+
+          const repoFull = process.env.REPO_FULL;
+          const issueNum = process.env.ISSUE_NUMBER;
+          const title = process.env.ISSUE_TITLE || '';
+          const body = process.env.ISSUE_BODY || '';
+
+          if (!/^Re-check or dispute:\s+/i.test(title)) {
+            console.log(`Issue #${issueNum} is not a re-check/dispute issue; skipping.`);
+            process.exit(0);
+          }
+
+          let target = title.replace(/^Re-check or dispute:\s+/i, '').trim();
+          if (!isSafeRepo(target)) {
+            const m = body.match(/###\s*Repository[^\n]*\r?\n+\s*([A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9_.-]{1,100})/i);
+            target = m ? m[1].trim() : '';
+          }
+          if (!isSafeRepo(target)) {
+            console.log(`Issue #${issueNum}: no valid owner/repo found; leaving for human review.`);
+            process.exit(0);
+          }
+
+          const ignored = JSON.parse(fs.readFileSync('data/ignored.json', 'utf8'));
+          const ignoredSet = new Set((ignored.ignored || []).map((x) => String(x.repo).toLowerCase()));
+          if (ignoredSet.has(target.toLowerCase())) {
+            console.log(`Issue #${issueNum}: ${target} is in data/ignored.json; skipping.`);
+            process.exit(0);
+          }
+
+          const projects = JSON.parse(fs.readFileSync('data/projects.json', 'utf8'));
+          const compat = JSON.parse(fs.readFileSync('data/compat.json', 'utf8'));
+          const known = new Set([
+            ...projects.projects.map((p) => String(p.repo).toLowerCase()),
+            ...Object.keys(compat.results || {}).map((k) => k.toLowerCase()),
+          ]);
+          if (!known.has(target.toLowerCase())) {
+            console.log(`Issue #${issueNum}: ${target} is not in projects.json or compat.json; leaving for human review.`);
+            process.exit(0);
+          }
+
+          execFileSync(
+            'gh',
+            ['workflow', 'run', 'compat-probe.yml', '--repo', repoFull, '--ref', 'main', '--raw-field', `repos=${target}`],
+            { encoding: 'utf8', env: { ...process.env } },
+          );
+          const comment = [
+            `Queued an immediate \`blood check\` re-run for \`${target}\`.`,
+            '',
+            `- Runs: https://github.com/${repoFull}/actions/workflows/compat-probe.yml`,
+            `- Note: \`data/compat.json\`, \`README.md\`, and the live badge update automatically once the run finishes (usually 1-3 minutes).`,
+          ].join('\n');
+          execFileSync(
+            'gh',
+            ['issue', 'comment', String(issueNum), '--repo', repoFull, '--body', comment],
+            { encoding: 'utf8', env: { ...process.env } },
+          );
+          console.log(`Dispatched compat-probe and commented on issue #${issueNum} for ${target}.`);
+          EOF

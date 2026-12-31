@@ -2,7 +2,7 @@ name: Release watch
 
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '11 * * * *'
   workflow_dispatch:
 
 permissions:

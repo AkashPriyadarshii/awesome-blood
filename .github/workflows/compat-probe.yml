@@ -2,7 +2,7 @@ name: Compat probe
 
 on:
   schedule:
-    - cron: '15 9 * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       repos:
@@ -44,7 +44,7 @@ jobs:
         run: node scripts/plan-matrix.mjs --github-output
         env:
           SPIKE_REPOS: ${{ inputs.repos }}
-          PLAN_MAX_MATRIX: '60'
+          PLAN_MAX_MATRIX: '20'
 
       # Warm the Blood release archive cache in the trusted plan job (zero untrusted code)
       # only on a cache miss so parallel probe jobs reuse it read-only instead of re-downloading ~140 MB each.
