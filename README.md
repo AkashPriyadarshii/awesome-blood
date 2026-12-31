@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**93 of 155 checked on Blood `0.0.28`** · ✅ 61 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 194 older verdicts awaiting re-check
+**94 of 156 checked on Blood `0.0.28`** · ✅ 62 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 194 older verdicts awaiting re-check
 
 Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1458,11 +1458,11 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-67) (67) · [Libraries](#libraries-55) (55) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-55) (55) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (67)
+### Apps (68)
 
 _Programs people run._
 
@@ -1474,6 +1474,7 @@ _Programs people run._
 | [bleedability](https://github.com/v2nt/bleedability) | Extracts the main article from an HTML page as Markdown, text, HTML or JSON, ported from Mozilla Readability. | ✅ pass |
 | [bless](https://github.com/hyein-cbio/bless) | A terminal pager for fast navigation of large text and BGZF-compressed files. | ✅ pass |
 | [Blood Fall](https://github.com/rchasman/blood-fall) | Voice-first macOS desktop agent written in pure Blood with local Metal voice inference, structured concurrency, and computer-use automation. | ✅ pass |
+| [Blood SEO](https://github.com/ogentoai/bloodseo) | Keyword research, rank tracking, backlinks and site audits in the browser and over MCP, with paid data from treg.to. | ✅ pass |
 | [Blood Transfusion](https://github.com/robzilla1738/blood-transfusion) | Sends files between two computers with a short code, end-to-end encrypted and account-free, with a small Rust desktop window. | ❌ fail |
 | [blood-browser](https://github.com/context-dot-dev/blood-browser) | Headless browser written in Blood supporting HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium, and MCP. | ⚠️ infra-error |
 | [blood-garden](https://github.com/rchasman/blood-garden) | Browser botanical transect of 524,288 plants trained by a 7,456-parameter pure-Blood SIMD128 WebAssembly transformer inspired by microgpt-blood and rendered on WebGPU. | ✅ pass |

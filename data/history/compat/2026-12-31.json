@@ -270,6 +270,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "ogentoai/bloodseo",
+      "head_sha": "80727a54c8bc3db431a6d3b0a3b996b775f272e5",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T19:45:59.515Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53027698797"
+    },
+    {
+      "schema_version": 1,
       "repo": "ogentoai/bloodstat",
       "head_sha": "3a07704ddb850e5a52c604eece294346640a9693",
       "subdir": "",
