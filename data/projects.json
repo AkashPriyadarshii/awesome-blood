@@ -540,6 +540,12 @@
       "description": "Overflow-safe micro-USD and token budget ledger, retry/circuit-breaker, and JSON Schema Draft 2020-12 validator in Blood."
     },
     {
+      "repo": "culpritsql/blood-mssql",
+      "name": "blood-mssql",
+      "category": "Libraries",
+      "description": "SQL Server driver with a TDS 8.0 codec, streaming queries and bulk copy."
+    },
+    {
       "repo": "komplexkonjugat/blood-oath",
       "name": "blood-oath",
       "category": "Libraries",
