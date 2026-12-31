@@ -653,6 +653,12 @@
       "description": "Campaign engine for Blood's property-testing and fuzzing stack: persistent corpus, parallel coverage-guided runs and replayable witnesses."
     },
     {
+      "repo": "coinpaprika/dexpaprika-sdk-blood",
+      "name": "dexpaprika-sdk-blood",
+      "category": "Libraries",
+      "description": "Official SDK for the DexPaprika API, with pools, tokens, candles and live prices from decentralized exchanges."
+    },
+    {
       "repo": "danieljvdm/dracula",
       "name": "dracula",
       "category": "Libraries",
