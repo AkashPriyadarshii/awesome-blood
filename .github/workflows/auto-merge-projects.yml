@@ -110,7 +110,24 @@ jobs:
           const current = JSON.parse(fs.readFileSync('data/projects.json', 'utf8'));
           const ignored = JSON.parse(fs.readFileSync('data/ignored.json', 'utf8'));
           const ignoredSet = new Set((ignored.ignored || []).map((x) => String(x.repo).toLowerCase()));
-          const currentMap = new Map(current.projects.map((p) => [p.repo.toLowerCase(), p]));
+          const mainMap = new Map(current.projects.map((p) => [p.repo.toLowerCase(), p]));
+
+          // Compare PR head against its merge-base (not newer main) so branches opened before
+          // another PR merged are not falsely flagged as deleting the newly merged entry.
+          let compareBaseSha = pr.base?.sha || '';
+          try {
+            const cmp = await ghJson(`repos/${repoFull}/compare/${encodeURIComponent(pr.base?.sha || 'main')}...${encodeURIComponent(headRepo === repoFull ? headSha : `${pr.head?.user?.login}:${pr.head?.ref}`)}`);
+            if (cmp?.merge_base_commit?.sha) compareBaseSha = cmp.merge_base_commit.sha;
+          } catch (err) {
+            console.log(`PR #${pr.number}: compare failed (${err.message}); falling back to pr.base.sha.`);
+          }
+          const baseResp = await ghJson(`repos/${repoFull}/contents/data/projects.json?ref=${encodeURIComponent(compareBaseSha)}`);
+          if (!baseResp?.content || baseResp.encoding !== 'base64') {
+            console.log(`PR #${pr.number}: could not decode base data/projects.json at ${compareBaseSha}; skipping.`);
+            process.exit(0);
+          }
+          const baseData = JSON.parse(Buffer.from(baseResp.content, 'base64').toString('utf8'));
+          const baseMap = new Map(baseData.projects.map((p) => [p.repo.toLowerCase(), p]));
           const seen = new Set();
 
           for (let i = 0; i < candidate.projects.length; i += 1) {
@@ -128,18 +145,25 @@ jobs:
             seen.add(key);
           }
 
-          // Strict add-only rule: zero deletions or edits to existing curated entries.
-          for (const [key, oldProj] of currentMap.entries()) {
+          // Strict add-only rule relative to merge-base: zero deletions or edits to existing entries.
+          for (const [key, oldProj] of baseMap.entries()) {
             if (!seen.has(key)) {
               console.log(`PR #${pr.number}: removes existing project ${oldProj.repo}; leaving for human review.`);
               process.exit(0);
             }
           }
-          const added = candidate.projects.filter((p) => !currentMap.has(p.repo.toLowerCase()));
+          const added = candidate.projects.filter((p) => !baseMap.has(p.repo.toLowerCase()));
           for (const p of candidate.projects) {
-            const oldProj = currentMap.get(p.repo.toLowerCase());
+            const oldProj = baseMap.get(p.repo.toLowerCase());
             if (oldProj && JSON.stringify(oldProj) !== JSON.stringify(p)) {
               console.log(`PR #${pr.number}: modifies existing project ${p.repo}; leaving for human review.`);
+              process.exit(0);
+            }
+          }
+          // Reject if any added repo already exists on current main.
+          for (const p of added) {
+            if (mainMap.has(p.repo.toLowerCase())) {
+              console.log(`PR #${pr.number}: ${p.repo} already exists on main; skipping.`);
               process.exit(0);
             }
           }
