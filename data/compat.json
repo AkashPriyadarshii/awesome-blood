@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:31:01.229Z",
+  "updated_at": "2026-12-31T03:25:33.076Z",
   "blood_version": "0.0.28",
   "results": {
     "0xcydral/blood-anything": {
@@ -1042,16 +1042,16 @@
     "dzmitrys-dev/linq-blood-lang": {
       "schema_version": 1,
       "repo": "dzmitrys-dev/linq-blood-lang",
-      "head_sha": "926822affc7c17e79757aa88db5d91f0d0d959be",
+      "head_sha": "53448a9821b6a880ffc631691650313aa1a06689",
       "subdir": "",
-      "blood_version": "0.0.26",
-      "status": "fail",
+      "blood_version": "0.0.28",
+      "status": "pass",
       "command": "blood check",
-      "exit_code": 1,
-      "summary": "blood check reported diagnostics (exit 1)",
-      "error_head": "[check] rejected undeclared_dep: `sql.Table` belongs to package `sql`, which package `examples`'s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (linq.BenchSqlUser) (in examples/src/bench.blood:388:1)\n[check] rejected undeclared_dep: `sql.Table` belongs to package `sql`, which package `examples`'s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (linq.Table_for_BenchSqlUser) (in examples/src/bench.blood:388:1)\n  hint: run `blood show --expanded linq.BenchSqlUser` to inspect the expanded definition\n[check] rejected undeclared_dep: `sql.Val` belongs to package `sql`, which package `examples`'s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (linq.bench_sql_build_linq) (in examples/src/bench.blood:396:1)\n[check] rejected undeclared_dep: `sql.begin` belongs to package `sql`, which package `examples`'s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (linq.bench_sql_build_pkg) at examples/src/bench.blood:420:17 (expr 15)\n   --> examples/src/bench.blood:420:17\n    |\n420 |         let q = sql\"SELECT \\\"id\\\", \\\"email\\\" FROM \\\"bench_users\\\" WHERE \\\"age\\\" = $age AND \\\"id\\\" >= $min_id ORDER BY \\\"id\\\" DESC LIMIT $lim\"\n[check] rejected undeclared_dep: `sql.Table` belongs to package `sql`, which package `examples`'s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (examples.sql.ExUser) (in examples/src/sql.blood:3:1)\n[check] rejected undeclared_dep: `sql.Table` belongs to package `sql`, which package `examples`'s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (examples.sql.Table_for_ExUser) (in examples/src/sql.blood:3:1)\n  hint: run `blood show --expanded examples.sql.ExUser` to inspect the expanded definition\n[check] rejected undeclared_dep: `sql.Error` belongs to package `sql`, which package `examples`'s `package.blood` does not list in `deps`: declare a `Dep`",
-      "checked_at": "2026-12-29T03:05:06.091Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52438027979"
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T03:25:33.076Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52893577710"
     },
     "elcoosp/aorte": {
       "schema_version": 1,
