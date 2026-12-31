@@ -4,6 +4,20 @@
   "results": [
     {
       "schema_version": 1,
+      "repo": "culpritsql/blood-mssql",
+      "head_sha": "6cbfa42ce91e608057c7015679cf33481e145f84",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T08:45:35.519Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52933746016"
+    },
+    {
+      "schema_version": 1,
       "repo": "dzmitrys-dev/linq-blood-lang",
       "head_sha": "53448a9821b6a880ffc631691650313aa1a06689",
       "subdir": "",

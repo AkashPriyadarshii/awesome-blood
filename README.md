@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**78 of 150 checked on Blood `0.0.28`** · ✅ 48 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 202 older verdicts awaiting re-check
+**79 of 151 checked on Blood `0.0.28`** · ✅ 49 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 202 older verdicts awaiting re-check
 
 Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1485,7 +1485,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-65) (65) · [Libraries](#libraries-53) (53) · [Tooling](#tooling-25) (25) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-65) (65) · [Libraries](#libraries-54) (54) · [Tooling](#tooling-25) (25) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1561,7 +1561,7 @@ _Programs people run._
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (53)
+### Libraries (54)
 
 _Code you add to a Blood project._
 
@@ -1582,6 +1582,7 @@ _Code you add to a Blood project._
 | [blood-mcp-http](https://github.com/lestercrafton/blood-mcp-http) | MCP Streamable HTTP protocol core, loopback bridge, and conformance suite written in Blood. | ✅ pass |
 | [blood-metal](https://github.com/0xZKnw/blood-metal) | Typed Apple Metal compute bindings, with precompiled kernels and benchmarks. | ✅ pass |
 | [blood-meter](https://github.com/lestercrafton/blood-meter) | Overflow-safe micro-USD and token budget ledger, retry/circuit-breaker, and JSON Schema Draft 2020-12 validator in Blood. | ✅ pass |
+| [blood-mssql](https://github.com/culpritsql/blood-mssql) | SQL Server driver with a TDS 8.0 codec, streaming queries and bulk copy. | ✅ pass |
 | [blood-oath](https://github.com/komplexkonjugat/blood-oath) | Proof-oriented library and contract framework written in Blood. | ❌ fail |
 | [blood-pdf](https://github.com/luisfelipeluis49/blood-pdf) | HTML and CSS to PDF converter in Blood compiled to WebAssembly without a browser. | ✅ pass |
 | [blood-replay](https://github.com/riccardomerolla/blood-replay) | Records the calls a service receives with one derive, then replays them offline in tests and stops the test when a call changes. | ✅ pass |

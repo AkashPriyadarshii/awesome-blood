@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T08:23:16.874Z",
+  "updated_at": "2026-12-31T08:45:35.519Z",
   "blood_version": "0.0.28",
   "results": {
     "0xcydral/blood-anything": {
@@ -786,6 +786,20 @@
       "error_head": "error: /tmp/blood-probe-bQlUiq/repo/blood/workspace.blood: 21:9: Grant needs a field 'source'",
       "checked_at": "2026-12-30T11:10:54.689Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52737329158"
+    },
+    "culpritsql/blood-mssql": {
+      "schema_version": 1,
+      "repo": "culpritsql/blood-mssql",
+      "head_sha": "6cbfa42ce91e608057c7015679cf33481e145f84",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T08:45:35.519Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52933746016"
     },
     "cyriltovena/leech": {
       "schema_version": 1,
