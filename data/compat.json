@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T11:33:03.323Z",
+  "updated_at": "2026-12-31T13:57:05.457Z",
   "blood_version": "0.0.28",
   "results": {
     "0xcydral/blood-anything": {
@@ -730,6 +730,20 @@
       "error_head": "",
       "checked_at": "2026-12-26T06:50:15.274Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
+    },
+    "coinpaprika/dexpaprika-sdk-blood": {
+      "schema_version": 1,
+      "repo": "coinpaprika/dexpaprika-sdk-blood",
+      "head_sha": "52bfd634e29dc371e17c0304bf0faaaca0b98d49",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T13:57:05.457Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52977123168"
     },
     "context-dot-dev/blood-browser": {
       "schema_version": 1,

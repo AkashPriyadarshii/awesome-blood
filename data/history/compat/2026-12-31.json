@@ -46,6 +46,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "coinpaprika/dexpaprika-sdk-blood",
+      "head_sha": "52bfd634e29dc371e17c0304bf0faaaca0b98d49",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T13:57:05.457Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52977123168"
+    },
+    {
+      "schema_version": 1,
       "repo": "culpritsql/blood-mssql",
       "head_sha": "6cbfa42ce91e608057c7015679cf33481e145f84",
       "subdir": "",

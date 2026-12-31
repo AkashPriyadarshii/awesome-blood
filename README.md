@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**85 of 152 checked on Blood `0.0.28`** · ✅ 53 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 199 older verdicts awaiting re-check
+**86 of 153 checked on Blood `0.0.28`** · ✅ 54 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 199 older verdicts awaiting re-check
 
 Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1485,7 +1485,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-65) (65) · [Libraries](#libraries-54) (54) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-65) (65) · [Libraries](#libraries-55) (55) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1561,7 +1561,7 @@ _Programs people run._
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (54)
+### Libraries (55)
 
 _Code you add to a Blood project._
 
@@ -1598,6 +1598,7 @@ _Code you add to a Blood project._
 | [cicatrix](https://github.com/elcoosp/cicatrix) | Incremental computation engine for Blood: memoized queries, dependency scars, red-green validation and early cutoff. | ⚠️ infra-error |
 | [clot](https://github.com/elcoosp/clot) | Struct-first ORM for Blood with typed SQLite entities, batched relations and never-drop migrations. | ⚠️ infra-error |
 | [coag](https://github.com/elcoosp/coag) | Campaign engine for Blood's property-testing and fuzzing stack: persistent corpus, parallel coverage-guided runs and replayable witnesses. | ❌ fail |
+| [dexpaprika-sdk-blood](https://github.com/coinpaprika/dexpaprika-sdk-blood) | Official SDK for the DexPaprika API, with pools, tokens, candles and live prices from decentralized exchanges. | ✅ pass |
 | [dracula](https://github.com/danieljvdm/dracula) | Resumable agent engine for Blood with typed tools, approval gates, and SQLite recovery. | ❌ fail |
 | [fibrine](https://github.com/elcoosp/fibrine) | CRDT library for Blood (LWW/MV registers, OR-Set, PN-counter, RGA and Fugue text, undo, Merkle range sync) whose merge laws are proven in-language. | ✅ pass |
 | [fletch](https://github.com/jonathanperis/fletch) | Native 2D and 3D game and graphics engine written in Blood with a zero-FFI core. | ❌ fail |
