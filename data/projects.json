@@ -650,6 +650,17 @@
       "description": "CLDR internationalization for Blood: MessageFormat 2, UCA collation and zero runtime parsing."
     },
     {
+      "repo": "desboisGIT/hematite",
+      "name": "Hematite",
+      "category": "Libraries",
+      "description": "NumPy-style f32 and f64 arrays with views, broadcasting, statistics, linear algebra and matrix products.",
+      "tags": [
+        "numpy",
+        "ndarray",
+        "tensor"
+      ]
+    },
+    {
       "repo": "distortriver/html-sanitizer.blood",
       "name": "html-sanitizer.blood",
       "category": "Libraries",
@@ -799,6 +810,12 @@
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
     },
     {
+      "repo": "lestercrafton/blood-gateway",
+      "name": "blood-gateway",
+      "category": "Tooling",
+      "description": "MCP stdio and loopback HTTP guardrail gateway composing eight zero-capability Blood 0.0.25 WebAssembly engines with hash-chained audit receipts."
+    },
+    {
       "repo": "yuseferi/blood-hadolint",
       "name": "blood-hadolint",
       "category": "Tooling",
@@ -839,6 +856,12 @@
       "name": "blood-route",
       "category": "Tooling",
       "description": "Checks whether agents can reuse reviewed intent labels before calling a model, with a Blood CLI and a local MCP server."
+    },
+    {
+      "repo": "lestercrafton/blood-sizer",
+      "name": "blood-sizer",
+      "category": "Tooling",
+      "description": "Deterministic GPU throughput, VRAM, and batch completion-cost workload sizer in Blood 0.0.25 with native CLI and zero-capability WebAssembly targets."
     },
     {
       "repo": "yuseferi/blood-watchexec",
