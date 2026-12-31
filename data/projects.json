@@ -44,6 +44,20 @@
       "description": "Headless browser written in Blood supporting HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium, and MCP."
     },
     {
+      "repo": "rchasman/blood-garden",
+      "name": "blood-garden",
+      "category": "Apps",
+      "homepage": "https://blood-garden.vercel.app",
+      "tags": [
+        "webgpu",
+        "wasm",
+        "microgpt",
+        "simulation",
+        "botany"
+      ],
+      "description": "Browser botanical transect of 524,288 plants trained by a 7,456-parameter pure-Blood SIMD128 WebAssembly transformer inspired by microgpt-blood and rendered on WebGPU."
+    },
+    {
       "repo": "QAInsights/blood-jmeter-poc",
       "name": "blood-jmeter",
       "category": "Apps",
