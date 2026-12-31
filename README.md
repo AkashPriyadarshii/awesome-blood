@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**77 of 150 checked on Blood `0.0.28`** · ✅ 47 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 202 older verdicts awaiting re-check
+**78 of 150 checked on Blood `0.0.28`** · ✅ 48 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 202 older verdicts awaiting re-check
 
 Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1500,7 +1500,7 @@ _Programs people run._
 | [beichenmc](https://github.com/beichenmc/beichenmc) | Minecraft Java Edition server rewritten in Blood with 27 native plugins. | ✅ pass |
 | [bleedability](https://github.com/v2nt/bleedability) | Extracts the main article from an HTML page as Markdown, text, HTML or JSON, ported from Mozilla Readability. | ✅ pass |
 | [bless](https://github.com/hyein-cbio/bless) | A terminal pager for fast navigation of large text and BGZF-compressed files. | ✅ pass |
-| [Blood Fall](https://github.com/rchasman/blood-fall) | Voice-first macOS desktop agent written in pure Blood with local Metal voice inference, structured concurrency, and computer-use automation. | ⏳ pending |
+| [Blood Fall](https://github.com/rchasman/blood-fall) | Voice-first macOS desktop agent written in pure Blood with local Metal voice inference, structured concurrency, and computer-use automation. | ✅ pass |
 | [Blood Transfusion](https://github.com/robzilla1738/blood-transfusion) | Sends files between two computers with a short code, end-to-end encrypted and account-free, with a small Rust desktop window. | ❌ fail |
 | [blood-browser](https://github.com/context-dot-dev/blood-browser) | Headless browser written in Blood supporting HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium, and MCP. | ⚠️ infra-error |
 | [blood-garden](https://github.com/rchasman/blood-garden) | Browser botanical transect of 524,288 plants trained by a 7,456-parameter pure-Blood SIMD128 WebAssembly transformer inspired by microgpt-blood and rendered on WebGPU. | ✅ pass |

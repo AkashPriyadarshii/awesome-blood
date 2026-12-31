@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T08:22:00.949Z",
+  "updated_at": "2026-12-31T08:23:16.874Z",
   "blood_version": "0.0.28",
   "results": {
     "0xcydral/blood-anything": {
@@ -3068,6 +3068,20 @@
       "error_head": "",
       "checked_at": "2026-12-29T03:09:04.001Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52438027979"
+    },
+    "rchasman/blood-fall": {
+      "schema_version": 1,
+      "repo": "rchasman/blood-fall",
+      "head_sha": "7edc88dd1cb2e1770ddef73ccab1141058164a1c",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T08:23:16.874Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52930643824"
     },
     "rchasman/blood-garden": {
       "schema_version": 1,
