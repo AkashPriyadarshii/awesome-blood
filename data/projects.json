@@ -916,6 +916,13 @@
       "description": "Standalone React Native bundler written in pure Blood."
     },
     {
+      "repo": "fathiraz/bloopsub",
+      "name": "bloopsub",
+      "category": "Tooling",
+      "homepage": "https://fathiraz.github.io/bloopsub/",
+      "description": "A lightweight in-memory Google Cloud Pub/Sub emulator written in Blood supporting gRPC and REST for local development and tests."
+    },
+    {
       "repo": "RoiSoleil/eripgrep",
       "name": "ERipGrep",
       "category": "Tooling",
