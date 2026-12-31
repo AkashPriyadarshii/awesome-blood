@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**75 of 146 checked on Blood `0.0.28`** · ✅ 45 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 203 older verdicts awaiting re-check
+**75 of 148 checked on Blood `0.0.28`** · ✅ 45 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 203 older verdicts awaiting re-check
 
 Last checked 2026-12-30. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1500,7 +1500,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-63) (63) · [Libraries](#libraries-52) (52) · [Tooling](#tooling-24) (24) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-63) (63) · [Libraries](#libraries-53) (53) · [Tooling](#tooling-25) (25) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1574,7 +1574,7 @@ _Programs people run._
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (52)
+### Libraries (53)
 
 _Code you add to a Blood project._
 
@@ -1615,6 +1615,7 @@ _Code you add to a Blood project._
 | [fletch](https://github.com/jonathanperis/fletch) | Native 2D and 3D game and graphics engine written in Blood with a zero-FFI core. | ❌ fail |
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
 | [glotte](https://github.com/elcoosp/glotte) | CLDR internationalization for Blood: MessageFormat 2, UCA collation and zero runtime parsing. | ⚠️ infra-error |
+| [Hematite](https://github.com/desboisGIT/hematite) | NumPy-style f32 and f64 arrays with views, broadcasting, statistics, linear algebra and matrix products. | ⏳ pending |
 | [html-sanitizer.blood](https://github.com/distortriver/html-sanitizer.blood) | Cleans untrusted HTML against an allowlist to prevent XSS. | ✅ pass |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
 | [Kardio](https://github.com/dzmitrys-dev/kardio) | Pre-alpha web framework for Blood with an HTTP server, app scaffolding, code generators and contract checks that suggest patches. | ✅ pass |
@@ -1633,7 +1634,7 @@ _Code you add to a Blood project._
 | [whatsvein](https://github.com/jlucaso1/whatsvein) | Pre-alpha WhatsApp protocol port to Blood using std and official Blood packages. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (24)
+### Tooling (25)
 
 _Compilers, editors, harnesses, and infrastructure._
 
@@ -1654,6 +1655,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [blood-preflight](https://github.com/lestercrafton/blood-preflight) | Preflight gate, multi-file caps audit, SARIF 2.1.0 output, diagnostic compressor, and MCP server for Blood projects. | ✅ pass |
 | [blood-repocheck](https://github.com/yuseferi/blood-repocheck) | Checks workflows, Dockerfiles and Markdown links of a repository in one run. | ❌ fail |
 | [blood-route](https://github.com/lestercrafton/blood-route) | Checks whether agents can reuse reviewed intent labels before calling a model, with a Blood CLI and a local MCP server. | ✅ pass |
+| [blood-sizer](https://github.com/lestercrafton/blood-sizer) | Deterministic GPU throughput, VRAM, and batch completion-cost workload sizer in Blood 0.0.25 with native CLI and zero-capability WebAssembly targets. | ⏳ pending |
 | [blood-watchexec](https://github.com/yuseferi/blood-watchexec) | Runs a command again whenever files change, and restarts servers. | ✅ pass |
 | [BloodC](https://github.com/0xZKnw/bloodc) | An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French. | ❌ fail |
 | [bloodpack](https://github.com/ananjaemin/bloodpack) | Standalone React Native bundler written in pure Blood. | ✅ pass |
