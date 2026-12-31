@@ -650,6 +650,17 @@
       "description": "CLDR internationalization for Blood: MessageFormat 2, UCA collation and zero runtime parsing."
     },
     {
+      "repo": "desboisGIT/hematite",
+      "name": "Hematite",
+      "category": "Libraries",
+      "description": "NumPy-style f32 and f64 arrays with views, broadcasting, statistics, linear algebra and matrix products.",
+      "tags": [
+        "numpy",
+        "ndarray",
+        "tensor"
+      ]
+    },
+    {
       "repo": "distortriver/html-sanitizer.blood",
       "name": "html-sanitizer.blood",
       "category": "Libraries",
