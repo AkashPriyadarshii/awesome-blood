@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T19:00:34.862Z",
+  "updated_at": "2026-12-31T19:37:52.881Z",
   "blood_version": "0.0.28",
   "results": {
     "0xcydral/blood-anything": {
@@ -2480,6 +2480,20 @@
       "error_head": "",
       "checked_at": "2026-12-25T16:38:51.027Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+    },
+    "ogentoai/bloodstat": {
+      "schema_version": 1,
+      "repo": "ogentoai/bloodstat",
+      "head_sha": "3a07704ddb850e5a52c604eece294346640a9693",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T19:37:52.881Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53026618583"
     },
     "ohernandezdev/pdfblood": {
       "schema_version": 1,

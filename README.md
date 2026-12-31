@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**92 of 154 checked on Blood `0.0.28`** · ✅ 60 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 194 older verdicts awaiting re-check
+**93 of 155 checked on Blood `0.0.28`** · ✅ 61 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 194 older verdicts awaiting re-check
 
 Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1458,11 +1458,11 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-66) (66) · [Libraries](#libraries-55) (55) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-67) (67) · [Libraries](#libraries-55) (55) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (66)
+### Apps (67)
 
 _Programs people run._
 
@@ -1483,6 +1483,7 @@ _Programs people run._
 | [Bloodground](https://github.com/praveenperera/bloodground) | Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer. | ✅ pass |
 | [BloodLoss](https://github.com/LevitateOS/bloodloss) | Tools of a Linux distribution where your own AI agent looks after the system, and a change that breaks it has a way back. | ❌ fail |
 | [Bloodmark](https://github.com/Ness-alt/bloodmark) | Local-only Obsidian-style Markdown editor with wikilinks, backlinks, search and two switchable themes, built on Blood's ui and md packages. | ❌ fail |
+| [Bloodstat](https://github.com/ogentoai/bloodstat) | Product analytics server for PostHog's own SDKs, with funnels, session replays, feature flags, surveys and error tracking. | ✅ pass |
 | [Bloodsweeper](https://github.com/luiscleto/bloodsweeper) | Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included. | ✅ pass |
 | [bloody-teams](https://github.com/4dwaffle/bloody-teams) | Native Microsoft Teams client for Windows written in Blood. | ❌ fail |
 | [Blotion](https://github.com/OxFrancesco/blotion) | An unofficial, early port of Remotion's core idea: make videos with code, with no browser or GPU. | ❌ fail |
