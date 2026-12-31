@@ -121,6 +121,13 @@
       "description": "Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included."
     },
     {
+      "repo": "PranshuBasak/BloodTray",
+      "name": "BloodTray",
+      "category": "Apps",
+      "description": "Windows tray app with 103 small tools for images, video, audio, text, the screen and the phone, rewritten from QUANT.",
+      "homepage": "https://bloodtray.pranshubasak.site"
+    },
+    {
       "repo": "4dwaffle/bloody-teams",
       "name": "bloody-teams",
       "category": "Apps",
@@ -399,13 +406,6 @@
       "name": "Soundloom",
       "category": "Apps",
       "description": "A text score sequencer and synthesizer that renders music to audio."
-    },
-    {
-      "repo": "PranshuBasak/Traylit",
-      "name": "Traylit",
-      "category": "Apps",
-      "description": "A Windows tray app with sixty small image, video, audio, text and file tools, rewritten from QUANT.",
-      "homepage": "https://traylit.pranshubasak.site"
     },
     {
       "repo": "nearbycoder/vampi",
