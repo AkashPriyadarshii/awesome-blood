@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:09:58.301Z",
+  "updated_at": "2026-12-31T19:00:34.862Z",
   "blood_version": "0.0.28",
   "results": {
     "0xcydral/blood-anything": {
@@ -916,16 +916,16 @@
     "davidecarvalho/artery": {
       "schema_version": 1,
       "repo": "DavideCarvalho/artery",
-      "head_sha": "f53deecd683a3f7723eb0c5134a4299909ec4a90",
+      "head_sha": "9b86c95a057ed3197854001a66679c8e9a091355",
       "subdir": "",
-      "blood_version": "0.0.26",
-      "status": "fail",
+      "blood_version": "0.0.28",
+      "status": "pass",
       "command": "blood check",
-      "exit_code": 1,
-      "summary": "blood check reported diagnostics (exit 1)",
-      "error_head": "[check] rejected undeclared_dep: `pg.Config` belongs to package `pg`, which package `artery.examples.hub`'s `package.blood` does not list in `deps`: declare a `Dep` for `pg` with its `source` (artery.examples.hub.server) (in examples/hub/main.blood:177:1)\n[check] rejected undeclared_dep: `pg.Config` belongs to package `pg`, which package `artery.examples.state`'s `package.blood` does not list in `deps`: declare a `Dep` for `pg` with its `source` (artery.examples.state.server) (in examples/state/main.blood:41:1)\n[check] rejected undeclared_dep: `artery.diagnostics.Events` belongs to package `artery.diagnostics`, which package `artery.links`'s `package.blood` does not list in `deps` or `test_deps`: add `Dep { name: \"artery.diagnostics\" }` (artery.links.answered) (in packages/artery-links/links_tests.blood:21\n[check] rejected undeclared_dep: `artery.diagnostics.Events.Silent` belongs to package `artery.diagnostics`, which package `artery.links`'s `package.blood` does not list in `deps` or `test_deps`: add `Dep { name: \"artery.diagnostics\" }` (artery.links.an action asks for the link in one line, and tell\n   --> packages/artery-links/links_tests.blood:224:35\n    |\n224 |     provide { std.sys.Clock.Test, artery.diagnostics.Events.Silent } {\n[check] rejected undeclared_dep: `tls.ServerName.parse` belongs to package `tls`, which package `artery.mail.smtp`'s `package.blood` does not list in `deps`: declare a `Dep` for `tls` with its `source` (artery.mail.smtp.is_server_name) at packages/artery-mail-smtp/config.blood:109:17 (expr 3)\n   --> packages/artery-mail-smtp/config.blood:109:17\n    |\n109 |         let _ = tls.ServerName.parse(host)?\n[check] rejected undeclared_dep: `tls.io.Stream` belongs to package `tls.io`, which package `artery.mail.smtp`'s `package.blood` does not list in `deps`: declare a `Dep` for `tls.io` with its `source` (artery.mail.smtp.Transport) (in packages/artery-mail-smtp/link.blood:19:1)\n[check] rejected undeclared_dep: `tls.ClientConfig` belongs to p",
-      "checked_at": "2026-12-29T03:06:36.546Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52438027979"
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T19:00:34.862Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53021300431"
     },
     "den1zzdev/gdblood": {
       "schema_version": 1,
@@ -2330,16 +2330,16 @@
     "nazeeh111/blood-anything": {
       "schema_version": 1,
       "repo": "nazeeh111/blood-anything",
-      "head_sha": "0234a75a9fcd7a7a0b837d7ec5cc151b1dc1a836",
+      "head_sha": "f525850348eb824562d2cae335a332ecc938b522",
       "subdir": "tests/probe",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.28",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0) [subdir: tests/probe]",
       "error_head": "",
-      "checked_at": "2026-12-29T03:09:21.314Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52438027979"
+      "checked_at": "2026-12-31T19:00:09.619Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53021300431"
     },
     "nearbycoder/bloodcraft": {
       "schema_version": 1,
@@ -2372,16 +2372,16 @@
     "nearbycoder/vampi": {
       "schema_version": 1,
       "repo": "nearbycoder/vampi",
-      "head_sha": "892d439c231a067d4d5845cd72b8daf1f7b959ec",
+      "head_sha": "e928008c168dc2040080ad2c66a96dda88ce5ceb",
       "subdir": "",
-      "blood_version": "0.0.26",
-      "status": "fail",
+      "blood_version": "0.0.28",
+      "status": "pass",
       "command": "blood check",
-      "exit_code": 1,
-      "summary": "blood check reported diagnostics (exit 1)",
-      "error_head": "[load] rejected unbound_name: ui.FieldSelection is not bound; renamed to ui.doc.Selection in 0.0.26 (run `blood rewrite --to 0.0.26`); add Dep { name: \"ui.doc\", source: .Blood } to package.blood if named directly, and update receiver dot-calls s.empty() to s.is_empty() (packages/client/client_tests.\n   --> packages/client/client_tests.blood:178:100\n    |\n178 |     let undone = r.w.edit_field_with(mut r.m, field, ui.FieldChange { operation: .Undo, selection: ui.FieldSelection { anchor: 3, caret: 3 } }, draw, on)\n[load] rejected unbound_name: ui.FieldSelection is not bound; renamed to ui.doc.Selection in 0.0.26 (run `blood rewrite --to 0.0.26`); add Dep { name: \"ui.doc\", source: .Blood } to package.blood if named directly, and update receiver dot-calls s.empty() to s.is_empty() (packages/client/field.blood)\n   --> packages/client/field.blood:401:21\n    |\n401 |         let where = ui.FieldSelection { anchor: wish.from, caret: wish.to }",
-      "checked_at": "2026-12-29T03:09:06.636Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52438027979"
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T19:00:22.579Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53021300431"
     },
     "neotales/blood": {
       "schema_version": 1,
@@ -3128,30 +3128,30 @@
     "raythurman2386/blood-wikilink": {
       "schema_version": 1,
       "repo": "raythurman2386/blood-wikilink",
-      "head_sha": "92504e06da6a3aa7bcfb4bcf1ed1bc25eca8f201",
+      "head_sha": "fb5021e42c8129209261b13bf32e74e5300657d5",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.28",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T03:09:11.439Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52438027979"
+      "checked_at": "2026-12-31T18:59:50.665Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53021300431"
     },
     "raythurman2386/muninn-vault-lint": {
       "schema_version": 1,
       "repo": "raythurman2386/muninn-vault-lint",
-      "head_sha": "8a28cdbfbf87060be3b808f44b8430f238f77f3c",
+      "head_sha": "2862683a4cc4ae20a8bb318df59b1b41db7eb9dc",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.28",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T03:09:04.001Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52438027979"
+      "checked_at": "2026-12-31T18:59:48.717Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53021300431"
     },
     "rchasman/blood-fall": {
       "schema_version": 1,

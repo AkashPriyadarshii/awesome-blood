@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**87 of 154 checked on Blood `0.0.28`** · ✅ 55 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 199 older verdicts awaiting re-check
+**92 of 154 checked on Blood `0.0.28`** · ✅ 60 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 194 older verdicts awaiting re-check
 
 Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -164,7 +164,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [xcodebeast/flashwright-browser](https://github.com/xcodebeast/flashwright-browser) | ⚠️ infra-error | `0.0.28` | 2026-12-30 |
 
 <details>
-<summary>❌ 96 failing on Blood 0.0.28: compiler output</summary>
+<summary>❌ 94 failing on Blood 0.0.28: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -418,22 +418,6 @@ error: 2 definition(s) refused</pre>
 <b>DansiDanutz/Blood</b>
 
 <pre>error: /tmp/blood-probe-FovIc6/repo/workspace.blood: member `pkg/abi` is not a directory inside the checkout</pre>
-
-<b>DavideCarvalho/artery</b>
-
-<pre>[check] rejected undeclared_dep: `pg.Config` belongs to package `pg`, which package `artery.examples.hub`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `pg` with its `source` (artery.examples.hub.server) (in examples/hub/main.blood:177:1)
-[check] rejected undeclared_dep: `pg.Config` belongs to package `pg`, which package `artery.examples.state`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `pg` with its `source` (artery.examples.state.server) (in examples/state/main.blood:41:1)
-[check] rejected undeclared_dep: `artery.diagnostics.Events` belongs to package `artery.diagnostics`, which package `artery.links`&#39;s `package.blood` does not list in `deps` or `test_deps`: add `Dep { name: &quot;artery.diagnostics&quot; }` (artery.links.answered) (in packages/artery-links/links_tests.blood:21
-[check] rejected undeclared_dep: `artery.diagnostics.Events.Silent` belongs to package `artery.diagnostics`, which package `artery.links`&#39;s `package.blood` does not list in `deps` or `test_deps`: add `Dep { name: &quot;artery.diagnostics&quot; }` (artery.links.an action asks for the link in one line, and tell
-   --&gt; packages/artery-links/links_tests.blood:224:35
-    |
-224 |     provide { std.sys.Clock.Test, artery.diagnostics.Events.Silent } {
-[check] rejected undeclared_dep: `tls.ServerName.parse` belongs to package `tls`, which package `artery.mail.smtp`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `tls` with its `source` (artery.mail.smtp.is_server_name) at packages/artery-mail-smtp/config.blood:109:17 (expr 3)
-   --&gt; packages/artery-mail-smtp/config.blood:109:17
-    |
-109 |         let _ = tls.ServerName.parse(host)?
-[check] rejected undeclared_dep: `tls.io.Stream` belongs to package `tls.io`, which package `artery.mail.smtp`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `tls.io` with its `source` (artery.mail.smtp.Transport) (in packages/artery-mail-smtp/link.blood:19:1)
-[check] rejected undeclared_dep: `tls.ClientConfig` belongs to p</pre>
 
 <b>devteapot/bloody</b>
 
@@ -986,17 +970,6 @@ error: 1 definition(s) refused</pre>
     |
 199 |     if s.index.get_view(at) is .Some(i) { return .Some(i.to_owned()) }
   hint: `.to_owned()` converts a `view` (such as `view str`) to an owned value (slices `[T]` use `.to_vec()`); `str` and `s[a..b]` w</pre>
-
-<b>nearbycoder/vampi</b>
-
-<pre>[load] rejected unbound_name: ui.FieldSelection is not bound; renamed to ui.doc.Selection in 0.0.26 (run `blood rewrite --to 0.0.26`); add Dep { name: &quot;ui.doc&quot;, source: .Blood } to package.blood if named directly, and update receiver dot-calls s.empty() to s.is_empty() (packages/client/client_tests.
-   --&gt; packages/client/client_tests.blood:178:100
-    |
-178 |     let undone = r.w.edit_field_with(mut r.m, field, ui.FieldChange { operation: .Undo, selection: ui.FieldSelection { anchor: 3, caret: 3 } }, draw, on)
-[load] rejected unbound_name: ui.FieldSelection is not bound; renamed to ui.doc.Selection in 0.0.26 (run `blood rewrite --to 0.0.26`); add Dep { name: &quot;ui.doc&quot;, source: .Blood } to package.blood if named directly, and update receiver dot-calls s.empty() to s.is_empty() (packages/client/field.blood)
-   --&gt; packages/client/field.blood:401:21
-    |
-401 |         let where = ui.FieldSelection { anchor: wish.from, caret: wish.to }</pre>
 
 <b>neotales/blood</b>
 
@@ -1557,7 +1530,7 @@ _Programs people run._
 | [Shuttle](https://github.com/OneNoted/blood-shuttle) | A grammar toolkit that generates standalone Blood parsers and helps debug LR conflicts. | ✅ pass |
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | A text score sequencer and synthesizer that renders music to audio. | ⚠️ infra-error |
 | [Traylit](https://github.com/PranshuBasak/Traylit) | A Windows tray app with sixty small image, video, audio, text and file tools, rewritten from QUANT. | ❌ fail |
-| [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ❌ fail |
+| [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
 | [vein](https://github.com/trash-boy/vein) | Formally verified terminal runtime and PTY multiplexer for coding agents written in Blood, with an optional GPU desktop monitor. | ✅ pass |
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
@@ -1569,7 +1542,7 @@ _Code you add to a Blood project._
 | Project | Description | Status |
 |---|---|---|
 | [aorte](https://github.com/elcoosp/aorte) | CLI experience layer for Blood: man pages, shell completions, config provenance and a zero-allocation argv scanner. | ❌ fail |
-| [artery](https://github.com/DavideCarvalho/artery) | Batteries-included framework for the Blood programming language. | ❌ fail |
+| [artery](https://github.com/DavideCarvalho/artery) | Batteries-included framework for the Blood programming language. | ✅ pass |
 | [Bento for Blood](https://github.com/bentonow/bento-blood) | An experimental SDK for the Bento email API: send mail, manage subscribers and track events. | ✅ pass |
 | [bgpu](https://github.com/Joseluk/bgpu) | An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet. | ❌ fail |
 | [blood-contrib](https://github.com/yuseferi/blood-contrib) | Community packages for Blood in one repository that takes pull requests. | ✅ pass |
