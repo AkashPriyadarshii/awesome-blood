@@ -15,6 +15,20 @@
       "error_head": "",
       "checked_at": "2026-12-31T03:25:33.076Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52893577710"
+    },
+    {
+      "schema_version": 1,
+      "repo": "rchasman/blood-garden",
+      "head_sha": "c108fe5d007d06661bbf76e8bde59f852404500c",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T08:22:00.949Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52930541214"
     }
   ]
 }
