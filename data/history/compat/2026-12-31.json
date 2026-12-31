@@ -186,6 +186,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "kriai/drip",
+      "head_sha": "33242db3862f1255fababe1541148ec0a0a885db",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T14:09:58.301Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52979011370"
+    },
+    {
+      "schema_version": 1,
       "repo": "lestercrafton/blood-sizer",
       "head_sha": "9651a026035bbb9c7c3603d9c7dfdff7b88b43b7",
       "subdir": "",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:57:05.457Z",
+  "updated_at": "2026-12-31T14:09:58.301Z",
   "blood_version": "0.0.28",
   "results": {
     "0xcydral/blood-anything": {
@@ -1808,6 +1808,20 @@
       "error_head": "error: /tmp/blood-probe-nxR4YT/repo/workspace.blood: member `std` is not a directory inside the checkout",
       "checked_at": "2026-12-30T11:11:21.269Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52737329158"
+    },
+    "kriai/drip": {
+      "schema_version": 1,
+      "repo": "kriai/drip",
+      "head_sha": "33242db3862f1255fababe1541148ec0a0a885db",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2026-12-31T14:09:58.301Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52979011370"
     },
     "kyza/blood-i18n": {
       "schema_version": 1,
