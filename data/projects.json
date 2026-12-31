@@ -32,6 +32,20 @@
       "description": "A terminal pager for fast navigation of large text and BGZF-compressed files."
     },
     {
+      "repo": "rchasman/blood-fall",
+      "name": "Blood Fall",
+      "category": "Apps",
+      "homepage": "https://blood-fall.vercel.app",
+      "tags": [
+        "macos",
+        "voice",
+        "agent",
+        "metal",
+        "desktop"
+      ],
+      "description": "Voice-first macOS desktop agent written in pure Blood with local Metal voice inference, structured concurrency, and computer-use automation."
+    },
+    {
       "repo": "robzilla1738/blood-transfusion",
       "name": "Blood Transfusion",
       "category": "Apps",
