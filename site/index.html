@@ -98,7 +98,7 @@
             {
               "@type": "Question",
               "name": "Why is my project pending or missing?",
-              "acceptedAnswer": { "@type": "Answer", "text": "The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the blood-lang topic, or a package.blood manifest found by nightly discovery. Open a pull request to add yours." }
+              "acceptedAnswer": { "@type": "Answer", "text": "The matrix rotates every 15 minutes and checks up to 20 repositories per batch (up to 80 per hour). Valid add-only pull requests to data/projects.json auto-merge after Verify passes and trigger an immediate check within minutes. Projects also come from the blood-lang topic or package.blood manifests found by nightly discovery." }
             },
             {
               "@type": "Question",
@@ -245,7 +245,7 @@
 
           <div id="pending-wrap" class="pending-wrap"{{PENDING_HIDDEN}}>
             <h3 class="pending-title" id="pending-title">Queued for next check <span id="pending-count">{{PENDING_COUNT}}</span></h3>
-            <p class="pending-sub">Catalogued repos waiting for their turn in the daily 40-repo CI rotation.</p>
+            <p class="pending-sub">Catalogued repos waiting for their turn in the 15-minute CI rotation (20 repos per batch).</p>
             <ul class="chips" id="pending-list">
 {{PENDING_CHIPS}}
             </ul>
@@ -292,7 +292,7 @@
         </div>
         <div class="cta cta--badge">
           <h3>Put your verdict in your README</h3>
-          <p>Live SVG badge showing your latest <code>blood check</code> status — updates automatically after each daily run.</p>
+          <p>Live SVG badge showing your latest <code>blood check</code> status: updates automatically after every 15-minute rotation and instant re-check.</p>
           <div class="snippet">
             <code id="badge-snippet">[![Verified on Blood](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)</code>
             <button type="button" class="copy js-only" id="copy-badge" aria-label="Copy badge markdown">Copy Markdown</button>
@@ -323,7 +323,7 @@
         </article>
         <article class="faq-item">
           <h3>Why is my project pending or missing?</h3>
-          <p>The matrix rotates through the catalog and checks up to 40 repositories per run, so a project can wait a day or two. Projects come from the curated list, the <code>blood-lang</code> topic, or a <code>package.blood</code> manifest found by nightly discovery. Open a pull request to add yours.</p>
+          <p>The matrix rotates every 15 minutes and checks up to 20 repositories per batch (up to 80 per hour). Valid add-only pull requests to <code>data/projects.json</code> auto-merge after Verify passes and trigger an immediate check within minutes. Projects also come from the <code>blood-lang</code> topic or <code>package.blood</code> manifests found by nightly discovery.</p>
         </article>
         <article class="faq-item">
           <h3>My project failed. What now?</h3>

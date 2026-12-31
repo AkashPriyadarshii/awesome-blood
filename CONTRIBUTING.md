@@ -28,14 +28,14 @@ Thanks for helping keep Blood projects honest. This repository is a community pr
 
    Do **not** edit `README.md` in your PR; it is regenerated automatically after merge on `main` (which prevents merge conflicts across concurrent PRs).
 
-3. Open a PR with one project per PR. The next scheduled matrix run will report `pass`, `fail`, or `skip` for it.
+3. Open a PR with one project per PR. Valid add-only PRs modifying only `data/projects.json` auto-merge after `Verify` passes, post a thank-you comment with your badge snippet, and queue an immediate `blood check` probe (`~1-3 min`).
 
 If your repository has a `package.blood` manifest or the `blood-lang` topic, nightly discovery will find it too; a PR is only needed to pin a curated display name and description.
 
 ## What the checks mean
 
 - **pass**: `blood check` exited 0 with the official `linux-x86_64` Blood release named in the report.
-- **fail**: `blood check` reported compiler diagnostics. Fix the code, push, and the next run re-checks.
+- **fail**: `blood check` reported compiler diagnostics. Fix the code, push, and the 15-minute rotation re-checks (or open a `Re-check or dispute: owner/repo` issue for an immediate re-run).
 - **skip**: no `package.blood` manifest was found (workspaces at the repository root and shallowest package directories are supported).
 - **infra-error**: clone, network, toolchain, or timeout problem on the runner. It never replaces a previous real verdict.
 

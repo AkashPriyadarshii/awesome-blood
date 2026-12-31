@@ -46,9 +46,9 @@ Verified with the `linux-x86_64` Blood release `{{BLOOD_VERSION}}` (`{{BLOOD_TAG
 
 ## Add or fix a project
 
-- **Add**: open a PR that adds one entry to [`data/projects.json`](data/projects.json), or tag your repository with the [`blood-lang` topic](https://github.com/topics/blood-lang) and the nightly discovery run will find it.
-- **Fix**: if the check failed, read the diagnostics, push a fix, and the next run re-checks automatically.
-- **Dispute**: a verdict can be wrong, or caused by a pre-alpha compiler regression. Open an issue with the run URL, or ask to be excluded by adding your repository to [`data/ignored.json`](data/ignored.json) in a PR.
+- **Add**: open a PR that adds one entry to [`data/projects.json`](data/projects.json). Valid add-only PRs auto-merge after `Verify` passes and queue an immediate `blood check` probe (`~1-3 min`). Or tag your repository with the [`blood-lang` topic](https://github.com/topics/blood-lang) and nightly discovery will find it.
+- **Fix**: if the check failed, read the diagnostics, push a fix, and the 15-minute rotation re-checks automatically (or open a `Re-check or dispute: owner/repo` issue for an immediate re-run).
+- **Dispute**: a verdict can be wrong, or caused by a pre-alpha compiler regression. Open a `Re-check or dispute: owner/repo` issue with the run URL to trigger an instant re-check, or ask to be excluded by adding your repository to [`data/ignored.json`](data/ignored.json) in a PR.
 - **Passing?** Embed the badge for your repository:
 
 ```md
@@ -57,9 +57,9 @@ Verified with the `linux-x86_64` Blood release `{{BLOOD_VERSION}}` (`{{BLOOD_TAG
 
 ## How it works
 
-- [`compat-probe.yml`](.github/workflows/compat-probe.yml) plans a batch and runs `blood check` for each repository in an isolated job with no repository token and no secrets. Locked dependencies are fetched first, and only sanitized JSON leaves the job.
+- [`compat-probe.yml`](.github/workflows/compat-probe.yml) runs every 15 minutes (`20` repos per batch, up to `80`/hr), and fires immediately on merged project PRs and `Re-check or dispute:` issues. Each repository runs `blood check` in an isolated job with no repository token and no secrets. Locked dependencies are fetched first, and only sanitized JSON leaves the job.
 - The publish job validates each result against a schema, merges it into [`data/compat.json`](data/compat.json), appends a daily snapshot under `data/history/compat/`, regenerates this README from [`README.template.md`](README.template.md), and triggers the report deployment.
-- [`discover.mjs`](scripts/discover.mjs) finds new `package.blood` manifests and the `blood-lang` topic nightly, and tracks the latest official release.
+- [`discover.mjs`](scripts/discover.mjs) finds new `package.blood` manifests and the `blood-lang` topic nightly; [`release-watch.yml`](.github/workflows/release-watch.yml) checks for new official Blood releases hourly.
 - Local gates: `node scripts/verify.mjs`, `node --test tests/*.test.mjs`, `node scripts/aggregate.mjs --check`, `node scripts/build-site.mjs`.
 
 ## Related
