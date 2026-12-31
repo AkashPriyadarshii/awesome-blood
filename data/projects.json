@@ -157,6 +157,12 @@
       "description": "A local calendar planner that combines iCalendar schedules and finds meeting times across time zones."
     },
     {
+      "repo": "kriai/drip",
+      "name": "Drip",
+      "category": "Apps",
+      "description": "Push-to-talk dictation for macOS that types what you say at the cursor, with speech recognition on the Mac itself."
+    },
+    {
       "repo": "nicolasLuduena/envbro",
       "name": "envbro",
       "category": "Apps",
