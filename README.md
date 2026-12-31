@@ -19,9 +19,9 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**75 of 148 checked on Blood `0.0.28`** · ✅ 45 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 203 older verdicts awaiting re-check
+**76 of 148 checked on Blood `0.0.28`** · ✅ 46 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 202 older verdicts awaiting re-check
 
-Last checked 2026-12-30. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
+Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
 
 ## Also checked
@@ -164,7 +164,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [xcodebeast/flashwright-browser](https://github.com/xcodebeast/flashwright-browser) | ⚠️ infra-error | `0.0.28` | 2026-12-30 |
 
 <details>
-<summary>❌ 97 failing on Blood 0.0.28: compiler output</summary>
+<summary>❌ 96 failing on Blood 0.0.28: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -491,21 +491,6 @@ error: 2 definition(s) refused</pre>
    --&gt; closing_witness.blood:143:1
     |
 143 | copy struct Visitor { playing: bool, listening: bool, near: bool, focus: bool, kept: bool, still: bool }</pre>
-
-<b>dzmitrys-dev/linq-blood-lang</b>
-
-<pre>[check] rejected undeclared_dep: `sql.Table` belongs to package `sql`, which package `examples`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (linq.BenchSqlUser) (in examples/src/bench.blood:388:1)
-[check] rejected undeclared_dep: `sql.Table` belongs to package `sql`, which package `examples`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (linq.Table_for_BenchSqlUser) (in examples/src/bench.blood:388:1)
-  hint: run `blood show --expanded linq.BenchSqlUser` to inspect the expanded definition
-[check] rejected undeclared_dep: `sql.Val` belongs to package `sql`, which package `examples`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (linq.bench_sql_build_linq) (in examples/src/bench.blood:396:1)
-[check] rejected undeclared_dep: `sql.begin` belongs to package `sql`, which package `examples`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (linq.bench_sql_build_pkg) at examples/src/bench.blood:420:17 (expr 15)
-   --&gt; examples/src/bench.blood:420:17
-    |
-420 |         let q = sql&quot;SELECT \&quot;id\&quot;, \&quot;email\&quot; FROM \&quot;bench_users\&quot; WHERE \&quot;age\&quot; = $age AND \&quot;id\&quot; &gt;= $min_id ORDER BY \&quot;id\&quot; DESC LIMIT $lim&quot;
-[check] rejected undeclared_dep: `sql.Table` belongs to package `sql`, which package `examples`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (examples.sql.ExUser) (in examples/src/sql.blood:3:1)
-[check] rejected undeclared_dep: `sql.Table` belongs to package `sql`, which package `examples`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `sql` with its `source` (examples.sql.Table_for_ExUser) (in examples/src/sql.blood:3:1)
-  hint: run `blood show --expanded examples.sql.ExUser` to inspect the expanded definition
-[check] rejected undeclared_dep: `sql.Error` belongs to package `sql`, which package `examples`&#39;s `package.blood` does not list in `deps`: declare a `Dep`</pre>
 
 <b>elcoosp/aorte</b>
 
@@ -1620,7 +1605,7 @@ _Code you add to a Blood project._
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
 | [Kardio](https://github.com/dzmitrys-dev/kardio) | Pre-alpha web framework for Blood with an HTTP server, app scaffolding, code generators and contract checks that suggest patches. | ✅ pass |
 | [libphonenumber.blood](https://github.com/distortriver/libphonenumber.blood) | A port of Google's libphonenumber that parses, validates and formats phone numbers of every country. | ✅ pass |
-| [linq](https://github.com/dzmitrys-dev/linq-blood-lang) | Pre-alpha query library for Blood with C# LINQ-style operators over lists and streams, and a typed SQL builder for SQLite and PostgreSQL. | ❌ fail |
+| [linq](https://github.com/dzmitrys-dev/linq-blood-lang) | Pre-alpha query library for Blood with C# LINQ-style operators over lists and streams, and a typed SQL builder for SQLite and PostgreSQL. | ✅ pass |
 | [marrow](https://github.com/Charled1/marrow) | Early-stage open-source 3D game engine written in Blood for Android and Windows. | ✅ pass |
 | [PostShiba for Blood](https://github.com/postshiba/postshiba-blood) | An experimental client for the PostShiba email API, with stubs for testing sends offline. | ✅ pass |
 | [Strata](https://github.com/OneNoted/blood-strata) | A power-cut tolerant NOR flash journal for sensor readings, with a small file store. | ⚠️ infra-error |
