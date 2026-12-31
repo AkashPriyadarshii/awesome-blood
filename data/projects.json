@@ -46,6 +46,12 @@
       "description": "Voice-first macOS desktop agent written in pure Blood with local Metal voice inference, structured concurrency, and computer-use automation."
     },
     {
+      "repo": "ogentoai/bloodseo",
+      "name": "Blood SEO",
+      "category": "Apps",
+      "description": "Keyword research, rank tracking, backlinks and site audits in the browser and over MCP, with paid data from treg.to."
+    },
+    {
       "repo": "robzilla1738/blood-transfusion",
       "name": "Blood Transfusion",
       "category": "Apps",
