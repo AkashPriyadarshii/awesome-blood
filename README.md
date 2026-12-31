@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**79 of 151 checked on Blood `0.0.28`** · ✅ 49 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 5 infra-error · 202 older verdicts awaiting re-check
+**80 of 152 checked on Blood `0.0.28`** · ✅ 49 pass · ❌ 21 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 202 older verdicts awaiting re-check
 
 Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1485,7 +1485,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-65) (65) · [Libraries](#libraries-54) (54) · [Tooling](#tooling-25) (25) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-65) (65) · [Libraries](#libraries-54) (54) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1622,7 +1622,7 @@ _Code you add to a Blood project._
 | [whatsvein](https://github.com/jlucaso1/whatsvein) | Pre-alpha WhatsApp protocol port to Blood using std and official Blood packages. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |
 
-### Tooling (25)
+### Tooling (26)
 
 _Compilers, editors, harnesses, and infrastructure._
 
@@ -1647,6 +1647,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [blood-watchexec](https://github.com/yuseferi/blood-watchexec) | Runs a command again whenever files change, and restarts servers. | ✅ pass |
 | [BloodC](https://github.com/0xZKnw/bloodc) | An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French. | ❌ fail |
 | [bloodpack](https://github.com/ananjaemin/bloodpack) | Standalone React Native bundler written in pure Blood. | ✅ pass |
+| [bloopsub](https://github.com/fathiraz/bloopsub) | A lightweight in-memory Google Cloud Pub/Sub emulator written in Blood supporting gRPC and REST for local development and tests. | ⚠️ infra-error |
 | [ERipGrep](https://github.com/RoiSoleil/eripgrep) | Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep. | ⏭️ skip |
 | [paint2blood](https://github.com/haalp/paint2blood) | Tooling to port Python, Go, TypeScript, and Rust programs to Blood with verification and benchmarking. | ✅ pass |
 | [Sanguine](https://github.com/slb350/sanguine) | A fast, extensible coding agent harness written natively in Blood. | ✅ pass |

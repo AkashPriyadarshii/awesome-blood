@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T08:45:35.519Z",
+  "updated_at": "2026-12-31T10:21:59.446Z",
   "blood_version": "0.0.28",
   "results": {
     "0xcydral/blood-anything": {
@@ -1276,6 +1276,20 @@
       "error_head": "",
       "checked_at": "2026-12-25T16:37:41.943Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51815502884"
+    },
+    "fathiraz/bloopsub": {
+      "schema_version": 1,
+      "repo": "fathiraz/bloopsub",
+      "head_sha": "93fe8481f89005d49ac77d16282d1d015414e380",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "infra-error",
+      "command": "blood check",
+      "exit_code": null,
+      "summary": "blood pkg fetch failed (exit 1)",
+      "error_head": "pkg: ./workspace.blood: 5:9: Grant needs a field 'source'",
+      "checked_at": "2026-12-31T10:21:59.446Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52947128431"
     },
     "fbehrens/mandelblood": {
       "schema_version": 1,
