@@ -811,6 +811,12 @@
                          "description":  "Typed errors and diagnostics for Blood: derive once, render terminal, JSON, logs and CI."
                      },
                      {
+                         "repo":  "yuriharrison/Tokiobleeds",
+                         "name":  "Tokiobleeds",
+                         "category":  "Libraries",
+                         "description":  "A nonblocking TCP event loop with per-connection deadlines and bounded parallel jobs."
+                     },
+                     {
                          "repo":  "elcoosp/trabecule",
                          "name":  "trabecule",
                          "category":  "Libraries",
