@@ -761,6 +761,14 @@
       "description": "An experimental client for the PostShiba email API, with stubs for testing sends offline."
     },
     {
+      "repo": "rishabhx29/serumui",
+      "name": "SerumUI",
+      "category": "Libraries",
+      "description": "Copy-paste UI component library for Blood with 151 components on pkg/ui and ui.kit, six palettes and a live showcase.",
+      "homepage": "https://serumbits.pages.dev",
+      "tags": ["ui", "components", "design-system", "shaders", "registry"]
+    },
+    {
       "repo": "OneNoted/blood-strata",
       "name": "Strata",
       "category": "Libraries",
