@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**8 of 159 checked on Blood `0.0.29`** · ✅ 7 pass · ❌ 1 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 283 older verdicts awaiting re-check
+**14 of 159 checked on Blood `0.0.29`** · ✅ 10 pass · ❌ 3 fail · ⏭️ 1 skip · ⚠️ 0 infra-error · 277 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -164,7 +164,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [xcodebeast/flashwright-browser](https://github.com/xcodebeast/flashwright-browser) | ⚠️ infra-error | `0.0.28` | 2026-12-30 |
 
 <details>
-<summary>❌ 95 failing on Blood 0.0.29: compiler output</summary>
+<summary>❌ 96 failing on Blood 0.0.29: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -883,24 +883,24 @@ error: 1 definition(s) refused</pre>
 
 <b>Nainish-Rai/galaxy-link</b> (`GalaxyLink/blood`)
 
-<pre>[check] rejected service_wiring: `objc.add_method_to` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_method_to) at .blood/pkgs/d3
-   --&gt; .blood/pkgs/d3a9de9d12ba8acea44d4a540dca0efdce288ccf6c318d0659f9dc7b4884f974/class_builder.blood:197:5
+<pre>[check] rejected service_wiring: `objc.add_method_to` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_method_to) at .blood/pkgs/ba
+   --&gt; .blood/pkgs/ba7b599f58e58af6bf56a669476e8a160f5ea7ab7685b828e93a68da51b691fc/class_builder.blood:197:5
     |
 197 |     provide { std.mem.Arena } {
 198 |         match arena_cstr(types) {
     ...
 221 |         }
 222 |     }
-[check] rejected service_wiring: `objc.add_method` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_method) at .blood/pkgs/d3a9de9d
-   --&gt; .blood/pkgs/d3a9de9d12ba8acea44d4a540dca0efdce288ccf6c318d0659f9dc7b4884f974/class_builder.blood:227:5
+[check] rejected service_wiring: `objc.add_method` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_method) at .blood/pkgs/ba7b599f
+   --&gt; .blood/pkgs/ba7b599f58e58af6bf56a669476e8a160f5ea7ab7685b828e93a68da51b691fc/class_builder.blood:227:5
     |
 227 |     add_method_to(ObjcClass { raw: b.cls }, sel, imp, types, false)
 [check] rejected service_wiring: `objc.add_class_method` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_class_method) at .blood/p
-   --&gt; .blood/pkgs/d3a9de9d12ba8acea44d4a540dca0efdce288ccf6c318d0659f9dc7b4884f974/class_builder.blood:232:5
+   --&gt; .blood/pkgs/ba7b599f58e58af6bf56a669476e8a160f5ea7ab7685b828e93a68da51b691fc/class_builder.blood:232:5
     |
 232 |     add_method_to(ObjcClass { raw: b.cls }, sel, imp, types, true)
-[check] rejected service_wiring: `objc.ivar_ptr` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.ivar_ptr) at .blood/pkgs/d3a9de9d12ba
-   --&gt; .blood/pkgs/d3a9de9d12ba8acea44d4a540dca0efdce288ccf6c318d0659f9dc7b4884f974/class_builder.blood:303:5
+[check] rejected service_wiring: `objc.ivar_ptr` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.ivar_ptr) at .blood/pkgs/ba7b599f58e5
+   --&gt; .blood/pkgs/ba7b599f58e58af6bf56a669476e8a160f5ea7ab7685b828e93a68da51b691fc/class_builder.blood:303:5
     |
 303 |     std.ffi.MutPtr.from_raw&lt;u8&gt;(ivar_addr&lt;T&gt;(obj, iv))</pre>
 
@@ -1397,6 +1397,25 @@ error: 1 definition(s) refused</pre>
 
 <pre>error: package.lock: external dependency &#39;msgpack&#39; in package &#39;adapters&#39; (adapters/package.blood) needs blood pkg lock</pre>
 
+<b>v2nt/bleedability</b>
+
+<pre>[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (bleedability.cmd.stdin_is) at src/cmd.blood:682:14 (expr 1)
+   --&gt; src/cmd.blood:682:14
+    |
+682 |     let fd = std.os.from_raw(0)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (bleedability.cmd.release) at src/cmd.blood:1437:33 (expr 26)
+    --&gt; src/cmd.blood:1437:33
+     |
+1437 |             close_after_failure(std.os.from_raw(step.raw), step.path)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (bleedability.cmd.hold) at src/cmd.blood:1502:29 (expr 142)
+    --&gt; src/cmd.blood:1502:29
+     |
+1502 |         close_after_failure(std.os.from_raw(raw), path)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+error: 3 definition(s) refused</pre>
+
 <b>voidfab/bloodstream</b>
 
 <pre>[check] rejected undeclared_dep: `bm_gaussian_splat.SplatScene` belongs to package `bm_gaussian_splat`, which package `bs_agent_tv_cli`&#39;s `package.blood` does not list in `deps`: declare a `Dep` for `bm_gaussian_splat` with its `source` (bs_agent_tv_cli.add_stage12_gaussian) (in examples/bs_agent_tv
@@ -1479,7 +1498,7 @@ _Programs people run._
 | [Apogee](https://github.com/OneNoted/blood-apogee) | A 3D mountain flight game about flying a mail courier, exported as a single offline HTML file. | ✅ pass |
 | [Atoll](https://github.com/OneNoted/blood-atoll) | Builds, inspects and checks FAT disk images in regular files. | ⚠️ infra-error |
 | [beichenmc](https://github.com/beichenmc/beichenmc) | Minecraft Java Edition server rewritten in Blood with 27 native plugins. | ✅ pass |
-| [bleedability](https://github.com/v2nt/bleedability) | Extracts the main article from an HTML page as Markdown, text, HTML or JSON, ported from Mozilla Readability. | ✅ pass |
+| [bleedability](https://github.com/v2nt/bleedability) | Extracts the main article from an HTML page as Markdown, text, HTML or JSON, ported from Mozilla Readability. | ❌ fail |
 | [bless](https://github.com/hyein-cbio/bless) | A terminal pager for fast navigation of large text and BGZF-compressed files. | ✅ pass |
 | [Blood Fall](https://github.com/rchasman/blood-fall) | Voice-first macOS desktop agent written in pure Blood with local Metal voice inference, structured concurrency, and computer-use automation. | ✅ pass |
 | [Blood SEO](https://github.com/ogentoai/bloodseo) | Keyword research, rank tracking, backlinks and site audits in the browser and over MCP, with paid data from treg.to. | ✅ pass |

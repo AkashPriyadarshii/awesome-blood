@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:53:35.544Z",
+  "updated_at": "2027-01-01T07:25:55.270Z",
   "blood_version": "0.0.29",
   "results": {
     "0xcydral/blood-anything": {
@@ -64,14 +64,14 @@
       "repo": "1uv0cean/blood-hangul",
       "head_sha": "bccf7bfe08ef94f6460b51ddda4f678cbc5bcbe1",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:16:43.673Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T07:25:55.270Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53106555463"
     },
     "2ntlaks/vitals": {
       "schema_version": 1,
@@ -692,16 +692,16 @@
     "caspiano/blood-cloc": {
       "schema_version": 1,
       "repo": "caspiano/blood-cloc",
-      "head_sha": "b65da5cb50234f5cc5551c38f85827b1f4e602e3",
+      "head_sha": "65e7b21d91aaeb528f4dddbe44bbb6c2f517a2d0",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:16:50.818Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T07:25:42.650Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53106555463"
     },
     "charled1/marrow": {
       "schema_version": 1,
@@ -2290,14 +2290,14 @@
       "repo": "Nainish-Rai/galaxy-link",
       "head_sha": "894cc41c3cd746ec1ba8a26623ccec7f38c720fb",
       "subdir": "GalaxyLink/blood",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
       "summary": "blood check reported diagnostics (exit 1) [subdir: GalaxyLink/blood]",
-      "error_head": "[check] rejected service_wiring: `objc.add_method_to` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_method_to) at .blood/pkgs/d3\n   --> .blood/pkgs/d3a9de9d12ba8acea44d4a540dca0efdce288ccf6c318d0659f9dc7b4884f974/class_builder.blood:197:5\n    |\n197 |     provide { std.mem.Arena } {\n198 |         match arena_cstr(types) {\n    ...\n221 |         }\n222 |     }\n[check] rejected service_wiring: `objc.add_method` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_method) at .blood/pkgs/d3a9de9d\n   --> .blood/pkgs/d3a9de9d12ba8acea44d4a540dca0efdce288ccf6c318d0659f9dc7b4884f974/class_builder.blood:227:5\n    |\n227 |     add_method_to(ObjcClass { raw: b.cls }, sel, imp, types, false)\n[check] rejected service_wiring: `objc.add_class_method` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_class_method) at .blood/p\n   --> .blood/pkgs/d3a9de9d12ba8acea44d4a540dca0efdce288ccf6c318d0659f9dc7b4884f974/class_builder.blood:232:5\n    |\n232 |     add_method_to(ObjcClass { raw: b.cls }, sel, imp, types, true)\n[check] rejected service_wiring: `objc.ivar_ptr` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.ivar_ptr) at .blood/pkgs/d3a9de9d12ba\n   --> .blood/pkgs/d3a9de9d12ba8acea44d4a540dca0efdce288ccf6c318d0659f9dc7b4884f974/class_builder.blood:303:5\n    |\n303 |     std.ffi.MutPtr.from_raw<u8>(ivar_addr<T>(obj, iv))",
-      "checked_at": "2026-12-29T17:16:35.448Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "error_head": "[check] rejected service_wiring: `objc.add_method_to` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_method_to) at .blood/pkgs/ba\n   --> .blood/pkgs/ba7b599f58e58af6bf56a669476e8a160f5ea7ab7685b828e93a68da51b691fc/class_builder.blood:197:5\n    |\n197 |     provide { std.mem.Arena } {\n198 |         match arena_cstr(types) {\n    ...\n221 |         }\n222 |     }\n[check] rejected service_wiring: `objc.add_method` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_method) at .blood/pkgs/ba7b599f\n   --> .blood/pkgs/ba7b599f58e58af6bf56a669476e8a160f5ea7ab7685b828e93a68da51b691fc/class_builder.blood:227:5\n    |\n227 |     add_method_to(ObjcClass { raw: b.cls }, sel, imp, types, false)\n[check] rejected service_wiring: `objc.add_class_method` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.add_class_method) at .blood/p\n   --> .blood/pkgs/ba7b599f58e58af6bf56a669476e8a160f5ea7ab7685b828e93a68da51b691fc/class_builder.blood:232:5\n    |\n232 |     add_method_to(ObjcClass { raw: b.cls }, sel, imp, types, true)\n[check] rejected service_wiring: `objc.ivar_ptr` needs `std.Unsafe` (`.Unsafe`), which an external dependency may never hold: only std, the compiler and a local package declaring `ffi: .Some { .. }` read raw memory through `Ptr`, `MutPtr` or `CFn.from_raw` (objc.ivar_ptr) at .blood/pkgs/ba7b599f58e5\n   --> .blood/pkgs/ba7b599f58e58af6bf56a669476e8a160f5ea7ab7685b828e93a68da51b691fc/class_builder.blood:303:5\n    |\n303 |     std.ffi.MutPtr.from_raw<u8>(ivar_addr<T>(obj, iv))",
+      "checked_at": "2027-01-01T07:25:27.016Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53106555463"
     },
     "natalie-o-perret/blood-libs": {
       "schema_version": 1,
@@ -3284,14 +3284,14 @@
       "repo": "RoiSoleil/eripgrep",
       "head_sha": "dea70d973a2a764c07ae0c5fb216984ebb30ee7c",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "skip",
       "command": "blood check",
       "exit_code": null,
       "summary": "no package.blood manifest found",
       "error_head": "",
-      "checked_at": "2026-12-29T17:16:55.001Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T07:25:51.969Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53106555463"
     },
     "ryuzcorp/blade": {
       "schema_version": 1,
@@ -3786,16 +3786,16 @@
     "v2nt/bleedability": {
       "schema_version": 1,
       "repo": "v2nt/bleedability",
-      "head_sha": "48759ad820f26c3148fb2b30637768bb226bf5ed",
+      "head_sha": "a5c9d336d90fd1aaa50c9f14b633e4b40f5bca23",
       "subdir": "",
-      "blood_version": "0.0.26",
-      "status": "pass",
+      "blood_version": "0.0.29",
+      "status": "fail",
       "command": "blood check",
-      "exit_code": 0,
-      "summary": "blood check passed (exit 0)",
-      "error_head": "",
-      "checked_at": "2026-12-29T17:16:26.669Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (bleedability.cmd.stdin_is) at src/cmd.blood:682:14 (expr 1)\n   --> src/cmd.blood:682:14\n    |\n682 |     let fd = std.os.from_raw(0)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (bleedability.cmd.release) at src/cmd.blood:1437:33 (expr 26)\n    --> src/cmd.blood:1437:33\n     |\n1437 |             close_after_failure(std.os.from_raw(step.raw), step.path)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (bleedability.cmd.hold) at src/cmd.blood:1502:29 (expr 142)\n    --> src/cmd.blood:1502:29\n     |\n1502 |         close_after_failure(std.os.from_raw(raw), path)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\nerror: 3 definition(s) refused",
+      "checked_at": "2027-01-01T07:25:28.495Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53106555463"
     },
     "vedantanand17/nounn": {
       "schema_version": 1,
@@ -4052,16 +4052,16 @@
     "zul-qarnain/blood-instructor": {
       "schema_version": 1,
       "repo": "Zul-Qarnain/blood-instructor",
-      "head_sha": "ee9a0d64fa6e2bab3bac9e8ac971e2d05e5f552f",
+      "head_sha": "d1dd3880c1d46debf333ac4d2f5f7c08cd32df98",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:16:37.228Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T07:25:47.568Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53106555463"
     },
     "zupat/related_post_gen": {
       "schema_version": 1,
