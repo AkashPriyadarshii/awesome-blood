@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**14 of 159 checked on Blood `0.0.29`** · ✅ 10 pass · ❌ 3 fail · ⏭️ 1 skip · ⚠️ 0 infra-error · 277 older verdicts awaiting re-check
+**4 of 159 checked on Blood `0.0.30`** · ✅ 3 pass · ❌ 1 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 287 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -164,7 +164,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [xcodebeast/flashwright-browser](https://github.com/xcodebeast/flashwright-browser) | ⚠️ infra-error | `0.0.28` | 2026-12-30 |
 
 <details>
-<summary>❌ 96 failing on Blood 0.0.29: compiler output</summary>
+<summary>❌ 96 failing on Blood 0.0.30: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -426,9 +426,9 @@ error: 2 definition(s) refused</pre>
     |
 357 |         audio.write_wav(clean_path, clean_buf)?</pre>
 
-<b>DiegoCraft26/blood-bindgen</b> (`examples/cairo`)
+<b>DiegoCraft26/blood-bindgen</b> (`examples/expat`)
 
-<pre>error: package.blood: dependency &#39;cairo&#39; at &#39;../cairo&#39; does not resolve to a workspace member; declare both packages in a workspace at their common ancestor</pre>
+<pre>error: package.blood: dependency &#39;expat&#39; at &#39;../expat&#39; does not resolve to a workspace member; declare both packages in a workspace at their common ancestor</pre>
 
 <b>dinhtungdu/blood-roam</b>
 
