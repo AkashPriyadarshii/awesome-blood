@@ -27,8 +27,8 @@
       "exit_code": null,
       "summary": "blood pkg update failed (exit 3)",
       "error_head": "pkg: authority approval required (no files modified)\n  direct dependency 'bsqlite' in teams/browser/package.blood requires caps: [.Random]\n    manifest: Dep { name: \"bsqlite\", source: .Blood, caps: [.Clock, .Fs, .Random, .Stdio] }\n    flags:    --caps Clock,Fs,Random,Stdio",
-      "checked_at": "2027-01-01T09:44:30.915Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:17.957Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -83,8 +83,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./package.blood: 8:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:03.405Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:01.786Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -96,9 +96,9 @@
       "command": "blood check",
       "exit_code": null,
       "summary": "repository inaccessible (private, deleted, or renamed)",
-      "error_head": "Cloning into '/tmp/blood-probe-LNYLlM/repo'...\nfatal: could not read Username for 'https://github.com': terminal prompts disabled",
-      "checked_at": "2027-01-01T09:43:55.517Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "error_head": "Cloning into '/tmp/blood-probe-nOCkIl/repo'...\nfatal: could not read Username for 'https://github.com': terminal prompts disabled",
+      "checked_at": "2027-01-01T16:01:46.846Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -125,8 +125,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: package.lock: dependency pins, capabilities or FFI rejected; run blood pkg fetch",
-      "checked_at": "2027-01-01T09:44:16.825Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:01:55.464Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -153,8 +153,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./workspace.blood: 5:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:43:50.155Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:01:43.023Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -279,8 +279,22 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./package.blood: 12:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:43:50.751Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:01.969Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
+    },
+    {
+      "schema_version": 1,
+      "repo": "mweinbach/agent-coworker",
+      "head_sha": "8d9e6f0b02b1f052e1b08f2b9ad577825c7c5c9a",
+      "subdir": "blood/harness",
+      "blood_version": "0.0.30",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1) [subdir: blood/harness]",
+      "error_head": "error: /tmp/blood-probe-KfL1T8/repo/blood/workspace.blood: member `vendor/psychoscript/blood/psychoscript` is not a directory inside the checkout",
+      "checked_at": "2027-01-01T16:03:03.906Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -299,7 +313,7 @@
     {
       "schema_version": 1,
       "repo": "notationlabs/durable",
-      "head_sha": "2cc59dc53f6d6b1bd40fcd7799f2be9a7d67c1a1",
+      "head_sha": "937cc4233e9e75c671409259d4f7594c86683648",
       "subdir": "",
       "blood_version": "0.0.30",
       "status": "infra-error",
@@ -307,8 +321,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./workspace.blood: 5:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:19.177Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:06.868Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -321,8 +335,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./workspace.blood: 6:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:43:59.557Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:01:54.860Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -349,8 +363,22 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./package.blood: 9:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:28.191Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:15.342Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
+    },
+    {
+      "schema_version": 1,
+      "repo": "QAInsights/blood-jmeter-poc",
+      "head_sha": "760ef0fb7f55ad0a6a0e3e0987a5fdd18b848649",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "infra-error",
+      "command": "blood check",
+      "exit_code": null,
+      "summary": "blood pkg fetch failed (exit 1)",
+      "error_head": "pkg: ./package.blood: 15:9: Grant needs a field 'source'",
+      "checked_at": "2027-01-01T16:02:17.711Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -363,8 +391,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./workspace.blood: 1:72: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:17.239Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:08.414Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -377,8 +405,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./workspace.blood: 5:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:10.115Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:00.845Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -391,8 +419,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./workspace.blood: 4:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:07.610Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:01:58.087Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -419,8 +447,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./workspace.blood: 4:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:44.018Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:15.115Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -452,6 +480,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "Siemko/uap-blood",
+      "head_sha": "866e20aa95f30e1aa1a9c2dbf4c899bbab512d66",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[load] rejected unbound_name: yaml.parse is not bound; renamed to yaml.Doc.parse in 0.0.29 (run `blood rewrite --to 0.0.29`) (uaparser/definitions.blood) at uaparser/definitions.blood:64:21\n  --> uaparser/definitions.blood:64:21\n   |\n64 |     let doc = try { yaml.parse(text)? } catch {\n[load] rejected unbound_name: yaml.parse is not bound; renamed to yaml.Doc.parse in 0.0.29 (run `blood rewrite --to 0.0.29`) (uaparser/parsing_tests.blood) at uaparser/parsing_tests.blood:11:5\n  --> uaparser/parsing_tests.blood:11:5\n   |\n11 |     yaml.parse(std.sys.Fs.read_text(path)?)?",
+      "checked_at": "2027-01-01T16:02:24.253Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
+    },
+    {
+      "schema_version": 1,
       "repo": "simciudev/blood-mail",
       "head_sha": "52da752e1b97c0a2bb5c1418c8a6371777d36d67",
       "subdir": "",
@@ -461,8 +503,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./workspace.blood: 4:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:39.512Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:02:24.982Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -474,9 +516,9 @@
       "command": "blood check",
       "exit_code": null,
       "summary": "repository inaccessible (private, deleted, or renamed)",
-      "error_head": "Cloning into '/tmp/blood-probe-jwwesp/repo'...\nfatal: could not read Username for 'https://github.com': terminal prompts disabled",
-      "checked_at": "2027-01-01T09:44:13.473Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "error_head": "Cloning into '/tmp/blood-probe-1ifIbE/repo'...\nfatal: could not read Username for 'https://github.com': terminal prompts disabled",
+      "checked_at": "2027-01-01T16:01:42.346Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -491,6 +533,20 @@
       "error_head": "",
       "checked_at": "2027-01-01T09:44:45.529Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+    },
+    {
+      "schema_version": 1,
+      "repo": "terror/ichor",
+      "head_sha": "7e2d45b4808f40cb87e7e7a9bd92db3be0d152bb",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "fail",
+      "command": "blood check",
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.port_of) at runtime/src/loop.blood:65:12 (expr 10)\n  --> runtime/src/loop.blood:65:12\n   |\n65 |   let fd = std.os.from_raw(runtime.listener)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.close_fd) at runtime/src/loop.blood:161:12 (expr 1)\n   --> runtime/src/loop.blood:161:12\n    |\n161 |   let fd = std.os.from_raw(fd)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.accept_all) at runtime/src/loop.blood:188:20 (expr 11)\n   --> runtime/src/loop.blood:188:20\n    |\n188 |     let listener = std.os.from_raw(runtime.listener)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.receive) at runtime/src/loop.blood:223:12 (expr 1)\n   --> runtime/src/loop.blood:223:12\n    |\n223 |   let fd = std.os.from_raw(connection.fd)\n  hint: add `needs { std.os.Libc }` after the return type (`fn",
+      "checked_at": "2027-01-01T16:02:34.209Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,
@@ -559,8 +615,8 @@
       "exit_code": null,
       "summary": "blood pkg fetch failed (exit 1)",
       "error_head": "pkg: ./package.blood: 11:9: Grant needs a field 'source'",
-      "checked_at": "2027-01-01T09:44:18.563Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53120950657"
+      "checked_at": "2027-01-01T16:01:47.826Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     {
       "schema_version": 1,

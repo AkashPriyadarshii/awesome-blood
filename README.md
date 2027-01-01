@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**4 of 159 checked on Blood `0.0.30`** · ✅ 3 pass · ❌ 1 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 287 older verdicts awaiting re-check
+**7 of 159 checked on Blood `0.0.30`** · ✅ 3 pass · ❌ 4 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 284 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -117,7 +117,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [mikketa/Crimson](https://github.com/mikketa/Crimson) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [mizchi/blood_libs](https://github.com/mizchi/blood_libs) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [MoizIbnYousaf/marketing-cli](https://github.com/MoizIbnYousaf/marketing-cli)<br><sub>`blood/server`</sub> | ❌ fail | `0.0.23` | 2026-12-26 |
-| [mweinbach/agent-coworker](https://github.com/mweinbach/agent-coworker)<br><sub>`blood/system_fonts`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
+| [mweinbach/agent-coworker](https://github.com/mweinbach/agent-coworker)<br><sub>`blood/harness`</sub> | ❌ fail | `0.0.30` | 2027-01-01 |
 | [natalie-o-perret/blood-libs](https://github.com/natalie-o-perret/blood-libs) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [NathanFlurry/myaku](https://github.com/NathanFlurry/myaku)<br><sub>`apps/btoml`</sub> | ❌ fail | `0.0.28` | 2026-12-30 |
 | [neotales/blood](https://github.com/neotales/blood) | ❌ fail | `0.0.26` | 2026-12-29 |
@@ -164,7 +164,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [xcodebeast/flashwright-browser](https://github.com/xcodebeast/flashwright-browser) | ⚠️ infra-error | `0.0.28` | 2026-12-30 |
 
 <details>
-<summary>❌ 96 failing on Blood 0.0.30: compiler output</summary>
+<summary>❌ 97 failing on Blood 0.0.30: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -877,9 +877,9 @@ error: 1 definition(s) refused</pre>
 
 <pre>error: package.lock: `http` exceeds its package.blood edge: the ref pin (expected refs/tags/v0.0.23 for toolchain 0.0.23; run blood pkg update)</pre>
 
-<b>mweinbach/agent-coworker</b> (`blood/system_fonts`)
+<b>mweinbach/agent-coworker</b> (`blood/harness`)
 
-<pre>error: /tmp/blood-probe-S2g73H/repo/blood/workspace.blood: member `vendor/psychoscript/blood/psychoscript` is not a directory inside the checkout</pre>
+<pre>error: /tmp/blood-probe-KfL1T8/repo/blood/workspace.blood: member `vendor/psychoscript/blood/psychoscript` is not a directory inside the checkout</pre>
 
 <b>Nainish-Rai/galaxy-link</b> (`GalaxyLink/blood`)
 
@@ -1263,6 +1263,17 @@ error: 1 definition(s) refused</pre>
 
 <pre>error: package.lock: `http` exceeds its package.blood edge: the ref pin (expected refs/tags/v0.0.26 for toolchain 0.0.26; run blood pkg update)</pre>
 
+<b>Siemko/uap-blood</b>
+
+<pre>[load] rejected unbound_name: yaml.parse is not bound; renamed to yaml.Doc.parse in 0.0.29 (run `blood rewrite --to 0.0.29`) (uaparser/definitions.blood) at uaparser/definitions.blood:64:21
+  --&gt; uaparser/definitions.blood:64:21
+   |
+64 |     let doc = try { yaml.parse(text)? } catch {
+[load] rejected unbound_name: yaml.parse is not bound; renamed to yaml.Doc.parse in 0.0.29 (run `blood rewrite --to 0.0.29`) (uaparser/parsing_tests.blood) at uaparser/parsing_tests.blood:11:5
+  --&gt; uaparser/parsing_tests.blood:11:5
+   |
+11 |     yaml.parse(std.sys.Fs.read_text(path)?)?</pre>
+
 <b>six-tech/BAdk</b>
 
 <pre>[load] rejected unbound_name: otel.SpanContext is not bound; renamed to otel.TraceContext in 0.0.24 (run `blood rewrite --to 0.0.24`); trace_id, span_id, trace_flags, and is_remote moved into span: std.log.SpanContext; use Option&lt;otel.TraceContext&gt; for absence (pkg/badk_telemetry/src/config.blood) a
@@ -1304,12 +1315,26 @@ error: 1 definition(s) refused</pre>
 
 <b>terror/ichor</b>
 
-<pre>[check] rejected service_wiring: cannot provide `std.Unsafe` outside `std` and the compiler without holding `needs { std.Unsafe }` (ichor.shell.main) at shell/src/main.blood:55:47 (expr 25)
-  --&gt; shell/src/main.blood:55:47
+<pre>[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.port_of) at runtime/src/loop.blood:65:12 (expr 10)
+  --&gt; runtime/src/loop.blood:65:12
    |
-55 |     .Some(.Run { path, module, compiles }) =&gt; provide { std.Unsafe } { provide { ichor.Machine = ichor.native.Native } { run_source(std.sys.Fs.read(path)?, path, module, compiles)? } }
-  hint: in a package with `ffi`, only the program&#39;s `main`, a test, or an `@export` or `@c_fn` function without `needs` can open `std.Unsafe` on its own; a helper or a layer asks for it with `needs { std.Unsafe }`
-error: 1 definition(s) refused</pre>
+65 |   let fd = std.os.from_raw(runtime.listener)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.close_fd) at runtime/src/loop.blood:161:12 (expr 1)
+   --&gt; runtime/src/loop.blood:161:12
+    |
+161 |   let fd = std.os.from_raw(fd)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.accept_all) at runtime/src/loop.blood:188:20 (expr 11)
+   --&gt; runtime/src/loop.blood:188:20
+    |
+188 |     let listener = std.os.from_raw(runtime.listener)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.receive) at runtime/src/loop.blood:223:12 (expr 1)
+   --&gt; runtime/src/loop.blood:223:12
+    |
+223 |   let fd = std.os.from_raw(connection.fd)
+  hint: add `needs { std.os.Libc }` after the return type (`fn</pre>
 
 <b>thevilledev/blood-incantation</b>
 
@@ -1624,7 +1649,7 @@ _Code you add to a Blood project._
 | [thrombin](https://github.com/elcoosp/thrombin) | Typed errors and diagnostics for Blood: derive once, render terminal, JSON, logs and CI. | ❌ fail |
 | [trabecule](https://github.com/elcoosp/trabecule) | Approximate nearest-neighbour index in pure Blood: HNSW over BLAS distances, IVF/PQ, in-language graph invariants. | ❌ fail |
 | [type-o](https://github.com/oorestisime/type-o) | An AI SDK for Blood that aims to be compatible with every type. | ✅ pass |
-| [uap-blood](https://github.com/Siemko/uap-blood) | Browser, operating system and device detection from user agent strings, ported from uap-go. | ✅ pass |
+| [uap-blood](https://github.com/Siemko/uap-blood) | Browser, operating system and device detection from user agent strings, ported from uap-go. | ❌ fail |
 | [Violet Blood](https://github.com/third774/violet-blood) | An experimental SDK for writing small native VioletOS apps and games. | ✅ pass |
 | [whatsvein](https://github.com/jlucaso1/whatsvein) | Pre-alpha WhatsApp protocol port to Blood using std and official Blood packages. | ✅ pass |
 | [wikilink](https://github.com/raythurman2386/blood-wikilink) | Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests. | ✅ pass |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T09:44:53.352Z",
+  "updated_at": "2027-01-01T16:03:03.906Z",
   "blood_version": "0.0.30",
   "results": {
     "0xcydral/blood-anything": {
@@ -2246,16 +2246,16 @@
     "mweinbach/agent-coworker": {
       "schema_version": 1,
       "repo": "mweinbach/agent-coworker",
-      "head_sha": "4b3b9ab82cdd9d2a2dd83fdc4c7aaa03083c95d5",
-      "subdir": "blood/system_fonts",
-      "blood_version": "0.0.26",
+      "head_sha": "8d9e6f0b02b1f052e1b08f2b9ad577825c7c5c9a",
+      "subdir": "blood/harness",
+      "blood_version": "0.0.30",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
-      "summary": "blood check reported diagnostics (exit 1) [subdir: blood/system_fonts]",
-      "error_head": "error: /tmp/blood-probe-S2g73H/repo/blood/workspace.blood: member `vendor/psychoscript/blood/psychoscript` is not a directory inside the checkout",
-      "checked_at": "2026-12-29T17:17:34.441Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "summary": "blood check reported diagnostics (exit 1) [subdir: blood/harness]",
+      "error_head": "error: /tmp/blood-probe-KfL1T8/repo/blood/workspace.blood: member `vendor/psychoscript/blood/psychoscript` is not a directory inside the checkout",
+      "checked_at": "2027-01-01T16:03:03.906Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     "mwyywm/dual-box": {
       "schema_version": 1,
@@ -3436,16 +3436,16 @@
     "siemko/uap-blood": {
       "schema_version": 1,
       "repo": "Siemko/uap-blood",
-      "head_sha": "63da48a389ea7472069527cd31a95c384b9ccb68",
+      "head_sha": "866e20aa95f30e1aa1a9c2dbf4c899bbab512d66",
       "subdir": "",
-      "blood_version": "0.0.26",
-      "status": "pass",
+      "blood_version": "0.0.30",
+      "status": "fail",
       "command": "blood check",
-      "exit_code": 0,
-      "summary": "blood check passed (exit 0)",
-      "error_head": "",
-      "checked_at": "2026-12-29T17:17:28.243Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[load] rejected unbound_name: yaml.parse is not bound; renamed to yaml.Doc.parse in 0.0.29 (run `blood rewrite --to 0.0.29`) (uaparser/definitions.blood) at uaparser/definitions.blood:64:21\n  --> uaparser/definitions.blood:64:21\n   |\n64 |     let doc = try { yaml.parse(text)? } catch {\n[load] rejected unbound_name: yaml.parse is not bound; renamed to yaml.Doc.parse in 0.0.29 (run `blood rewrite --to 0.0.29`) (uaparser/parsing_tests.blood) at uaparser/parsing_tests.blood:11:5\n  --> uaparser/parsing_tests.blood:11:5\n   |\n11 |     yaml.parse(std.sys.Fs.read_text(path)?)?",
+      "checked_at": "2027-01-01T16:02:24.253Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     "sifg22-team/fragua": {
       "schema_version": 1,
@@ -3620,14 +3620,14 @@
       "repo": "terror/ichor",
       "head_sha": "7e2d45b4808f40cb87e7e7a9bd92db3be0d152bb",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.30",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
       "summary": "blood check reported diagnostics (exit 1)",
-      "error_head": "[check] rejected service_wiring: cannot provide `std.Unsafe` outside `std` and the compiler without holding `needs { std.Unsafe }` (ichor.shell.main) at shell/src/main.blood:55:47 (expr 25)\n  --> shell/src/main.blood:55:47\n   |\n55 |     .Some(.Run { path, module, compiles }) => provide { std.Unsafe } { provide { ichor.Machine = ichor.native.Native } { run_source(std.sys.Fs.read(path)?, path, module, compiles)? } }\n  hint: in a package with `ffi`, only the program's `main`, a test, or an `@export` or `@c_fn` function without `needs` can open `std.Unsafe` on its own; a helper or a layer asks for it with `needs { std.Unsafe }`\nerror: 1 definition(s) refused",
-      "checked_at": "2026-12-29T17:17:32.271Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "error_head": "[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.port_of) at runtime/src/loop.blood:65:12 (expr 10)\n  --> runtime/src/loop.blood:65:12\n   |\n65 |   let fd = std.os.from_raw(runtime.listener)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.close_fd) at runtime/src/loop.blood:161:12 (expr 1)\n   --> runtime/src/loop.blood:161:12\n    |\n161 |   let fd = std.os.from_raw(fd)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.accept_all) at runtime/src/loop.blood:188:20 (expr 11)\n   --> runtime/src/loop.blood:188:20\n    |\n188 |     let listener = std.os.from_raw(runtime.listener)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (ichor.runtime.receive) at runtime/src/loop.blood:223:12 (expr 1)\n   --> runtime/src/loop.blood:223:12\n    |\n223 |   let fd = std.os.from_raw(connection.fd)\n  hint: add `needs { std.os.Libc }` after the return type (`fn",
+      "checked_at": "2027-01-01T16:02:34.209Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53162730791"
     },
     "thelinuxitguy/toolbox": {
       "schema_version": 1,
