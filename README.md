@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**7 of 159 checked on Blood `0.0.30`** · ✅ 3 pass · ❌ 4 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 284 older verdicts awaiting re-check
+**10 of 159 checked on Blood `0.0.30`** · ✅ 5 pass · ❌ 5 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 281 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -44,7 +44,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [AZGDO/PROJECTNORTH](https://github.com/AZGDO/PROJECTNORTH)<br><sub>`blood/north_mm`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
 | [baney75/power-in-the-blood](https://github.com/baney75/power-in-the-blood) | ✅ pass | `0.0.28` | 2026-12-30 |
 | [bbarker/concur-blood](https://github.com/bbarker/concur-blood) | ✅ pass | `0.0.26` | 2026-12-29 |
-| [bigwhite/experiments](https://github.com/bigwhite/experiments)<br><sub>`blood-vs-rust/blood-demo`</sub> | ✅ pass | `0.0.26` | 2026-12-29 |
+| [bigwhite/experiments](https://github.com/bigwhite/experiments)<br><sub>`blood-error-handling/defer`</sub> | ✅ pass | `0.0.30` | 2027-01-01 |
 | [boxlite-ai/boxlite](https://github.com/boxlite-ai/boxlite)<br><sub>`sdks/blood`</sub> | ✅ pass | `0.0.28` | 2026-12-30 |
 | [cameronapak/bible-sdk](https://github.com/cameronapak/bible-sdk)<br><sub>`experiments/concordance`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [codecrafters-io/build-your-own-redis](https://github.com/codecrafters-io/build-your-own-redis)<br><sub>`compiled_starters/blood`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
@@ -62,7 +62,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [Kyza/blood-i18n](https://github.com/Kyza/blood-i18n) | ✅ pass | `0.0.27` | 2026-12-30 |
 | [lassejlv/skills](https://github.com/lassejlv/skills)<br><sub>`skills/bloodbath/examples/tui-counter`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
 | [Levi1Queda/blood-wayland](https://github.com/Levi1Queda/blood-wayland) | ✅ pass | `0.0.28` | 2026-12-30 |
-| [lusor-ai/lusor](https://github.com/lusor-ai/lusor)<br><sub>`experimental/lusor-blood`</sub> | ✅ pass | `0.0.26` | 2026-12-29 |
+| [lusor-ai/lusor](https://github.com/lusor-ai/lusor)<br><sub>`experimental/lusor-blood`</sub> | ✅ pass | `0.0.30` | 2027-01-01 |
 | [mattstyles333/blood-shop](https://github.com/mattstyles333/blood-shop) | ✅ pass | `0.0.28` | 2026-12-30 |
 | [MoizIbnYousaf/ai-agent-skills](https://github.com/MoizIbnYousaf/ai-agent-skills) | ✅ pass | `0.0.28` | 2026-12-30 |
 | [mvanhorn/agent-tincan](https://github.com/mvanhorn/agent-tincan)<br><sub>`blood`</sub> | ✅ pass | `0.0.26` | 2026-12-29 |
@@ -402,7 +402,7 @@ error: 2 definition(s) refused</pre>
   --&gt; agent/deadline.blood:57:48
    |
 57 |     let in_time = Deadline.within(ms, local) { result = .Some(work()) }
-  hint: `result` is a borrowed view kept past its lender: write `.clone()` where the view is kept (a store, a return or an argument), give the owner up with `move` if the caller can, return `-&gt; view T from { &lt;parameter&gt; }` to hand that parameter back, or declare `from {}` on the service or trait op
+  hint: `result` is a borrowed view kept past its lender: keep an owned copy where it is kept (`.to_owned()` on a `view`, `.to_vec()` on a `[T]` slice, or `.clone()` on a `str` slice or borrowed value), give the owner up with `move` if the caller can, or return `-&gt; view T from { &lt;parameter&gt; }` to ha
 [access] rejected view_escapes: borrowed view (borrowed at expr 32) (agent:agent.deliver_signal) at agent/signals.blood:47:23 (expr 35)
   --&gt; agent/signals.blood:47:23
    |

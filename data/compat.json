@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:03:03.906Z",
+  "updated_at": "2027-01-01T22:13:02.327Z",
   "blood_version": "0.0.30",
   "results": {
     "0xcydral/blood-anything": {
@@ -496,16 +496,16 @@
     "bigwhite/experiments": {
       "schema_version": 1,
       "repo": "bigwhite/experiments",
-      "head_sha": "78eb97b141ed89b8e396f499534a47c4491460c9",
-      "subdir": "blood-vs-rust/blood-demo",
-      "blood_version": "0.0.26",
+      "head_sha": "4b194b0a4cb14e37e4c9104170f24dae504e42f1",
+      "subdir": "blood-error-handling/defer",
+      "blood_version": "0.0.30",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
-      "summary": "blood check passed (exit 0) [subdir: blood-vs-rust/blood-demo]",
+      "summary": "blood check passed (exit 0) [subdir: blood-error-handling/defer]",
       "error_head": "",
-      "checked_at": "2026-12-29T17:17:48.503Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T22:12:48.711Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53207463153"
     },
     "bigx333/glitched-blood": {
       "schema_version": 1,
@@ -876,14 +876,14 @@
       "repo": "danieljvdm/dracula",
       "head_sha": "a7cd603600a8df44fa7cb9154aa91c81365003bc",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.30",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
       "summary": "blood check reported diagnostics (exit 1)",
-      "error_head": "[access] rejected view_escapes: borrowed view (borrowed at expr 8) (agent:agent.timed) at agent/deadline.blood:57:48 (expr 8)\n  --> agent/deadline.blood:57:48\n   |\n57 |     let in_time = Deadline.within(ms, local) { result = .Some(work()) }\n at agent/deadline.blood:57:48 (expr 8): borrowed here\n  --> agent/deadline.blood:57:48\n   |\n57 |     let in_time = Deadline.within(ms, local) { result = .Some(work()) }\n  hint: `result` is a borrowed view kept past its lender: write `.clone()` where the view is kept (a store, a return or an argument), give the owner up with `move` if the caller can, return `-> view T from { <parameter> }` to hand that parameter back, or declare `from {}` on the service or trait op\n[access] rejected view_escapes: borrowed view (borrowed at expr 32) (agent:agent.deliver_signal) at agent/signals.blood:47:23 (expr 35)\n  --> agent/signals.blood:47:23\n   |\n47 |         .Ok(state) => state\n at agent/signals.blood:46:13 (expr 32): borrowed here\n  --> agent/signals.blood:46:13\n   |\n46 |     let s = match move loaded {\n47 |         .Ok(state) => state\n48 |         .Err(.NotFound) => return .NotFound\n49 |         .Err(_) => return .Closed",
-      "checked_at": "2026-12-29T17:17:38.112Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "error_head": "[access] rejected view_escapes: borrowed view (borrowed at expr 8) (agent:agent.timed) at agent/deadline.blood:57:48 (expr 8)\n  --> agent/deadline.blood:57:48\n   |\n57 |     let in_time = Deadline.within(ms, local) { result = .Some(work()) }\n at agent/deadline.blood:57:48 (expr 8): borrowed here\n  --> agent/deadline.blood:57:48\n   |\n57 |     let in_time = Deadline.within(ms, local) { result = .Some(work()) }\n  hint: `result` is a borrowed view kept past its lender: keep an owned copy where it is kept (`.to_owned()` on a `view`, `.to_vec()` on a `[T]` slice, or `.clone()` on a `str` slice or borrowed value), give the owner up with `move` if the caller can, or return `-> view T from { <parameter> }` to ha\n[access] rejected view_escapes: borrowed view (borrowed at expr 32) (agent:agent.deliver_signal) at agent/signals.blood:47:23 (expr 35)\n  --> agent/signals.blood:47:23\n   |\n47 |         .Ok(state) => state\n at agent/signals.blood:46:13 (expr 32): borrowed here\n  --> agent/signals.blood:46:13\n   |\n46 |     let s = match move loaded {\n47 |         .Ok(state) => state\n48 |         .Err(.NotFound) => return .NotFound\n49 |         .Err(_) => return .Closed",
+      "checked_at": "2027-01-01T22:13:02.327Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53207463153"
     },
     "danielwh2/dormer": {
       "schema_version": 1,
@@ -2078,16 +2078,16 @@
     "lusor-ai/lusor": {
       "schema_version": 1,
       "repo": "lusor-ai/lusor",
-      "head_sha": "ca0e3781acecf26e83584e75e038b669b507c648",
+      "head_sha": "95ece86d367f8f297a8a904c4e8c47c74ac4029f",
       "subdir": "experimental/lusor-blood",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.30",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0) [subdir: experimental/lusor-blood]",
       "error_head": "",
-      "checked_at": "2026-12-29T17:17:53.259Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T22:12:55.233Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53207463153"
     },
     "luxus/bargain_poe2": {
       "schema_version": 1,
