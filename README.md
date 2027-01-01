@@ -19,9 +19,9 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**94 of 156 checked on Blood `0.0.28`** · ✅ 62 pass · ❌ 22 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 194 older verdicts awaiting re-check
+**100 of 156 checked on Blood `0.0.28`** · ✅ 67 pass · ❌ 23 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 188 older verdicts awaiting re-check
 
-Last checked 2026-12-31. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
+Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
 
 ## Also checked
@@ -709,26 +709,11 @@ error: 1 definition(s) refused</pre>
 
 <b>Joseluk/bgpu</b>
 
-<pre>[check] rejected service_wiring: cannot provide `std.Unsafe` outside `std` and the compiler without holding `needs { std.Unsafe }` (bgpu_examples.main) at pkg/bgpu-examples/main.blood:12:5 (expr 0)
-  --&gt; pkg/bgpu-examples/main.blood:12:5
+<pre>[access] unsupported ownership: a value that is kept (stored, returned or moved on) must be owned, and copies are stated, never implicit: write `.clone()` where it is kept, `move x` if the caller gives it up, or return `-&gt; view T` to hand back the parameter itself (bgpu-info:bgpu_info.hex) at pkg/bg
+  --&gt; pkg/bgpu-info/human.blood:76:5
    |
-12 |     provide { std.Unsafe } { provide { bgpu.Gpu, bgpu_window.System, std.Log.Null, Site } {
-13 |         try {
-   ...
-19 |         }
-20 |     } }
-  hint: in a package with `ffi`, only the program&#39;s `main`, a test, or an `@export` or `@c_fn` function without `needs` can open `std.Unsafe` on its own; a helper or a layer asks for it with `needs { std.Unsafe }`
-[check] rejected service_wiring: cannot provide `std.Unsafe` outside `std` and the compiler without holding `needs { std.Unsafe }` (bgpu_gpu_tests.main) at pkg/bgpu-gpu-tests/main.blood:13:5 (expr 2)
-  --&gt; pkg/bgpu-gpu-tests/main.blood:13:5
-   |
-13 |     provide { std.Unsafe } { provide { bgpu.Gpu, LogToStderr, std.tasks.PoolTasks } {
-14 |         let command = if args.is_empty() { &quot;&quot; } else { args[0].clone() }
-   ...
-27 |         }
-28 |     } }
-  hint: in a package with `ffi`, only the program&#39;s `main`, a test, or an `@export` or `@c_fn` function without `needs` can open `std.Unsafe` on its own; a helper or a layer asks for it with `needs { std.Unsafe }`
-[check] rejected dot_call: no method `.to_owned` on `u32` (bgpu_hal.gles.ProgramCache.find) at pkg/bgpu-hal/gles/shader.blood:72:22 (expr 8)
-  --&gt; pkg/bgpu-hal/gles/shader.blood:72:22</pre>
+76 |     out
+error: 1 definition(s) refused</pre>
 
 <b>jrcichra/blood-os</b>
 
