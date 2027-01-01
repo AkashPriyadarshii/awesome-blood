@@ -1642,7 +1642,7 @@ _Small reference programs._
 | ⚠️ infra-error | Clone, dependency fetch, network, toolchain, or timeout problem on the runner. The previous verdict is kept instead of flipping to fail. |
 | ⏳ pending | Not yet checked in a completed run. |
 
-Verified with the `linux-x86_64` Blood release `0.0.28` (`v0.0.28`, published 2026-12-30). Every verdict is stamped with the exact release it was tested on. Monorepos are checked from their shallowest `package.blood`, and the subdirectory appears in the report.
+Verified with the `linux-x86_64` Blood release `0.0.29` (`v0.0.29`, published 2026-12-31). Every verdict is stamped with the exact release it was tested on. Monorepos are checked from their shallowest `package.blood`, and the subdirectory appears in the report.
 
 ## Add or fix a project
 
@@ -1652,7 +1652,7 @@ Verified with the `linux-x86_64` Blood release `0.0.28` (`v0.0.28`, published 20
 - **Passing?** Embed the badge for your repository:
 
 ```md
-[![Verified on Blood 0.0.28](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)
+[![Verified on Blood 0.0.29](https://awesome-blood.pages.dev/badges/OWNER/REPO.svg)](https://awesome-blood.pages.dev/projects/OWNER/REPO)
 ```
 
 ## How it works
