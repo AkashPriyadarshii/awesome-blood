@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**101 of 157 checked on Blood `0.0.28`** · ✅ 68 pass · ❌ 23 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 188 older verdicts awaiting re-check
+**6 of 157 checked on Blood `0.0.29`** · ✅ 5 pass · ❌ 1 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 283 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -164,7 +164,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [xcodebeast/flashwright-browser](https://github.com/xcodebeast/flashwright-browser) | ⚠️ infra-error | `0.0.28` | 2026-12-30 |
 
 <details>
-<summary>❌ 94 failing on Blood 0.0.28: compiler output</summary>
+<summary>❌ 95 failing on Blood 0.0.29: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -1363,6 +1363,29 @@ error: 1 definition(s) refused</pre>
   hint: even an owned value or copy of `Snap` may hold a read-only slice or view; add `Snap: std.Storable` if it must own its data, or borrow it without `mut` or `move` if it is only read
 [ac</pre>
 
+<b>trash-boy/vein</b>
+
+<pre>[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (vein.rpc_call_timeout) at client.blood:37:18 (expr 99)
+  --&gt; client.blood:37:18
+   |
+37 |         let sf = std.os.from_raw(raw_fd)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (vein.current_winsize) at client.blood:230:13 (expr 1)
+   --&gt; client.blood:230:13
+    |
+230 |     let f = std.os.from_raw(0)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (vein.restore_stdin_tty) at client.blood:240:13 (expr 1)
+   --&gt; client.blood:240:13
+    |
+240 |     let f = std.os.from_raw(0)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (vein.close_sock_fd) at daemon.blood:89:13 (expr 1)
+  --&gt; daemon.blood:89:13
+   |
+89 |     let f = std.os.from_raw(fd)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service</pre>
+
 <b>uhvesta/bloodcode</b>
 
 <pre>[load] rejected unbound_name: ui.app.Size is not bound; renamed to ui.Size in 0.0.26 (run `blood rewrite --to 0.0.26`); if named directly, drop any existing transitive Grant for ui and add Dep { name: &quot;ui&quot;, source: .Blood, allow_ffi: true, allow_callbacks: [&quot;blood_ui_live_relayout_cb&quot;] } to package.
@@ -1518,7 +1541,7 @@ _Programs people run._
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | A text score sequencer and synthesizer that renders music to audio. | ⚠️ infra-error |
 | [Traylit](https://github.com/PranshuBasak/Traylit) | A Windows tray app with sixty small image, video, audio, text and file tools, rewritten from QUANT. | ❌ fail |
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
-| [vein](https://github.com/trash-boy/vein) | Formally verified terminal runtime and PTY multiplexer for coding agents written in Blood, with an optional GPU desktop monitor. | ✅ pass |
+| [vein](https://github.com/trash-boy/vein) | Formally verified terminal runtime and PTY multiplexer for coding agents written in Blood, with an optional GPU desktop monitor. | ❌ fail |
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 

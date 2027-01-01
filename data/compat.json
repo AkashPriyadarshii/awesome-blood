@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:33:10.716Z",
-  "blood_version": "0.0.28",
+  "updated_at": "2027-01-01T01:55:12.703Z",
+  "blood_version": "0.0.29",
   "results": {
     "0xcydral/blood-anything": {
       "schema_version": 1,
@@ -216,16 +216,16 @@
     "akashpriyadarshii/blood-croniter": {
       "schema_version": 1,
       "repo": "AkashPriyadarshii/blood-croniter",
-      "head_sha": "a6117dbb06ac64d5a6bb26fa9f2adb606cb0dfa4",
+      "head_sha": "e19fe4d272ad3fce9ea4dced3337b4ab4fcc2e14",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T03:42:38.970Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52442963589"
+      "checked_at": "2027-01-01T01:54:54.135Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53072130326"
     },
     "akashpriyadarshii/blood-jni-android": {
       "schema_version": 1,
@@ -1924,44 +1924,44 @@
     "lestercrafton/blood-mcp-http": {
       "schema_version": 1,
       "repo": "lestercrafton/blood-mcp-http",
-      "head_sha": "9a7c7a701b15a99a863e99a95d83cf5f9d12eedf",
+      "head_sha": "4aef328736dccd85b8cc0d16b1f2ad2e3a7cdd58",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:16:12.146Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T01:55:01.894Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53072130326"
     },
     "lestercrafton/blood-meter": {
       "schema_version": 1,
       "repo": "lestercrafton/blood-meter",
-      "head_sha": "82dca151b1dec1b994f3c9b46ed117ed01ed921e",
+      "head_sha": "655d3c0f271029614a04090a3323ef002a59c5ac",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:16:09.563Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T01:54:56.991Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53072130326"
     },
     "lestercrafton/blood-preflight": {
       "schema_version": 1,
       "repo": "lestercrafton/blood-preflight",
-      "head_sha": "8d8bf965620f978dfe035f6b52bef92ff1e2931e",
+      "head_sha": "b55c02f0807aa2faaa576f17c59a4819f9287600",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:16:10.726Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T01:55:12.703Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53072130326"
     },
     "lestercrafton/blood-route": {
       "schema_version": 1,
@@ -1980,16 +1980,16 @@
     "lestercrafton/blood-scrub": {
       "schema_version": 1,
       "repo": "lestercrafton/blood-scrub",
-      "head_sha": "94c101cb13e5aba438b8709fc52fdf190de83558",
+      "head_sha": "fcdf60ed829ffd2ae474e95e9c5975b5440b8b06",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.29",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:16:07.286Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-01T01:54:56.108Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53072130326"
     },
     "lestercrafton/blood-sizer": {
       "schema_version": 1,
@@ -3718,14 +3718,14 @@
       "repo": "trash-boy/vein",
       "head_sha": "80f64d084bfc1b5799965f87f84276d333daa478",
       "subdir": "",
-      "blood_version": "0.0.26",
-      "status": "pass",
+      "blood_version": "0.0.29",
+      "status": "fail",
       "command": "blood check",
-      "exit_code": 0,
-      "summary": "blood check passed (exit 0)",
-      "error_head": "",
-      "checked_at": "2026-12-29T17:16:14.240Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (vein.rpc_call_timeout) at client.blood:37:18 (expr 99)\n  --> client.blood:37:18\n   |\n37 |         let sf = std.os.from_raw(raw_fd)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (vein.current_winsize) at client.blood:230:13 (expr 1)\n   --> client.blood:230:13\n    |\n230 |     let f = std.os.from_raw(0)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (vein.restore_stdin_tty) at client.blood:240:13 (expr 1)\n   --> client.blood:240:13\n    |\n240 |     let f = std.os.from_raw(0)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\n[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (vein.close_sock_fd) at daemon.blood:89:13 (expr 1)\n  --> daemon.blood:89:13\n   |\n89 |     let f = std.os.from_raw(fd)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service",
+      "checked_at": "2027-01-01T01:55:12.015Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53072130326"
     },
     "uhvesta/bloodcode": {
       "schema_version": 1,
