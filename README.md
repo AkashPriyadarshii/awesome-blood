@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**10 of 159 checked on Blood `0.0.30`** · ✅ 5 pass · ❌ 5 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 281 older verdicts awaiting re-check
+**11 of 160 checked on Blood `0.0.30`** · ✅ 6 pass · ❌ 5 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 281 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1510,7 +1510,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-58) (58) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-59) (59) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1589,7 +1589,7 @@ _Programs people run._
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (58)
+### Libraries (59)
 
 _Code you add to a Blood project._
 
@@ -1647,6 +1647,7 @@ _Code you add to a Blood project._
 | [telegram-bot.blood](https://github.com/distortriver/telegram-bot.blood) | A Telegram Bot API library with every method and type, long polling, webhooks and file uploads. | ✅ pass |
 | [temporal-blood](https://github.com/jmeyers35/temporal-blood) | An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC. | ✅ pass |
 | [thrombin](https://github.com/elcoosp/thrombin) | Typed errors and diagnostics for Blood: derive once, render terminal, JSON, logs and CI. | ❌ fail |
+| [Tokiobleeds](https://github.com/yuriharrison/Tokiobleeds) | A nonblocking TCP event loop with per-connection deadlines and bounded parallel jobs. | ✅ pass |
 | [trabecule](https://github.com/elcoosp/trabecule) | Approximate nearest-neighbour index in pure Blood: HNSW over BLAS distances, IVF/PQ, in-language graph invariants. | ❌ fail |
 | [type-o](https://github.com/oorestisime/type-o) | An AI SDK for Blood that aims to be compatible with every type. | ✅ pass |
 | [uap-blood](https://github.com/Siemko/uap-blood) | Browser, operating system and device detection from user agent strings, ported from uap-go. | ❌ fail |

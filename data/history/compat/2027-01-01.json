@@ -648,6 +648,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "yuriharrison/Tokiobleeds",
+      "head_sha": "c7bafcacda9a1613a89c11a36aa27a69b1c9e90c",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-01T23:29:42.324Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53216444828"
+    },
+    {
+      "schema_version": 1,
       "repo": "yuseferi/blood-load",
       "head_sha": "4bd9eb36d403dea1ddde2db9e19b37d5237efd65",
       "subdir": "",

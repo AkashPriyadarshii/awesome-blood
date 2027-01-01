@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:13:02.327Z",
+  "updated_at": "2027-01-01T23:29:42.324Z",
   "blood_version": "0.0.30",
   "results": {
     "0xcydral/blood-anything": {
@@ -3922,6 +3922,20 @@
       "error_head": "",
       "checked_at": "2026-12-29T02:37:03.542Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52433975615"
+    },
+    "yuriharrison/tokiobleeds": {
+      "schema_version": 1,
+      "repo": "yuriharrison/Tokiobleeds",
+      "head_sha": "c7bafcacda9a1613a89c11a36aa27a69b1c9e90c",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-01T23:29:42.324Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53216444828"
     },
     "yuseferi/blood-actionlint": {
       "schema_version": 1,
