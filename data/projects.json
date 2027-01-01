@@ -725,6 +725,12 @@
                                   ]
                      },
                      {
+                         "repo":  "useCallback/heme",
+                         "name":  "Heme",
+                         "category":  "Libraries",
+                         "description":  "Machine learning library: tensors and autograd, LLM training and LoRA fine-tuning, CPU inference with an OpenAI-compatible server, safetensors/GGUF/ONNX, tokenizers and DataFrames."
+                     },
+                     {
                          "repo":  "distortriver/html-sanitizer.blood",
                          "name":  "html-sanitizer.blood",
                          "category":  "Libraries",
