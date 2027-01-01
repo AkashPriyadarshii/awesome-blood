@@ -256,6 +256,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "rishabhx29/serumui",
+      "head_sha": "784d1c2b933269817c002be8c4ddd15ef72f3361",
+      "subdir": "",
+      "blood_version": "0.0.28",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-01T00:33:10.716Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53062784477"
+    },
+    {
+      "schema_version": 1,
       "repo": "slb350/sanguine",
       "head_sha": "",
       "subdir": "",

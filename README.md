@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**100 of 156 checked on Blood `0.0.28`** · ✅ 67 pass · ❌ 23 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 188 older verdicts awaiting re-check
+**101 of 157 checked on Blood `0.0.28`** · ✅ 68 pass · ❌ 23 fail · ⏭️ 4 skip · ⚠️ 6 infra-error · 188 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1443,7 +1443,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-55) (55) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-56) (56) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1522,7 +1522,7 @@ _Programs people run._
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (55)
+### Libraries (56)
 
 _Code you add to a Blood project._
 
@@ -1573,6 +1573,7 @@ _Code you add to a Blood project._
 | [linq](https://github.com/dzmitrys-dev/linq-blood-lang) | Pre-alpha query library for Blood with C# LINQ-style operators over lists and streams, and a typed SQL builder for SQLite and PostgreSQL. | ✅ pass |
 | [marrow](https://github.com/Charled1/marrow) | Early-stage open-source 3D game engine written in Blood for Android and Windows. | ✅ pass |
 | [PostShiba for Blood](https://github.com/postshiba/postshiba-blood) | An experimental client for the PostShiba email API, with stubs for testing sends offline. | ✅ pass |
+| [SerumUI](https://github.com/rishabhx29/serumui) | Copy-paste UI component library for Blood with 151 components on pkg/ui and ui.kit, six palettes and a live showcase. | ✅ pass |
 | [Strata](https://github.com/OneNoted/blood-strata) | A power-cut tolerant NOR flash journal for sensor readings, with a small file store. | ⚠️ infra-error |
 | [telegram-bot.blood](https://github.com/distortriver/telegram-bot.blood) | A Telegram Bot API library with every method and type, long polling, webhooks and file uploads. | ✅ pass |
 | [temporal-blood](https://github.com/jmeyers35/temporal-blood) | An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC. | ✅ pass |
