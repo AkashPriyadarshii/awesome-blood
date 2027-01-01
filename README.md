@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**6 of 157 checked on Blood `0.0.29`** · ✅ 5 pass · ❌ 1 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 283 older verdicts awaiting re-check
+**7 of 158 checked on Blood `0.0.29`** · ✅ 6 pass · ❌ 1 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 283 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1466,7 +1466,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-56) (56) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-57) (57) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1545,7 +1545,7 @@ _Programs people run._
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (56)
+### Libraries (57)
 
 _Code you add to a Blood project._
 
@@ -1555,6 +1555,7 @@ _Code you add to a Blood project._
 | [artery](https://github.com/DavideCarvalho/artery) | Batteries-included framework for the Blood programming language. | ✅ pass |
 | [Bento for Blood](https://github.com/bentonow/bento-blood) | An experimental SDK for the Bento email API: send mail, manage subscribers and track events. | ✅ pass |
 | [bgpu](https://github.com/Joseluk/bgpu) | An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet. | ❌ fail |
+| [Blood Animate](https://github.com/PlayzAe/blood-animate) | 490 animated UI components, 3D scenes, and WGSL shaders for Blood v0.0.28 with live Wasm/WebGPU previews and npx CLI. | ✅ pass |
 | [blood-contrib](https://github.com/yuseferi/blood-contrib) | Community packages for Blood in one repository that takes pull requests. | ✅ pass |
 | [blood-croniter](https://github.com/AkashPriyadarshii/blood-croniter) | Zero-dependency 5-field cron expression engine in pure Blood compiled to native cdylib (87 KB, Python ctypes) and zero-import WebAssembly (9.4 KB). | ✅ pass |
 | [blood-hangul](https://github.com/1uv0cean/blood-hangul) | Korean text processing in pure Blood: Hangul search by initials and syllables, highlighting offsets, particles, and two-set keyboard input. | ✅ pass |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:55:12.703Z",
+  "updated_at": "2027-01-01T02:46:10.377Z",
   "blood_version": "0.0.29",
   "results": {
     "0xcydral/blood-anything": {
@@ -3026,6 +3026,20 @@
       "error_head": "[check] rejected dot_call: with_try (bindingtester.Machines.tr) at bindingtester/threads.blood:81:5 (expr 0)\n  --> bindingtester/threads.blood:81:5\n   |\n81 |     ms.trs.with_try { mut m => m.get(db, name)? }\n[check] rejected dot_call: with_try (bindingtester.Machines.renew_tr) at bindingtester/threads.blood:86:5 (expr 0)\n  --> bindingtester/threads.blood:86:5\n   |\n86 |     ms.trs.with_try { mut m => m.renew(db, name)? }\n[check] rejected dot_call: no method `.with_try` on `std.sync.Mutex<()>` (fdb.Transaction.exclusive) at fdb/transaction.blood:66:5 (expr 1)\n  --> fdb/transaction.blood:66:5\n   |\n66 |     tr.lock.with_try(body)?\nerror: 3 definition(s) refused",
       "checked_at": "2026-12-27T11:57:47.564Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52104876174"
+    },
+    "playzae/blood-animate": {
+      "schema_version": 1,
+      "repo": "PlayzAe/blood-animate",
+      "head_sha": "627ff41ed7c665f686fcb96620da5c9237e5b80f",
+      "subdir": "",
+      "blood_version": "0.0.29",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-01T02:46:10.377Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53077808150"
     },
     "polariselabs/bloodwork": {
       "schema_version": 1,

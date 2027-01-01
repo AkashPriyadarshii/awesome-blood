@@ -270,6 +270,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "PlayzAe/blood-animate",
+      "head_sha": "627ff41ed7c665f686fcb96620da5c9237e5b80f",
+      "subdir": "",
+      "blood_version": "0.0.29",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-01T02:46:10.377Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53077808150"
+    },
+    {
+      "schema_version": 1,
       "repo": "postshiba/postshiba-blood",
       "head_sha": "d29ede0c6df59de30b90463e5046234dd0ae4676",
       "subdir": "",
