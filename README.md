@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**7 of 158 checked on Blood `0.0.29`** · ✅ 6 pass · ❌ 1 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 283 older verdicts awaiting re-check
+**8 of 159 checked on Blood `0.0.29`** · ✅ 7 pass · ❌ 1 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 283 older verdicts awaiting re-check
 
 Last checked 2027-01-01. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1466,7 +1466,7 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-57) (57) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-68) (68) · [Libraries](#libraries-58) (58) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
@@ -1545,7 +1545,7 @@ _Programs people run._
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
 | [Vixen](https://github.com/adonm/vixen) | An experimental web browser for reading, with its own HTML, CSS and JavaScript engines. | ⚠️ infra-error |
 
-### Libraries (57)
+### Libraries (58)
 
 _Code you add to a Blood project._
 
@@ -1590,6 +1590,7 @@ _Code you add to a Blood project._
 | [gdblood](https://github.com/Den1zzDev/gdblood) | Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8. | ✅ pass |
 | [glotte](https://github.com/elcoosp/glotte) | CLDR internationalization for Blood: MessageFormat 2, UCA collation and zero runtime parsing. | ⚠️ infra-error |
 | [Hematite](https://github.com/desboisGIT/hematite) | NumPy-style f32 and f64 arrays with views, broadcasting, statistics, linear algebra and matrix products. | ✅ pass |
+| [Heme](https://github.com/useCallback/heme) | Machine learning library: tensors and autograd, LLM training and LoRA fine-tuning, CPU inference with an OpenAI-compatible server, safetensors/GGUF/ONNX, tokenizers and DataFrames. | ✅ pass |
 | [html-sanitizer.blood](https://github.com/distortriver/html-sanitizer.blood) | Cleans untrusted HTML against an allowlist to prevent XSS. | ✅ pass |
 | [humanize.blood](https://github.com/infinitytmbots/humanize.blood) | Formats numbers, byte sizes, durations and times as readable text for Blood programs. | ✅ pass |
 | [Kardio](https://github.com/dzmitrys-dev/kardio) | Pre-alpha web framework for Blood with an HTTP server, app scaffolding, code generators and contract checks that suggest patches. | ✅ pass |
