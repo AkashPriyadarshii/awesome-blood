@@ -336,6 +336,21 @@
                          "description":  "A raster engine and image compositor driven by a text scene language."
                      },
                      {
+                         "repo":  "AkashPriyadarshii/pake-blood",
+                         "name":  "pake-blood",
+                         "category":  "Apps",
+                         "homepage":  "https://pake-blood.vercel.app",
+                         "tags":  [
+                                      "desktop",
+                                      "webview2",
+                                      "windows",
+                                      "pake",
+                                      "c23",
+                                      "zero-ram"
+                                  ],
+                         "description":  "MIT-licensed tw93/Pake alternative in Blood v0.0.30 and pure C23 WebView2 that wraps any URL into a 98.5 KiB Windows desktop app with Zero-RAM tray suspend."
+                     },
+                     {
                          "repo":  "ohernandezdev/pdfblood",
                          "name":  "pdfblood",
                          "category":  "Apps",
