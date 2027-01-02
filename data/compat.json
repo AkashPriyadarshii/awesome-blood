@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:28:42.564Z",
+  "updated_at": "2027-01-02T09:42:09.627Z",
   "blood_version": "0.0.30",
   "results": {
     "0motionguy/coldblood": {
@@ -36,14 +36,14 @@
       "repo": "0xZKnw/blood-mcp",
       "head_sha": "2702a27ff84b5958f9dc9c8e15d71f03f9f830fb",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.30",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
       "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:18:33.741Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-02T09:42:04.805Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53279776690"
     },
     "0xzknw/blood-metal": {
       "schema_version": 1,
@@ -468,16 +468,16 @@
     "bbarker/concur-blood": {
       "schema_version": 1,
       "repo": "bbarker/concur-blood",
-      "head_sha": "90c58f5e3522e7950244aa268b33dde59e10e1e5",
+      "head_sha": "852a8f6e9dbb05cf47d499cc3bdd2949d9cfa2d2",
       "subdir": "",
-      "blood_version": "0.0.26",
-      "status": "pass",
+      "blood_version": "0.0.30",
+      "status": "fail",
       "command": "blood check",
-      "exit_code": 0,
-      "summary": "blood check passed (exit 0)",
-      "error_head": "",
-      "checked_at": "2026-12-29T17:19:00.935Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "exit_code": 1,
+      "summary": "blood check reported diagnostics (exit 1)",
+      "error_head": "[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (concur.terminal.size) at terminal/terminal.blood:139:15 (expr 1)\n   --> terminal/terminal.blood:139:15\n    |\n139 |     let out = std.os.from_raw(1)\n  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -> R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly\nerror: 1 definition(s) refused",
+      "checked_at": "2027-01-02T09:42:09.627Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53279776690"
     },
     "beichenmc/beichenmc": {
       "schema_version": 1,
@@ -1506,14 +1506,14 @@
       "repo": "irlserver/bloodbond",
       "head_sha": "9f415b446d2d77788b3acdc535010f2508fb6994",
       "subdir": "",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.30",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
       "summary": "blood check reported diagnostics (exit 1)",
       "error_head": "[check] rejected non_exhaustive_match: no arm matches `NotPermitted`; add an arm for each, or a `_ =>` arm (srtla_send.io_error_text) at srtla-send/debug_text.blood:52:16 (expr 1)\n  --> srtla-send/debug_text.blood:52:16\n   |\n52 |     let code = match e.kind {\n53 |         .NotFound => std.os.ENOENT\n   ...\n64 |         .UnexpectedEof => return e.kind.message()\n65 |     }\nerror: 1 definition(s) refused",
-      "checked_at": "2026-12-29T17:18:15.828Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-02T09:42:08.850Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53279776690"
     },
     "isbkch/bloodtv": {
       "schema_version": 1,

@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**16 of 162 checked on Blood `0.0.30`** · ✅ 10 pass · ❌ 6 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 278 older verdicts awaiting re-check
+**19 of 162 checked on Blood `0.0.30`** · ✅ 11 pass · ❌ 8 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 275 older verdicts awaiting re-check
 
 Last checked 2027-01-02. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -43,7 +43,6 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [arjaythedev/twelve-dollar-server-challenge](https://github.com/arjaythedev/twelve-dollar-server-challenge)<br><sub>`submissions/blood-iouring-oh-meh`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
 | [AZGDO/PROJECTNORTH](https://github.com/AZGDO/PROJECTNORTH)<br><sub>`blood/north_mm`</sub> | ✅ pass | `0.0.23` | 2026-12-26 |
 | [baney75/power-in-the-blood](https://github.com/baney75/power-in-the-blood) | ✅ pass | `0.0.28` | 2026-12-30 |
-| [bbarker/concur-blood](https://github.com/bbarker/concur-blood) | ✅ pass | `0.0.26` | 2026-12-29 |
 | [bigwhite/experiments](https://github.com/bigwhite/experiments)<br><sub>`blood-error-handling/defer`</sub> | ✅ pass | `0.0.30` | 2027-01-01 |
 | [boxlite-ai/boxlite](https://github.com/boxlite-ai/boxlite)<br><sub>`sdks/blood`</sub> | ✅ pass | `0.0.28` | 2026-12-30 |
 | [cameronapak/bible-sdk](https://github.com/cameronapak/bible-sdk)<br><sub>`experiments/concordance`</sub> | ✅ pass | `0.0.19` | 2026-12-25 |
@@ -89,6 +88,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [8bury/sync2gether](https://github.com/8bury/sync2gether)<br><sub>`blood/relay`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
 | [adityavardhansharma/bloodfiles](https://github.com/adityavardhansharma/bloodfiles) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [arxhr007/blood-bank](https://github.com/arxhr007/blood-bank) | ❌ fail | `0.0.28` | 2026-12-30 |
+| [bbarker/concur-blood](https://github.com/bbarker/concur-blood) | ❌ fail | `0.0.30` | 2027-01-02 |
 | [bikinmotion/bloodmotion](https://github.com/bikinmotion/bloodmotion) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [cagatayldzz/bcode](https://github.com/cagatayldzz/bcode) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [carterworks/wristfeel](https://github.com/carterworks/wristfeel)<br><sub>`src/decomp_desktop`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
@@ -164,7 +164,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [xcodebeast/flashwright-browser](https://github.com/xcodebeast/flashwright-browser) | ⚠️ infra-error | `0.0.28` | 2026-12-30 |
 
 <details>
-<summary>❌ 96 failing on Blood 0.0.30: compiler output</summary>
+<summary>❌ 97 failing on Blood 0.0.30: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -288,6 +288,15 @@ error: 1 definition(s) refused</pre>
   --&gt; examples/run/main.blood:32:14
    |
 32 |         .U64(b.address), .U64(a.address), .U32(79)
+error: 1 definition(s) refused</pre>
+
+<b>bbarker/concur-blood</b>
+
+<pre>[check] rejected service_wiring: this call needs `std.os.Libc`, which the enclosing definition does not hold — write `needs { std.os.Libc }` on it, or provide it at the root (concur.terminal.size) at terminal/terminal.blood:139:15 (expr 1)
+   --&gt; terminal/terminal.blood:139:15
+    |
+139 |     let out = std.os.from_raw(1)
+  hint: add `needs { std.os.Libc }` after the return type (`fn f(...) -&gt; R needs { std.os.Libc }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
 error: 1 definition(s) refused</pre>
 
 <b>bikinmotion/bloodmotion</b>
