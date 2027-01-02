@@ -128,6 +128,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [pc-style/ichor](https://github.com/pc-style/ichor) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [pcstyleorg/bloody-markitdown](https://github.com/pcstyleorg/bloody-markitdown) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [PierreZ/blood-foundationdb](https://github.com/PierreZ/blood-foundationdb) | ❌ fail | `0.0.25` | 2026-12-27 |
+| [PranshuBasak/Traylit](https://github.com/PranshuBasak/Traylit) | ❌ fail | `0.0.27` | 2026-12-30 |
 | [r5n-labs/vscode-extensions](https://github.com/r5n-labs/vscode-extensions)<br><sub>`extensions/vscode-blood/integration/workspace/second`</sub> | ❌ fail | `0.0.27` | 2026-12-30 |
 | [RahilBhavan/bloodbox](https://github.com/RahilBhavan/bloodbox) | ❌ fail | `0.0.26` | 2026-12-29 |
 | [raufimusaddiq/soundloop](https://github.com/raufimusaddiq/soundloop)<br><sub>`blood/visual`</sub> | ❌ fail | `0.0.27` | 2026-12-30 |
@@ -1543,6 +1544,7 @@ _Programs people run._
 | [Bloodmark](https://github.com/Ness-alt/bloodmark) | Local-only Obsidian-style Markdown editor with wikilinks, backlinks, search and two switchable themes, built on Blood's ui and md packages. | ❌ fail |
 | [Bloodstat](https://github.com/ogentoai/bloodstat) | Product analytics server for PostHog's own SDKs, with funnels, session replays, feature flags, surveys and error tracking. | ✅ pass |
 | [Bloodsweeper](https://github.com/luiscleto/bloodsweeper) | Minesweeper with a no-guess assist and drops of blood for mines, written in Blood with its interface included. | ✅ pass |
+| [BloodTray](https://github.com/PranshuBasak/BloodTray) | Windows tray app with 103 small tools for images, video, audio, text, the screen and the phone, rewritten from QUANT. | ⏳ pending |
 | [bloody-teams](https://github.com/4dwaffle/bloody-teams) | Native Microsoft Teams client for Windows written in Blood. | ❌ fail |
 | [Blotion](https://github.com/OxFrancesco/blotion) | An unofficial, early port of Remotion's core idea: make videos with code, with no browser or GPU. | ❌ fail |
 | [Bonk](https://github.com/OneNoted/blood-bonk) | A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply. | ✅ pass |
@@ -1591,7 +1593,6 @@ _Programs people run._
 | [sennctl](https://github.com/binoverfl0w/sennctl) | An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices. | ❌ fail |
 | [Shuttle](https://github.com/OneNoted/blood-shuttle) | A grammar toolkit that generates standalone Blood parsers and helps debug LR conflicts. | ✅ pass |
 | [Soundloom](https://github.com/OneNoted/blood-soundloom) | A text score sequencer and synthesizer that renders music to audio. | ⚠️ infra-error |
-| [Traylit](https://github.com/PranshuBasak/Traylit) | A Windows tray app with sixty small image, video, audio, text and file tools, rewritten from QUANT. | ❌ fail |
 | [Vampi](https://github.com/nearbycoder/vampi) | Malleable software driven by agents, written in Blood. | ✅ pass |
 | [vein](https://github.com/trash-boy/vein) | Formally verified terminal runtime and PTY multiplexer for coding agents written in Blood, with an optional GPU desktop monitor. | ❌ fail |
 | [vein (agilajah)](https://github.com/agilajah/vein) | Hybrid agentic browser written in Blood with diff-first navigation, safety firewall, warm Chrome CDP, SQLite flight recorder, and MCP stdio. | ✅ pass |
