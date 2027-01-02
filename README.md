@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**15 of 161 checked on Blood `0.0.30`** · ✅ 9 pass · ❌ 6 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 278 older verdicts awaiting re-check
+**16 of 162 checked on Blood `0.0.30`** · ✅ 10 pass · ❌ 6 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 278 older verdicts awaiting re-check
 
 Last checked 2027-01-02. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1506,11 +1506,11 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-69) (69) · [Libraries](#libraries-59) (59) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-70) (70) · [Libraries](#libraries-59) (59) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (69)
+### Apps (70)
 
 _Programs people run._
 
@@ -1539,6 +1539,7 @@ _Programs people run._
 | [Bonk](https://github.com/OneNoted/blood-bonk) | A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply. | ✅ pass |
 | [Cartograph](https://github.com/OneNoted/blood-cartograph) | A single-player sailing and trading game set in a deterministic island world, playable offline in the browser. | ⚠️ infra-error |
 | [ccsync](https://github.com/aoprisan/ccsync) | Sync and back up Claude Code state across machines, with git sync, encrypted archives, profiles and a TUI. | ✅ pass |
+| [Coldblood](https://github.com/0motionguy/coldblood) | Turns web pages, PDFs and Office files into Markdown and crawls websites; its engines are Blood, built to WebAssembly. | ✅ pass |
 | [croc-bleed](https://github.com/LogicIncZo/croc-bleed) | Clean-room Blood implementation of the croc v11.7.5 wire protocol for end-to-end encrypted file transfer, with relay, CLI and browser client; pre-alpha, crypto and TLS unaudited (MIT). | ✅ pass |
 | [Daybook](https://github.com/OneNoted/blood-daybook) | A local calendar planner that combines iCalendar schedules and finds meeting times across time zones. | ⚠️ infra-error |
 | [Drip](https://github.com/kriai/drip) | Push-to-talk dictation for macOS that types what you say at the cursor, with speech recognition on the Mac itself. | ✅ pass |

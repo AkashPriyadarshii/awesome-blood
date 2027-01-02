@@ -1,8 +1,22 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:46:55.800Z",
+  "updated_at": "2027-01-02T09:28:42.564Z",
   "blood_version": "0.0.30",
   "results": {
+    "0motionguy/coldblood": {
+      "schema_version": 1,
+      "repo": "0motionguy/coldblood",
+      "head_sha": "3f9d7fad086e2d8d39a7bb0f395dd244960f4776",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-02T09:28:42.564Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53278462569"
+    },
     "0xcydral/blood-anything": {
       "schema_version": 1,
       "repo": "0xCydral/blood-anything",
