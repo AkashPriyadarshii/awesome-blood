@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "results": [
+    {
+      "schema_version": 1,
+      "repo": "LogicIncZo/croc-bleed",
+      "head_sha": "0fd64a5e1bd75b87c1ee19757d7e8f6560b64df0",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-02T01:31:58.399Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53229890385"
+    }
+  ]
+}
