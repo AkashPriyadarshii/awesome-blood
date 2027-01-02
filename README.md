@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**20 of 163 checked on Blood `0.0.30`** · ✅ 12 pass · ❌ 8 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 275 older verdicts awaiting re-check
+**21 of 164 checked on Blood `0.0.30`** · ✅ 13 pass · ❌ 8 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 275 older verdicts awaiting re-check
 
 Last checked 2027-01-02. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1516,11 +1516,11 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-71) (71) · [Libraries](#libraries-59) (59) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-72) (72) · [Libraries](#libraries-59) (59) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (71)
+### Apps (72)
 
 _Programs people run._
 
@@ -1530,6 +1530,7 @@ _Programs people run._
 | [Atoll](https://github.com/OneNoted/blood-atoll) | Builds, inspects and checks FAT disk images in regular files. | ⚠️ infra-error |
 | [beichenmc](https://github.com/beichenmc/beichenmc) | Minecraft Java Edition server rewritten in Blood with 27 native plugins. | ✅ pass |
 | [bleedability](https://github.com/v2nt/bleedability) | Extracts the main article from an HTML page as Markdown, text, HTML or JSON, ported from Mozilla Readability. | ❌ fail |
+| [Bleedvalve](https://github.com/codzz/bleedvalve) | Disk space map for Windows, macOS and Linux that also shows what is inside WSL and Docker Desktop disks on Windows, and shrinks them. | ✅ pass |
 | [bless](https://github.com/hyein-cbio/bless) | A terminal pager for fast navigation of large text and BGZF-compressed files. | ✅ pass |
 | [Blood Fall](https://github.com/rchasman/blood-fall) | Voice-first macOS desktop agent written in pure Blood with local Metal voice inference, structured concurrency, and computer-use automation. | ✅ pass |
 | [Blood SEO](https://github.com/ogentoai/bloodseo) | Keyword research, rank tracking, backlinks and site audits in the browser and over MCP, with paid data from treg.to. | ✅ pass |

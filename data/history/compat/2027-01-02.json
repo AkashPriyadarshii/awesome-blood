@@ -102,6 +102,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "codzz/bleedvalve",
+      "head_sha": "20990c2072e4c35fa70adcce31597c1faff88afd",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-02T14:12:19.515Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53308675163"
+    },
+    {
+      "schema_version": 1,
       "repo": "cyriltovena/leech",
       "head_sha": "3726081e209215638a4ffaa393f029ca712c5ad3",
       "subdir": "",

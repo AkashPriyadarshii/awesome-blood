@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:14:36.551Z",
+  "updated_at": "2027-01-02T14:12:19.515Z",
   "blood_version": "0.0.30",
   "results": {
     "0motionguy/coldblood": {
@@ -758,6 +758,20 @@
       "error_head": "",
       "checked_at": "2026-12-26T06:50:15.274Z",
       "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/51911520034"
+    },
+    "codzz/bleedvalve": {
+      "schema_version": 1,
+      "repo": "codzz/bleedvalve",
+      "head_sha": "20990c2072e4c35fa70adcce31597c1faff88afd",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-02T14:12:19.515Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53308675163"
     },
     "coinpaprika/dexpaprika-sdk-blood": {
       "schema_version": 1,
