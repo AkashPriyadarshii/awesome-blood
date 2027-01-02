@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:31:58.399Z",
+  "updated_at": "2027-01-02T02:46:55.800Z",
   "blood_version": "0.0.30",
   "results": {
     "0xcydral/blood-anything": {
@@ -1378,16 +1378,16 @@
     "grisetio/blood-nix": {
       "schema_version": 1,
       "repo": "grisetio/blood-nix",
-      "head_sha": "b4b672b9362f8decec30203eb5aaf5cc40149a58",
-      "subdir": "checks/fixtures/projects/unknown-pin",
-      "blood_version": "0.0.26",
-      "status": "fail",
+      "head_sha": "099288efcd8903807f3d17ecc854bed8f050d4e5",
+      "subdir": "templates/workspace",
+      "blood_version": "0.0.30",
+      "status": "pass",
       "command": "blood check",
-      "exit_code": 1,
-      "summary": "blood check reported diagnostics (exit 1) [subdir: checks/fixtures/projects/unknown-pin]",
-      "error_head": "error: package.blood: no .blood source files found under '.'",
-      "checked_at": "2026-12-29T17:17:59.495Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0) [subdir: templates/workspace]",
+      "error_head": "",
+      "checked_at": "2027-01-02T02:46:49.310Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53237679857"
     },
     "haalp/paint2blood": {
       "schema_version": 1,
@@ -1448,16 +1448,16 @@
     "indexable-inc/blaze": {
       "schema_version": 1,
       "repo": "indexable-inc/blaze",
-      "head_sha": "56039b72908c624f0b79afaf706cad32c6fe3bfc",
+      "head_sha": "374e6701e8056cfb9cb5531bf6dbd8be039943d1",
       "subdir": "compiler/tools/dev/bench/ansi-job",
-      "blood_version": "0.0.26",
+      "blood_version": "0.0.30",
       "status": "fail",
       "command": "blood check",
       "exit_code": 1,
       "summary": "blood check reported diagnostics (exit 1) [subdir: compiler/tools/dev/bench/ansi-job]",
       "error_head": "error: package.blood: dependency 'ansi' is not a workspace member; add it to workspace.blood or specify a source (.Blood, .Git, .Path)",
-      "checked_at": "2026-12-29T17:18:12.095Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-02T02:46:55.800Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53237679857"
     },
     "infinitytmbots/humanize.blood": {
       "schema_version": 1,
@@ -2065,15 +2065,15 @@
       "schema_version": 1,
       "repo": "luisfelipeluis49/blood-pdf",
       "head_sha": "3031d2b8db9a74eee54ac5a12037e46b3b4cebba",
-      "subdir": "webp",
-      "blood_version": "0.0.26",
+      "subdir": "",
+      "blood_version": "0.0.30",
       "status": "pass",
       "command": "blood check",
       "exit_code": 0,
-      "summary": "blood check passed (exit 0) [subdir: webp]",
+      "summary": "blood check passed (exit 0)",
       "error_head": "",
-      "checked_at": "2026-12-29T17:17:55.670Z",
-      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/52572672521"
+      "checked_at": "2027-01-02T02:46:50.851Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53237679857"
     },
     "luizsdev/bloodkit": {
       "schema_version": 1,

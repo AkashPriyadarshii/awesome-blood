@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**12 of 161 checked on Blood `0.0.30`** · ✅ 7 pass · ❌ 5 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 281 older verdicts awaiting re-check
+**15 of 161 checked on Blood `0.0.30`** · ✅ 9 pass · ❌ 6 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 278 older verdicts awaiting re-check
 
 Last checked 2027-01-02. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -102,7 +102,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [GabeHirakawa/bloodcraft](https://github.com/GabeHirakawa/bloodcraft) | ❌ fail | `0.0.25` | 2026-12-28 |
 | [HarjjotSinghh/bloodmpeg](https://github.com/HarjjotSinghh/bloodmpeg) | ❌ fail | `0.0.23` | 2026-12-26 |
 | [heisantosh/hex](https://github.com/heisantosh/hex)<br><sub>`site/scripts/annotate`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
-| [indexable-inc/blaze](https://github.com/indexable-inc/blaze)<br><sub>`compiler/tools/dev/bench/ansi-job`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
+| [indexable-inc/blaze](https://github.com/indexable-inc/blaze)<br><sub>`compiler/tools/dev/bench/ansi-job`</sub> | ❌ fail | `0.0.30` | 2027-01-02 |
 | [JackShort/venom](https://github.com/JackShort/venom)<br><sub>`pkg/http`</sub> | ❌ fail | `0.0.28` | 2026-12-30 |
 | [jamesward/easyracer](https://github.com/jamesward/easyracer)<br><sub>`blood-stdlib`</sub> | ❌ fail | `0.0.26` | 2026-12-29 |
 | [jkindrix/blood](https://github.com/jkindrix/blood)<br><sub>`src/selfhost`</sub> | ❌ fail | `0.0.19` | 2026-12-25 |
@@ -164,7 +164,7 @@ _Projects found by discovery that are not in the curated catalog yet._
 | [xcodebeast/flashwright-browser](https://github.com/xcodebeast/flashwright-browser) | ⚠️ infra-error | `0.0.28` | 2026-12-30 |
 
 <details>
-<summary>❌ 97 failing on Blood 0.0.30: compiler output</summary>
+<summary>❌ 96 failing on Blood 0.0.30: compiler output</summary>
 
 <b>0xZKnw/bloodc</b> (`assembly`)
 
@@ -573,10 +573,6 @@ error: 1 definition(s) refused</pre>
   hint: `.holds` is a method of package `drops`, which package `bloodcraft`&#39;s `package.blood` does not list in `deps`: add `Dep { name: &quot;drops&quot; }`
 [check] rejected dot_call: no method `.holds` on `drops.Rule` (bloodcraft.Game.fits) at apps/bloodcraft/command_predicates.blood:111:5 (expr 27)
    --&gt; apps/bloodcraft/command_predicates.blood:111:5</pre>
-
-<b>grisetio/blood-nix</b> (`checks/fixtures/projects/unknown-pin`)
-
-<pre>error: package.blood: no .blood source files found under &#39;.&#39;</pre>
 
 <b>HarjjotSinghh/bloodmpeg</b>
 
@@ -1673,7 +1669,7 @@ _Compilers, editors, harnesses, and infrastructure._
 | [blood-hadolint](https://github.com/yuseferi/blood-hadolint) | Finds common mistakes in Dockerfiles, using hadolint's rule codes. | ✅ pass |
 | [blood-load](https://github.com/yuseferi/blood-load) | Load-tests an HTTP server and reports requests per second, latency percentiles and errors. | ✅ pass |
 | [blood-lychee](https://github.com/yuseferi/blood-lychee) | Finds broken links between files and headings in Markdown, without using the network. | ❌ fail |
-| [blood-nix](https://github.com/grisetio/blood-nix) | Nix packages, modules, templates, and a hermetic builder for the Blood programming language. | ❌ fail |
+| [blood-nix](https://github.com/grisetio/blood-nix) | Nix packages, modules, templates, and a hermetic builder for the Blood programming language. | ✅ pass |
 | [blood-preflight](https://github.com/lestercrafton/blood-preflight) | Preflight gate, multi-file caps audit, SARIF 2.1.0 output, diagnostic compressor, and MCP server for Blood projects. | ✅ pass |
 | [blood-repocheck](https://github.com/yuseferi/blood-repocheck) | Checks workflows, Dockerfiles and Markdown links of a repository in one run. | ❌ fail |
 | [blood-route](https://github.com/lestercrafton/blood-route) | Checks whether agents can reuse reviewed intent labels before calling a model, with a Blood CLI and a local MCP server. | ✅ pass |
