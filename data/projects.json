@@ -163,6 +163,12 @@
                          "description":  "Sync and back up Claude Code state across machines, with git sync, encrypted archives, profiles and a TUI."
                      },
                      {
+                         "repo":  "0motionguy/coldblood",
+                         "name":  "Coldblood",
+                         "category":  "Apps",
+                         "description":  "Turns web pages, PDFs and Office files into Markdown and crawls websites; its engines are Blood, built to WebAssembly."
+                     },
+                     {
                          "repo":  "LogicIncZo/croc-bleed",
                          "name":  "croc-bleed",
                          "category":  "Apps",
