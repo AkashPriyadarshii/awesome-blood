@@ -19,7 +19,7 @@ Community projects for the [Blood programming language](https://github.com/anoma
 ## Verification status
 
 <!-- STATS:START -->
-**19 of 162 checked on Blood `0.0.30`** · ✅ 11 pass · ❌ 8 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 275 older verdicts awaiting re-check
+**20 of 163 checked on Blood `0.0.30`** · ✅ 12 pass · ❌ 8 fail · ⏭️ 0 skip · ⚠️ 0 infra-error · 275 older verdicts awaiting re-check
 
 Last checked 2027-01-02. Up to 40 repositories are checked per run, so the curated catalog is covered every couple of days.
 <!-- STATS:END -->
@@ -1515,11 +1515,11 @@ error: 2 definition(s) refused</pre>
 
 </details>
 
-**Contents:** [Apps](#apps-70) (70) · [Libraries](#libraries-59) (59) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
+**Contents:** [Apps](#apps-71) (71) · [Libraries](#libraries-59) (59) · [Tooling](#tooling-26) (26) · [Examples](#examples-7) (7) · [Statuses](#what-the-statuses-mean) · [Add or fix](#add-or-fix-a-project) · [How it works](#how-it-works)
 
 ## Catalog
 
-### Apps (70)
+### Apps (71)
 
 _Programs people run._
 
@@ -1576,6 +1576,7 @@ _Programs people run._
 | [Nightjar](https://github.com/OneNoted/blood-nightjar) | A public transport journey planner that runs locally on GTFS timetables. | ⚠️ infra-error |
 | [omb](https://github.com/ericjuta/omb) | Work-in-progress rewrite of the oh-my-pi terminal coding agent in Blood. | ⚠️ infra-error |
 | [Optic](https://github.com/OneNoted/blood-optic) | A raster engine and image compositor driven by a text scene language. | ⚠️ infra-error |
+| [pake-blood](https://github.com/AkashPriyadarshii/pake-blood) | MIT-licensed tw93/Pake alternative in Blood v0.0.30 and pure C23 WebView2 that wraps any URL into a 98.5 KiB Windows desktop app with Zero-RAM tray suspend. | ✅ pass |
 | [pdfblood](https://github.com/ohernandezdev/pdfblood) | Reads, edits and fills PDFs from the command line or Python: Markdown with tables, CSV and JSON, merge, split, rotate, images and forms. | ✅ pass |
 | [PipeDown](https://github.com/saeedvaziry/pipedown) | A macOS app that mutes every microphone when you squeeze your AirPods stem, in any app. | ✅ pass |
 | [Quarry](https://github.com/OneNoted/blood-quarry) | A small relational database that runs SQL queries over CSV files. | ⚠️ infra-error |

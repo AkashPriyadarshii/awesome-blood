@@ -46,6 +46,20 @@
     },
     {
       "schema_version": 1,
+      "repo": "AkashPriyadarshii/pake-blood",
+      "head_sha": "7b3614fb7cfaf7ecd3eb3c43e50d3325ba9b22d8",
+      "subdir": "",
+      "blood_version": "0.0.30",
+      "status": "pass",
+      "command": "blood check",
+      "exit_code": 0,
+      "summary": "blood check passed (exit 0)",
+      "error_head": "",
+      "checked_at": "2027-01-02T11:14:36.551Z",
+      "run_url": "https://github.com/AkashPriyadarshii/awesome-blood/actions/runs/53289437138"
+    },
+    {
+      "schema_version": 1,
       "repo": "bbarker/concur-blood",
       "head_sha": "852a8f6e9dbb05cf47d499cc3bdd2949d9cfa2d2",
       "subdir": "",
